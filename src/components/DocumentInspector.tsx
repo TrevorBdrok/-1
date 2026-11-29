@@ -1,10 +1,12 @@
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Compass,
   ExternalLink,
   HelpCircle,
+  Link2,
   Network,
   X,
 } from 'lucide-react';
@@ -18,6 +20,7 @@ import {
   getSourcesByIds,
 } from '../services/knowledgeBase';
 import { ColorPaletteConfig, DocumentNode } from '../types/graph';
+import { LegalStatusPanel } from './LegalStatusPanel';
 import { AuthoritySealBadge, NodeVisualIcon } from './icons/NodeVisualIcon';
 import { getPlainVerificationDescription } from './modes/ModeShared';
 
@@ -26,6 +29,8 @@ interface DocumentInspectorProps {
   onSelectNode: (nodeId: string | null) => void;
   colorPalette: ColorPaletteConfig;
   onOpenRoadmapForNode?: (nodeId: string, autoOpenAppeal?: boolean) => void;
+  canGoBack?: boolean;
+  onBack?: () => void;
 }
 
 type InspectorTab = 'overview' | 'relations' | 'basis' | 'sources' | 'history';
@@ -35,8 +40,21 @@ export function DocumentInspector({
   onSelectNode,
   colorPalette,
   onOpenRoadmapForNode,
+  canGoBack = false,
+  onBack,
 }: DocumentInspectorProps) {
   const [activeTab, setActiveTab] = useState<InspectorTab>('overview');
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const copyLink = () => {
+    navigator.clipboard
+      ?.writeText(window.location.href)
+      .then(() => {
+        setLinkCopied(true);
+        window.setTimeout(() => setLinkCopied(false), 1800);
+      })
+      .catch(() => undefined);
+  };
 
   const node: DocumentNode | undefined = selectedNodeId
     ? getDocumentById(selectedNodeId)
@@ -299,14 +317,40 @@ export function DocumentInspector({
               <span>{ru.verification[node.verification_status].label}</span>
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => onSelectNode(null)}
-            aria-label="Закрыть карточку"
-            className="p-1 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-0.5 shrink-0">
+            {canGoBack && onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Назад к предыдущему документу"
+                title="Назад"
+                className="p-1.5 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={copyLink}
+              aria-label="Скопировать ссылку на документ"
+              title={linkCopied ? 'Ссылка скопирована' : 'Скопировать ссылку'}
+              className="p-1.5 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+            >
+              {linkCopied ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              ) : (
+                <Link2 className="w-4 h-4" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectNode(null)}
+              aria-label="Закрыть карточку"
+              className="p-1.5 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="flex items-start gap-3">
@@ -400,6 +444,8 @@ export function DocumentInspector({
       <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
         {activeTab === 'overview' && (
           <div className="space-y-5">
+            <LegalStatusPanel node={node} sources={sources} />
+
             <section className="space-y-1.5">
               <h3 className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                 Назначение и описание
@@ -752,7 +798,7 @@ export function DocumentInspector({
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-slate-400 font-mono-tabular">
                     <span>
-                      {src.document_number} · {src.document_date}
+                      {src.document_number} · {src.document_date || ru.legal.noDate}
                     </span>
                     <span
                       className={
@@ -782,6 +828,29 @@ export function DocumentInspector({
                     <div className="text-[11px] text-stone-500 dark:text-slate-400">
                       Редакция: {src.edition_date}
                     </div>
+                    {(src.effective_date || src.termination_date) && (
+                      <div className="text-[11px] text-stone-500 dark:text-slate-400">
+                        {src.effective_date && (
+                          <span>
+                            {ru.legal.effectiveFrom}: {src.effective_date}
+                          </span>
+                        )}
+                        {src.effective_date && src.termination_date && (
+                          <span aria-hidden="true"> · </span>
+                        )}
+                        {src.termination_date && (
+                          <span className="text-rose-600 dark:text-rose-400">
+                            {ru.legal.terminatedOn}: {src.termination_date}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {src.delayed_articles_note && (
+                      <div className="text-[11px] leading-relaxed text-stone-600 dark:text-slate-300">
+                        <span className="font-medium">{ru.legal.delayedNorms}:</span>{' '}
+                        {src.delayed_articles_note}
+                      </div>
+                    )}
                   </div>
 
                   <div className="pt-1">
