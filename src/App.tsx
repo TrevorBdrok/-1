@@ -92,7 +92,7 @@ export default function App() {
   const [colorPalette, setColorPalette] = useState<ColorPaletteConfig>(
     DEFAULT_COLOR_PALETTE
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>('doc-id-card');
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Sync `.dark` class on <html>

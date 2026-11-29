@@ -1,9 +1,11 @@
 import cytoscape, { Core, StylesheetStyle } from 'cytoscape';
+import fcose from 'cytoscape-fcose';
 import {
   AlertTriangle,
   CheckCircle2,
   ExternalLink,
   HelpCircle,
+  Layers,
   Maximize2,
   Minus,
   Plus,
@@ -13,12 +15,74 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ru } from '../i18n/ru';
-import { getDocumentById, getSourcesByIds } from '../services/knowledgeBase';
+import { documents, getDocumentById, getSourcesByIds } from '../services/knowledgeBase';
+import { getLegalFlags } from './LegalStatusPanel';
 import {
   ColorPaletteConfig,
   DocumentNode,
   DocumentRelationship,
 } from '../types/graph';
+
+cytoscape.use(fcose);
+
+/** Layout used everywhere (initial, filter change, manual relayout). */
+function buildLayout(animate: boolean) {
+  return {
+    name: 'fcose',
+    quality: 'default',
+    randomize: true,
+    animate,
+    animationDuration: 450,
+    fit: true,
+    padding: 56,
+    nodeDimensionsIncludeLabels: false,
+    nodeRepulsion: () => 70000,
+    idealEdgeLength: () => 210,
+    edgeElasticity: () => 0.3,
+    gravity: 0.12,
+    gravityRange: 4.5,
+    numIter: 3500,
+    nodeSeparation: 130,
+    packComponents: true,
+  } as unknown as cytoscape.LayoutOptions;
+}
+
+/** Stable positions: the full graph keeps its layout between visits (spatial memory). */
+const LAYOUT_CACHE_PREFIX = 'kg-atlas-layout-v1:';
+function hashIds(ids: string[]): string {
+  let h = 5381;
+  for (const id of [...ids].sort()) {
+    for (let i = 0; i < id.length; i++) h = ((h << 5) + h + id.charCodeAt(i)) | 0;
+  }
+  return (h >>> 0).toString(36);
+}
+const FULL_GRAPH_KEY = LAYOUT_CACHE_PREFIX + hashIds(documents.map((d) => d.id));
+
+function loadCachedPositions(): Record<string, { x: number; y: number }> | null {
+  try {
+    const raw = localStorage.getItem(FULL_GRAPH_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, { x: number; y: number }>) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedPositions(cy: Core) {
+  try {
+    const out: Record<string, { x: number; y: number }> = {};
+    cy.nodes().forEach((n) => {
+      const p = n.position();
+      out[n.id()] = { x: Math.round(p.x), y: Math.round(p.y) };
+    });
+    // drop stale layouts from older data versions
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith(LAYOUT_CACHE_PREFIX) && k !== FULL_GRAPH_KEY)
+      .forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem(FULL_GRAPH_KEY, JSON.stringify(out));
+  } catch {
+    /* storage unavailable: layout simply won't persist */
+  }
+}
 
 interface GraphCanvasProps {
   nodes: DocumentNode[];
@@ -50,6 +114,19 @@ export function GraphCanvas({
 
   const [hoveredNode, setHoveredNode] = useState<HoverPreview | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  const [showLegalMarks, setShowLegalMarks] = useState(true);
+  const [legendOpen, setLegendOpen] = useState(false);
+
+  const legalMarkById = useMemo(() => {
+    const map = new Map<string, 'pending' | 'transition' | 'repealed'>();
+    for (const n of nodes) {
+      const keys = new Set(getLegalFlags(n, getSourcesByIds(n.source_ids)).map((f) => f.key));
+      if (keys.has('pending')) map.set(n.id, 'pending');
+      else if (keys.has('transition')) map.set(n.id, 'transition');
+      else if (keys.has('repealed')) map.set(n.id, 'repealed');
+    }
+    return map;
+  }, [nodes]);
 
   const nodeDegrees = useMemo(() => {
     const map = new Map<string, number>();
@@ -60,6 +137,11 @@ export function GraphCanvas({
     }
     return map;
   }, [nodes, edges]);
+
+  const hubIds = useMemo(() => {
+    const ranked = [...nodeDegrees.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+    return new Set(ranked.map(([id]) => id));
+  }, [nodeDegrees]);
 
   const selectedEdge = useMemo(
     () => edges.find((e) => e.id === selectedEdgeId) ?? null,
@@ -81,7 +163,8 @@ export function GraphCanvas({
         style: {
           label: 'data(label)',
           'font-family': 'Manrope, system-ui, sans-serif',
-          'font-size': 11,
+          'font-size': 'data(fs)',
+          'min-zoomed-font-size': 9,
           'font-weight': 600,
           color: labelColor,
           'text-valign': 'bottom',
@@ -97,9 +180,34 @@ export function GraphCanvas({
           'background-color': nodeFill,
           'border-width': 2,
           'border-color': nodeBorder,
-          'transition-property': 'opacity, border-color, background-color',
+          'underlay-padding': 7,
+          'underlay-opacity': 0,
+          'underlay-shape': 'ellipse',
+          'z-index-compare': 'manual',
+          'z-index': 10,
+          'transition-property': 'opacity, border-color, background-color, underlay-opacity',
           'transition-duration': 150,
         },
+      },
+      {
+        selector: 'node[hub=1]',
+        style: { 'min-zoomed-font-size': 0, 'font-weight': 700 },
+      },
+      {
+        selector: 'node[legal="pending"]',
+        style: { 'underlay-color': '#F59E0B', 'underlay-opacity': isDark ? 0.5 : 0.45 },
+      },
+      {
+        selector: 'node[legal="transition"]',
+        style: { 'underlay-color': '#0EA5E9', 'underlay-opacity': isDark ? 0.5 : 0.4 },
+      },
+      {
+        selector: 'node[legal="repealed"]',
+        style: { 'underlay-color': '#F43F5E', 'underlay-opacity': isDark ? 0.42 : 0.34 },
+      },
+      {
+        selector: 'node.nolegal',
+        style: { 'underlay-opacity': 0 },
       },
       {
         selector: 'node[nodeType="authority"]',
@@ -167,13 +275,15 @@ export function GraphCanvas({
       {
         selector: 'edge',
         style: {
-          width: 1.8,
+          width: 1.4,
           'curve-style': 'bezier',
           'target-arrow-shape': 'triangle',
-          'arrow-scale': 0.9,
+          'arrow-scale': 0.8,
           'line-color': 'data(color)',
           'target-arrow-color': 'data(color)',
-          opacity: isDark ? 0.78 : 0.82,
+          'z-index-compare': 'manual',
+          'z-index': 1,
+          opacity: isDark ? 0.42 : 0.5,
           'transition-property': 'opacity, width',
           'transition-duration': 150,
         },
@@ -200,19 +310,53 @@ export function GraphCanvas({
         },
       },
       {
-        selector: '.dimmed',
-        style: {
-          opacity: 0.14,
-        },
+        selector: 'node.dimmed',
+        style: { opacity: 0.12, 'text-opacity': 0, 'text-background-opacity': 0, 'underlay-opacity': 0 },
       },
       {
-        selector: '.highlighted',
-        style: {
-          opacity: 1,
-        },
+        selector: 'edge.dimmed',
+        style: { opacity: 0.05 },
+      },
+      {
+        selector: 'node.highlighted',
+        style: { opacity: 1, 'min-zoomed-font-size': 0, 'z-index': 20 },
+      },
+      {
+        selector: 'node:selected',
+        style: { 'z-index': 40, 'min-zoomed-font-size': 0 },
+      },
+      {
+        selector: 'edge.highlighted',
+        style: { opacity: 0.95, width: 2.4, 'z-index': 5 },
+      },
+      {
+        selector: 'node.hovered',
+        style: { 'min-zoomed-font-size': 0, 'z-index': 30, 'border-width': 3 },
       },
     ];
   }, [theme, colorPalette]);
+
+  const isFullGraph = nodes.length === documents.length;
+
+  const runLayout = (cy: Core, animate: boolean) => {
+    const cached = isFullGraph ? loadCachedPositions() : null;
+    const usable =
+      cached && cy.nodes().toArray().every((n) => cached[n.id()] !== undefined) ? cached : null;
+    if (usable) {
+      cy.layout({
+        name: 'preset',
+        positions: (n: cytoscape.NodeSingular) => usable[n.id()],
+        fit: true,
+        padding: 56,
+        animate,
+        animationDuration: 350,
+      } as cytoscape.LayoutOptions).run();
+      return;
+    }
+    const layout = cy.layout(buildLayout(animate));
+    if (isFullGraph) layout.one('layoutstop', () => saveCachedPositions(cy));
+    layout.run();
+  };
 
   // Initialize / rebuild Cytoscape elements when filtered nodes/edges change
   useEffect(() => {
@@ -234,6 +378,9 @@ export function GraphCanvas({
             category: node.category,
             verificationStatus: node.verification_status,
             size,
+            fs: hubIds.has(node.id) ? 15 : 11,
+            hub: hubIds.has(node.id) ? 1 : 0,
+            legal: legalMarkById.get(node.id) ?? '',
           },
         };
       }),
@@ -260,15 +407,7 @@ export function GraphCanvas({
         minZoom: 0.25,
         maxZoom: 2.6,
         wheelSensitivity: 0.25,
-        layout: {
-          name: 'cose',
-          animate: false,
-          nodeRepulsion: () => 14000,
-          idealEdgeLength: () => 150,
-          edgeElasticity: () => 120,
-          gravity: 0.25,
-          padding: 48,
-        },
+        layout: { name: 'null' },
       });
 
       cy.on('tap', 'node', (evt) => {
@@ -290,6 +429,7 @@ export function GraphCanvas({
       });
 
       cy.on('mouseover', 'node', (evt) => {
+        evt.target.addClass('hovered');
         const id = evt.target.id();
         const doc = getDocumentById(id);
         if (!doc) return;
@@ -301,7 +441,8 @@ export function GraphCanvas({
         });
       });
 
-      cy.on('mouseout', 'node', () => {
+      cy.on('mouseout', 'node', (evt) => {
+        evt.target.removeClass('hovered');
         setHoveredNode(null);
       });
 
@@ -310,24 +451,16 @@ export function GraphCanvas({
       });
 
       cyRef.current = cy;
+      runLayout(cy, false);
     } else {
       const cy = cyRef.current;
       cy.batch(() => {
         cy.elements().remove();
         cy.add(elements);
       });
-      cy.layout({
-        name: 'cose',
-        animate: true,
-        animationDuration: 300,
-        nodeRepulsion: () => 14000,
-        idealEdgeLength: () => 150,
-        edgeElasticity: () => 120,
-        gravity: 0.25,
-        padding: 48,
-      }).run();
+      runLayout(cy, true);
     }
-  }, [nodes, edges]);
+  }, [nodes, edges, hubIds]);
 
   // Apply dynamic stylesheet updates (theme / customizable color palette) without re-running layout
   useEffect(() => {
@@ -349,7 +482,8 @@ export function GraphCanvas({
     });
   }, [stylesheet, colorPalette, edges]);
 
-  // Highlight selected node + 1-hop neighborhood
+  // Highlight selected node + 1-hop neighborhood, and fly the camera to it
+  const lastFocusedRef = useRef<string | null>(null);
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
@@ -368,7 +502,37 @@ export function GraphCanvas({
         }
       }
     });
+
+    if (selectedNodeId && selectedNodeId !== lastFocusedRef.current) {
+      const targetNode = cy.getElementById(selectedNodeId);
+      if (targetNode.length > 0) {
+        const hood = targetNode.closedNeighborhood();
+        const bb = hood.boundingBox({ includeLabels: false });
+        const fitZoom = Math.min(
+          cy.width() / Math.max(bb.w, 1),
+          cy.height() / Math.max(bb.h, 1)
+        ) * 0.78;
+        cy.animate(
+          {
+            zoom: Math.max(0.45, Math.min(1.35, fitZoom)),
+            center: { eles: hood },
+          },
+          { duration: 480, easing: 'ease-in-out-cubic' }
+        );
+      }
+    }
+    lastFocusedRef.current = selectedNodeId;
   }, [selectedNodeId, nodes, edges]);
+
+  // Legal-state halos can be toggled from the legend
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy) return;
+    cy.batch(() => {
+      if (showLegalMarks) cy.nodes().removeClass('nolegal');
+      else cy.nodes().addClass('nolegal');
+    });
+  }, [showLegalMarks, nodes, edges]);
 
   // Cleanup Cytoscape instance on unmount
   useEffect(() => {
@@ -407,16 +571,9 @@ export function GraphCanvas({
   const handleRelayout = () => {
     const cy = cyRef.current;
     if (!cy) return;
-    cy.layout({
-      name: 'cose',
-      animate: true,
-      animationDuration: 400,
-      nodeRepulsion: () => 14000,
-      idealEdgeLength: () => 150,
-      edgeElasticity: () => 120,
-      gravity: 0.25,
-      padding: 48,
-    }).run();
+    const layout = cy.layout(buildLayout(true));
+    if (isFullGraph) layout.one('layoutstop', () => saveCachedPositions(cy));
+    layout.run();
   };
 
   const handleClearSelection = () => {
@@ -613,6 +770,64 @@ export function GraphCanvas({
           )}
         </div>
       )}
+
+      {/* Legend (bottom-right) */}
+      <div className="absolute bottom-4 right-4 z-20 flex flex-col items-end gap-2">
+        {legendOpen && (
+          <div className="w-64 bg-white/95 dark:bg-[#151B23]/95 backdrop-blur-sm border border-stone-200 dark:border-white/10 rounded-xl p-3.5 shadow-lg space-y-3 text-xs text-stone-700 dark:text-slate-300">
+            <div className="space-y-1.5">
+              <div className="font-semibold text-stone-500 dark:text-slate-400">Форма узла</div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full border-2 border-stone-400 shrink-0" />
+                <span>Документ или акт</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rotate-45 rounded-[2px] border-2 border-purple-500 shrink-0" />
+                <span>Орган власти</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-[4px] border-2 border-blue-500 shrink-0" />
+                <span>Государственная информсистема</span>
+              </div>
+            </div>
+            <div className="space-y-1.5 pt-2.5 border-t border-stone-200 dark:border-white/10">
+              <label className="flex items-center justify-between gap-2 font-semibold text-stone-500 dark:text-slate-400 cursor-pointer">
+                <span>Правовые метки</span>
+                <input
+                  type="checkbox"
+                  checked={showLegalMarks}
+                  onChange={(e) => setShowLegalMarks(e.target.checked)}
+                  className="accent-blue-600"
+                />
+              </label>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-amber-500/60 shrink-0" />
+                <span>Ожидает подзаконного акта</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-sky-500/60 shrink-0" />
+                <span>Переходный период</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-rose-500/55 shrink-0" />
+                <span>Есть утратившие силу акты</span>
+              </div>
+            </div>
+            <p className="text-[11px] leading-relaxed text-stone-500 dark:text-slate-400">
+              {ru.ui.colorDisclaimer}
+            </p>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => setLegendOpen((v) => !v)}
+          aria-expanded={legendOpen}
+          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#151B23]/90 backdrop-blur-sm text-stone-700 dark:text-slate-200 shadow-sm hover:bg-stone-50 dark:hover:bg-white/5 cursor-pointer"
+        >
+          <Layers className="w-3.5 h-3.5" />
+          <span>Легенда</span>
+        </button>
+      </div>
 
       {/* Top-Right Compact Controls */}
       <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-white/90 dark:bg-[#151B23]/90 backdrop-blur-sm border border-stone-200 dark:border-white/10 rounded-lg p-1 shadow-sm">
