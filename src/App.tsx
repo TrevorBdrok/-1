@@ -1,15 +1,34 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
 import { SearchPalette } from './components/SearchPalette';
 import { MODE_ORDER, TopBar } from './components/TopBar';
-import { AppealsView } from './components/modes/AppealsView';
-import { AuthoritiesView } from './components/modes/AuthoritiesView';
-import { LegislationView } from './components/modes/LegislationView';
-import { ProceduresView } from './components/modes/ProceduresView';
-import { RoadmapTreeView } from './components/modes/RoadmapTreeView';
+// Mode screens are loaded on first visit, so the map opens without their code.
+const AppealsView = lazy(() =>
+  import('./components/modes/AppealsView').then((m) => ({ default: m.AppealsView }))
+);
+const AuthoritiesView = lazy(() =>
+  import('./components/modes/AuthoritiesView').then((m) => ({ default: m.AuthoritiesView }))
+);
+const LegislationView = lazy(() =>
+  import('./components/modes/LegislationView').then((m) => ({ default: m.LegislationView }))
+);
+const ProceduresView = lazy(() =>
+  import('./components/modes/ProceduresView').then((m) => ({ default: m.ProceduresView }))
+);
+const RoadmapTreeView = lazy(() =>
+  import('./components/modes/RoadmapTreeView').then((m) => ({ default: m.RoadmapTreeView }))
+);
+
+function ModeLoading() {
+  return (
+    <div className="flex-1 flex items-center justify-center text-sm text-stone-500 dark:text-slate-400">
+      Загрузка раздела…
+    </div>
+  );
+}
 import { ru } from './i18n/ru';
 import {
   DEFAULT_COLOR_PALETTE,
@@ -335,6 +354,7 @@ export default function App() {
         </div>
       )}
 
+      <Suspense fallback={<ModeLoading />}>
       {activeMode === 'roadmap' && (
         <RoadmapTreeView
           launchTarget={roadmapLaunch}
@@ -375,6 +395,7 @@ export default function App() {
           onOpenRoadmapForNode={handleOpenRoadmapForNode}
         />
       )}
+      </Suspense>
     </div>
   );
 }
