@@ -1,9 +1,10 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
 import { PlannedModeView } from './components/PlannedModeView';
+import { SearchPalette } from './components/SearchPalette';
 import { TopBar } from './components/TopBar';
 import { ru } from './i18n/ru';
 import {
@@ -92,8 +93,13 @@ export default function App() {
   const [colorPalette, setColorPalette] = useState<ColorPaletteConfig>(
     DEFAULT_COLOR_PALETTE
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(() => {
+    const m = window.location.hash.match(/^#n=([\w-]+)/);
+    return m && documents.some((d) => d.id === m[1]) ? m[1] : null;
+  });
+  const [navHistory, setNavHistory] = useState<string[]>([]);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   // Sync `.dark` class on <html>
   useEffect(() => {
@@ -109,6 +115,66 @@ export default function App() {
   const { nodes: filteredNodes, edges: filteredEdges } = useMemo(
     () => filterGraphData(filters),
     [filters]
+  );
+
+  // Any navigation to a node: remember where we came from, un-hide the node if filters hide it
+  const handleSelectNode = useCallback(
+    (id: string | null) => {
+      if (id === selectedNodeId) return;
+      if (id && !filteredNodes.some((n) => n.id === id)) {
+        setFilters(createInitialFilters());
+      }
+      if (id && selectedNodeId) {
+        setNavHistory((h) => [...h.slice(-29), selectedNodeId]);
+      }
+      if (!id) setNavHistory([]);
+      setSelectedNodeId(id);
+    },
+    [selectedNodeId, filteredNodes]
+  );
+
+  const handleBack = useCallback(() => {
+    setNavHistory((h) => {
+      if (h.length === 0) return h;
+      setSelectedNodeId(h[h.length - 1]);
+      return h.slice(0, -1);
+    });
+  }, []);
+
+  // Shareable link to the selected document (#n=<id>)
+  useEffect(() => {
+    const next = selectedNodeId ? `#n=${selectedNodeId}` : '';
+    if (window.location.hash !== next) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + next);
+    }
+  }, [selectedNodeId]);
+
+  // Global shortcuts: Ctrl/Cmd+K or "/" opens search, Esc clears selection
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      const typing =
+        !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (e.key === '/' && !typing) {
+        e.preventDefault();
+        setSearchOpen(true);
+      } else if (e.key === 'Escape' && !typing && !searchOpen) {
+        handleSelectNode(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searchOpen, handleSelectNode]);
+
+  const handlePickFromSearch = useCallback(
+    (id: string) => {
+      setActiveMode('documents');
+      handleSelectNode(id);
+    },
+    [handleSelectNode]
   );
 
   const handleToggleTheme = () => {
@@ -137,6 +203,13 @@ export default function App() {
         onSelectMode={setActiveMode}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
+
+      <SearchPalette
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onPick={handlePickFromSearch}
       />
 
       {activeMode === 'documents' ? (
@@ -170,7 +243,7 @@ export default function App() {
             nodes={filteredNodes}
             edges={filteredEdges}
             selectedNodeId={selectedNodeId}
-            onSelectNode={setSelectedNodeId}
+            onSelectNode={handleSelectNode}
             colorPalette={colorPalette}
             theme={theme}
             onResetFilters={handleResetFilters}
@@ -178,8 +251,10 @@ export default function App() {
 
           <DocumentInspector
             selectedNodeId={selectedNodeId}
-            onSelectNode={setSelectedNodeId}
+            onSelectNode={handleSelectNode}
             colorPalette={colorPalette}
+            canGoBack={navHistory.length > 0}
+            onBack={handleBack}
           />
         </div>
       ) : (
