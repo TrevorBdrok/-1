@@ -1,0 +1,6 @@
+{
+  "name": "Атлас государственности КР",
+  "description": "Интерактивная графовая энциклопедия государственного устройства и законодательства Кыргызской Республики",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
