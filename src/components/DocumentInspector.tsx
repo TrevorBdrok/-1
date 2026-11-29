@@ -11,13 +11,14 @@ import {
 import { useState } from 'react';
 import { ru } from '../i18n/ru';
 import {
-  getAuthorityById,
   getDocumentById,
+  getIssuerById,
   getNodeConnections,
   getSourceById,
   getSourcesByIds,
 } from '../services/knowledgeBase';
 import { ColorPaletteConfig, DocumentNode } from '../types/graph';
+import { LegalStatusPanel } from './LegalStatusPanel';
 
 interface DocumentInspectorProps {
   selectedNodeId: string | null;
@@ -219,7 +220,7 @@ export function DocumentInspector({
     );
   }
 
-  const authority = getAuthorityById(node.issuing_authority_id);
+  const authority = getIssuerById(node.issuing_authority_id);
   const connections = getNodeConnections(node.id);
   const sources = getSourcesByIds(node.source_ids);
 
@@ -335,6 +336,8 @@ export function DocumentInspector({
       <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
         {activeTab === 'overview' && (
           <div className="space-y-5">
+            <LegalStatusPanel node={node} sources={sources} />
+
             <section className="space-y-1.5">
               <h3 className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                 Назначение и описание
@@ -388,9 +391,11 @@ export function DocumentInspector({
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                   </div>
-                  <div className="text-xs text-stone-500 dark:text-slate-400">
-                    {authority.parent_ministry}
-                  </div>
+                  {authority.subtitle && (
+                    <div className="text-xs text-stone-500 dark:text-slate-400">
+                      {authority.subtitle}
+                    </div>
+                  )}
                 </button>
               </section>
             )}
@@ -675,7 +680,7 @@ export function DocumentInspector({
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-slate-400 font-mono-tabular">
                     <span>
-                      {src.document_number} · {src.document_date}
+                      {src.document_number} · {src.document_date || ru.legal.noDate}
                     </span>
                     <span
                       className={
@@ -705,6 +710,36 @@ export function DocumentInspector({
                     <div className="text-[11px] text-stone-500 dark:text-slate-400">
                       Редакция: {src.edition_date}
                     </div>
+                    {(src.effective_date || src.termination_date) && (
+                      <div className="text-[11px] text-stone-500 dark:text-slate-400">
+                        {src.effective_date && (
+                          <span>
+                            {ru.legal.effectiveFrom}: {src.effective_date}
+                          </span>
+                        )}
+                        {src.effective_date && src.termination_date && (
+                          <span aria-hidden="true"> · </span>
+                        )}
+                        {src.termination_date && (
+                          <span className="text-rose-600 dark:text-rose-400">
+                            {ru.legal.terminatedOn}: {src.termination_date}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {src.implementation_state &&
+                      src.implementation_state !== 'не требуется' &&
+                      src.implementation_state !== 'полностью реализован' && (
+                        <div className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                          {src.implementation_state[0].toUpperCase() + src.implementation_state.slice(1)}
+                        </div>
+                      )}
+                    {src.delayed_articles_note && (
+                      <div className="text-[11px] leading-relaxed text-stone-600 dark:text-slate-300">
+                        <span className="font-medium">{ru.legal.delayedNorms}:</span>{' '}
+                        {src.delayed_articles_note}
+                      </div>
+                    )}
                   </div>
 
                   <div className="pt-1">
