@@ -15044,5 +15044,1314 @@
       "src-law-87-2018-aml"
     ],
     "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-minvodselprom-sub-cabinet",
+    "source_id": "auth-minvodselprom",
+    "target_id": "auth-cabinet",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Минводсельпром КР входит в систему исполнительной власти под руководством Кабинета Министров КР согласно ПКМ № 98 от 07.03.2024 (в ред. до ПКМ № 492 от 17.07.2026).",
+    "legal_function": "Подчинённость Минводсельпрома Кабинету Министров КР.",
+    "article_ref": "ПКМ № 98 (ред. № 492 от 17.07.2026)",
+    "legal_basis": "ПКМ КР от 07.03.2024 № 98; КЗ № 122.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-const-law-122"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-watersvc-sub-minvodselprom",
+    "source_id": "auth-water-service",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Служба водных ресурсов является подведомственным подразделением при Минводсельпроме КР согласно ПКМ № 98 от 07.03.2024.",
+    "legal_function": "Ведомственная подчинённость Службы водных ресурсов Минводсельпрому КР.",
+    "article_ref": "ПКМ № 98 от 07.03.2024",
+    "legal_basis": "ПКМ КР от 07.03.2024 № 98.",
+    "source_ids": [
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-vetsvc-sub-minvodselprom",
+    "source_id": "auth-vet-service",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Служба ветеринарии, развития животноводства, пастбищ и кормов является подведомственным органом при Минводсельпроме КР согласно ПКМ № 98 (в ред. 2025–2026 гг.).",
+    "legal_function": "Ведомственная подчинённость Ветслужбы Минводсельпрому КР.",
+    "article_ref": "ПКМ № 98 (в ред. № 321, № 338, № 492)",
+    "legal_basis": "ПКМ КР от 07.03.2024 № 98; Закон № 175.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-law-175-2014-vet"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-plantquar-sub-minvodselprom",
+    "source_id": "auth-plant-quarantine",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Департамент химизации, защиты и карантина растений действует при Минводсельпроме КР согласно структуре, утверждённой ПКМ № 98.",
+    "legal_function": "Ведомственная подчинённость Департамента карантина растений Минводсельпрому КР.",
+    "article_ref": "ПКМ № 98 от 07.03.2024",
+    "legal_basis": "ПКМ КР от 07.03.2024 № 98; Закон № 2.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-law-2-2015-quarantine"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-szvn-sub-minvodselprom",
+    "source_id": "auth-land-water-supervision",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Служба по земельному и водному надзору (СЗВН) действует при Минводсельпроме КР на основании Положения (приложение № 7 к ПКМ № 98 от 07.03.2024).",
+    "legal_function": "Ведомственная подчинённость СЗВН Минводсельпрому КР.",
+    "article_ref": "прил. № 7 к ПКМ № 98",
+    "legal_basis": "ПКМ КР от 07.03.2024 № 98 (прил. № 7).",
+    "source_ids": [
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-sanepid-sub-minzdrav",
+    "source_id": "auth-sanepid",
+    "target_id": "auth-minzdrav",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "ДПЗиГСЭН является подведомственным подразделением Министерства здравоохранения КР по госсанэпиднадзору и пищевой безопасности.",
+    "legal_function": "Ведомственная подчинённость ДПЗиГСЭН Минздраву КР.",
+    "article_ref": "ПКМ № 249; Закон № 254",
+    "legal_basis": "ПКМ КР № 249; Закон № 254 от 12.11.2025.",
+    "source_ids": [
+      "src-pkm-249-mz",
+      "src-law-254-2025-foodsafety"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-matreserve-sub-cabinet",
+    "source_id": "auth-mat-reserve",
+    "target_id": "auth-cabinet",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Фонд государственных материальных резервов при МЧС КР реализует решения Кабинета Министров КР по накоплению, хранению и разбронированию продовольственных запасов по Закону № 78.",
+    "legal_function": "Подотчётность Фонда госматрезервов Кабинету Министров КР.",
+    "article_ref": "Закон № 78 от 26.05.2014",
+    "legal_basis": "Закон КР от 26.05.2014 № 78; КЗ № 122.",
+    "source_ids": [
+      "src-law-78-2014-matreserve",
+      "src-const-law-122"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-producer-issuedby-minvod",
+    "source_id": "doc-agro-producer-coop",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Отраслевую координацию КФХ, сельхозкооперативов и органического производства (Законы № 47, № 70, № 66, № 166) осуществляет Минводсельпром КР.",
+    "legal_function": "Отраслевое администрирование аграрных субъектов.",
+    "article_ref": "Закон № 166; Закон № 66",
+    "legal_basis": "Закон № 166; Закон № 66 от 23.03.2023.",
+    "source_ids": [
+      "src-law-166-2009-agro",
+      "src-law-66-2023-organic"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pastures-issuedby-msu",
+    "source_id": "doc-agro-pastures-lease",
+    "target_id": "auth-msu",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Выдача пастбищных билетов и утверждение планов управления пастбищами осуществляются органами местного самоуправления (МСУ) по Закону № 30 «О пастбищах».",
+    "legal_function": "Полномочие МСУ по выдаче пастбищных билетов.",
+    "article_ref": "Закон № 30 от 26.01.2009",
+    "legal_basis": "Закон КР от 26.01.2009 № 30 «О пастбищах».",
+    "source_ids": [
+      "src-law-30-2009-pastures",
+      "src-law-123-msu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pastures-ref-vetsvc",
+    "source_id": "doc-agro-pastures-lease",
+    "target_id": "auth-vet-service",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Методическое сопровождение политики пастбищ и кормов на центральном уровне закреплено за Службой ветеринарии, развития животноводства, пастбищ и кормов при Минводсельпроме КР.",
+    "legal_function": "Отраслевая координация пастбищно-кормовой политики.",
+    "article_ref": "ПКМ № 98 (ред. 2025–2026); Закон № 30",
+    "legal_basis": "ПКМ КР № 98; Закон КР № 30.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-law-30-2009-pastures"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-subsidy-issuedby-minvod",
+    "source_id": "doc-agro-subsidy-credit",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Минводсельпром КР формирует и координирует отраслевые критерии программ льготного агрокредитования (ФСХ) и господдержки сельхозпроизводителей по Закону № 166.",
+    "legal_function": "Отраслевая координация аграрных субсидий и ФСХ.",
+    "article_ref": "Закон № 166",
+    "legal_basis": "Закон КР от 10.04.2009 № 166.",
+    "source_ids": [
+      "src-law-166-2009-agro",
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-irrigation-issuedby-watersvc",
+    "source_id": "doc-agro-irrigation-wua",
+    "target_id": "auth-water-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Служба водных ресурсов (и её территориальные поставщики воды) заключает договоры на поставку поливной воды с АВП и утверждает ставки ирригационных услуг по ПКМ № 207.",
+    "legal_function": "Орган заключения договоров водоподачи и утверждения ставок полива.",
+    "article_ref": "ВК № 128; Закон № 38; ПКМ № 207",
+    "legal_basis": "ВК КР № 128; Закон КР № 38; ПКМ КР от 29.04.2024 № 207.",
+    "source_ids": [
+      "src-vk-128-2025",
+      "src-law-38-2002-wua",
+      "src-pkm-207-2024-irrigation"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-wateracc-issuedby-szvn",
+    "source_id": "doc-agro-water-land-supervision",
+    "target_id": "auth-land-water-supervision",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Служба по земельному и водному надзору (СЗВН) проводит проверки с/х земель и водных объектов и контролирует госучёт использования вод по ПКМ № 544 от 13.08.2026.",
+    "legal_function": "Орган земельного и водного надзора.",
+    "article_ref": "прил. № 7 к ПКМ № 98; ПКМ № 544",
+    "legal_basis": "ПКМ КР № 98 (прил. № 7); ПКМ КР от 13.08.2026 № 544.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-pkm-544-2026-wateracc"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-animalid-issuedby-vet",
+    "source_id": "doc-vet-animal-id-passport",
+    "target_id": "auth-vet-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Идентификацию животных и ведение Единого государственного реестра СИОЖ организует и администрирует Ветеринарная служба по Закону № 91 и ПКМ № 105.",
+    "legal_function": "Орган администрирования СИОЖ.",
+    "article_ref": "Закон № 91; ПКМ № 105",
+    "legal_basis": "Закон КР № 91; ПКМ КР от 03.03.2025 № 105.",
+    "source_ids": [
+      "src-law-91-2013-animalid",
+      "src-pkm-105-2025-animalid"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-sys-animalid-issuedby-vet",
+    "source_id": "sys-animal-id",
+    "target_id": "auth-vet-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Оператором и владельцем ГИС «СИОЖ» является Служба ветеринарии, развития животноводства, пастбищ и кормов при Минводсельпроме КР.",
+    "legal_function": "Оператор ГИС СИОЖ.",
+    "article_ref": "ПКМ № 105 от 03.03.2025",
+    "legal_basis": "ПКМ КР от 03.03.2025 № 105; Закон № 91.",
+    "source_ids": [
+      "src-pkm-105-2025-animalid",
+      "src-law-91-2013-animalid"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-breeding-issuedby-vet",
+    "source_id": "doc-vet-breeding-certificate",
+    "target_id": "auth-vet-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Государственный учёт и выдачу племенных свидетельств / признание племенной продукции по Закону № 44 от 07.04.2026 осуществляет уполномоченный орган животноводства и ветеринарии при Минводсельпроме КР.",
+    "legal_function": "Уполномоченный орган в сфере племенного дела.",
+    "article_ref": "Закон № 44 от 07.04.2026",
+    "legal_basis": "Закон КР от 07.04.2026 № 44.",
+    "source_ids": [
+      "src-law-44-2026-breeding",
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-vetcert-issuedby-vet",
+    "source_id": "doc-vet-certificate-quarantine",
+    "target_id": "auth-vet-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Ветеринарные сертификаты (ВСД), заключения ВСЭ и решения о ветеринарном карантине оформляются Ветеринарной службой по Закону № 175 и Решению КТС № 317.",
+    "legal_function": "Орган выдачи ВСД и установления ветеринарного карантина.",
+    "article_ref": "Закон № 175; Решение КТС № 317",
+    "legal_basis": "Закон КР № 175; Решение КТС № 317.",
+    "source_ids": [
+      "src-law-175-2014-vet",
+      "src-ktc-317-318-eaeu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-seeds-issuedby-plant",
+    "source_id": "doc-phyto-seeds-certification",
+    "target_id": "auth-plant-quarantine",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Сортовой и семенной контроль, а также сертификацию семенного и посадочного материала по Закону № 38 осуществляют профильные структуры Минводсельпрома КР и Департамент карантина растений.",
+    "legal_function": "Госконтроль и сертификация семян.",
+    "article_ref": "Закон № 38 от 19.06.1997",
+    "legal_basis": "Закон КР № 38; ПКМ № 98.",
+    "source_ids": [
+      "src-law-38-1997-seeds",
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-phyto-issuedby-plant",
+    "source_id": "doc-phyto-certificate-quarantine",
+    "target_id": "auth-plant-quarantine",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Фитосанитарные сертификаты (ФСС), акты карантинного фитосанитарного контроля и разрешения на ввоз подкарантинной продукции (ПКМ № 678) выдаются Департаментом химизации, защиты и карантина растений.",
+    "legal_function": "Орган выдачи ФСС и разрешений на ввоз подкарантинных грузов.",
+    "article_ref": "Закон № 2; ПКМ № 678; Решение КТС № 318",
+    "legal_basis": "Закон КР № 2; ПКМ № 678; Решение КТС № 318.",
+    "source_ids": [
+      "src-law-2-2015-quarantine",
+      "src-pkm-678-2023-edulic",
+      "src-ktc-317-318-eaeu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-sys-sw-issuedby-mek",
+    "source_id": "sys-single-window-vet",
+    "target_id": "auth-mek",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Функционирование ГИС «Единое окно» в сфере внешней торговли (trade.kg) координируется в системе Минэкономики и коммерции КР для взаимодействия ВЭД-ведомств.",
+    "legal_function": "Координатор ГИС «Единое окно» в сфере ВЭД.",
+    "article_ref": "ПКМ № 250; ПКМ № 678",
+    "legal_basis": "ПКМ КР № 250; ПКМ КР № 678.",
+    "source_ids": [
+      "src-pkm-250-mek",
+      "src-pkm-678-2023-edulic"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsafety-issuedby-sanepid",
+    "source_id": "doc-food-safety-haccp",
+    "target_id": "auth-sanepid",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "ДПЗиГСЭН при Минздраве КР осуществляет государственный санитарно-эпидемиологический надзор за безопасностью готовой пищевой продукции, выдачу СГР и контроль внедрения ХАССП по Закону № 254 и ТР ТС 021/2011.",
+    "legal_function": "Надзор и регистрация СГР в сфере безопасности пищевой продукции.",
+    "article_ref": "Закон № 254; ТР ТС 021/2011",
+    "legal_basis": "Закон № 254 от 12.11.2025; ТР ТС 021/2011.",
+    "source_ids": [
+      "src-law-254-2025-foodsafety",
+      "src-trts-021-2011-food"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsec-issuedby-minvod",
+    "source_id": "doc-food-security-balance",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Мониторинг продовольственной безопасности, формирование продовольственных балансов и координацию мер по Закону № 183 осуществляет Минводсельпром КР (совместно с КМ КР и МЭК).",
+    "legal_function": "Орган ведения продовольственных балансов КР.",
+    "article_ref": "Закон № 183 (ред. № 248); ПКМ № 98",
+    "legal_basis": "Закон № 183; ПКМ КР № 98.",
+    "source_ids": [
+      "src-law-183-2008-foodsec",
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-reserve-issuedby-matres",
+    "source_id": "doc-food-state-reserve",
+    "target_id": "auth-mat-reserve",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Закладку, хранение и товарные интервенции зерна и продовольствия в государственный материальный резерв осуществляет Фонд государственных материальных резервов при МЧС КР по Закону № 78.",
+    "legal_function": "Управление государственным материальным резервом продовольствия.",
+    "article_ref": "Закон № 78 от 26.05.2014",
+    "legal_basis": "Закон КР от 26.05.2014 № 78.",
+    "source_ids": [
+      "src-law-78-2014-matreserve"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-issuedby-vet",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "auth-vet-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Ветеринарная служба рассматривает и документирует нарушения ветеринарно-санитарных правил по ст. 222 и 222-1 – 222-6 КоП № 128 и передаёт материалы с признаками эпизоотии по ст. 301 УК.",
+    "legal_function": "Контрольно-деликтное производство по ветеринарным нарушениям.",
+    "article_ref": "ст. 222, 222-1–222-6 КоП № 128; ст. 301 УК",
+    "legal_basis": "КоП КР № 128 (ред. № 103-2025); УК КР № 127 (ст. 301).",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-law-103-2025-kopvet",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-producer-used-egrul",
+    "source_id": "doc-agro-producer-coop",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Сельскохозяйственные кооперативы и крестьянские (фермерские) хозяйства с образованием юридического лица проходят государственную регистрацию в системе ЕГРЮЛ Минюста КР по Законам № 44, № 47 и № 70.",
+    "legal_function": "Госрегистрация юрлиц АПК в ЕГРЮЛ.",
+    "article_ref": "Закон № 47; Закон № 70; Закон № 44-2023",
+    "legal_basis": "Законы КР № 47, № 70, № 44-2023.",
+    "source_ids": [
+      "src-law-47-1999-farm",
+      "src-law-70-2004-coop",
+      "src-law-44-2023-reg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-producer-alt-ie",
+    "source_id": "doc-agro-producer-coop",
+    "target_id": "doc-ie-registration",
+    "relationship_type": "ALTERNATIVE_TO",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Крестьянское (фермерское) хозяйство по Закону № 47 вправе функционировать без образования юридического лица на основе налоговой регистрации ИП в органах ГНС (ПКМ № 106).",
+    "legal_function": "Регистрация КФХ без образования юрлица в налоговых органах.",
+    "article_ref": "Закон № 47; ПКМ № 106",
+    "legal_basis": "Закон КР № 47; ПКМ КР № 106.",
+    "source_ids": [
+      "src-law-47-1999-farm",
+      "src-pkm-106-2022"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-producer-req-landalloc",
+    "source_id": "doc-agro-producer-coop",
+    "target_id": "doc-land-allocation",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Ведение товарного сельскохозяйственного производства фермерским хозяйством или кооперативом опирается на предоставленные или арендованные земли сельскохозяйственного назначения по ЗК № 149.",
+    "legal_function": "Земельная основа аграрной деятельности.",
+    "article_ref": "ЗК № 149; Закон № 47",
+    "legal_basis": "Земельный кодекс КР № 149; Закон КР № 47.",
+    "source_ids": [
+      "src-zk-149-2025",
+      "src-law-47-1999-farm"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pastures-ref-landtrans",
+    "source_id": "doc-agro-pastures-lease",
+    "target_id": "doc-land-transformation",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Правовой режим пастбищ и особо ценных сельхозугодий ограничивает их перевод (трансформацию) в несельскохозяйственные категории земель по ЗК № 149 и Закону № 30.",
+    "legal_function": "Защита сельхозугодий и пастбищ при трансформации земель.",
+    "article_ref": "ЗК № 149; Закон № 30",
+    "legal_basis": "Земельный кодекс КР № 149; Закон КР № 30.",
+    "source_ids": [
+      "src-zk-149-2025",
+      "src-law-30-2009-pastures"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pastures-req-animalid",
+    "source_id": "doc-agro-pastures-lease",
+    "target_id": "doc-vet-animal-id-passport",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Выделение пастбищного билета и планирование нагрузки выпаса скота на пастбищах МСУ увязываются с учётом идентифицированного поголовья животных.",
+    "legal_function": "Соотнесение пастбищной нагрузки с поголовьем в СИОЖ.",
+    "article_ref": "Закон № 30; Закон № 91",
+    "legal_basis": "Закон № 30; Закон № 91.",
+    "source_ids": [
+      "src-law-30-2009-pastures",
+      "src-law-91-2013-animalid"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-subsidy-req-producer",
+    "source_id": "doc-agro-subsidy-credit",
+    "target_id": "doc-agro-producer-coop",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Получение льготного кредитования (ФСХ) и государственной аграрной поддержки по Закону № 166 требует подтверждённого статуса сельхозтоваропроизводителя (КФХ, кооператив или переработчик).",
+    "legal_function": "Субъектное условие получения льготного агрофинансирования.",
+    "article_ref": "Закон № 166",
+    "legal_basis": "Закон КР от 10.04.2009 № 166.",
+    "source_ids": [
+      "src-law-166-2009-agro",
+      "src-law-47-1999-farm"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-subsidy-derived-budget",
+    "source_id": "doc-agro-subsidy-credit",
+    "target_id": "doc-republican-budget",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Субсидирование процентных ставок по программам льготного агрокредитования (ФСХ) и меры поддержки АПК финансируются за счёт ассигнований республиканского бюджета по БК № 59.",
+    "legal_function": "Бюджетное источниковое обеспечение агросубсидий.",
+    "article_ref": "БК № 59; Закон № 166",
+    "legal_basis": "Бюджетный кодекс КР № 59; Закон № 166.",
+    "source_ids": [
+      "src-bk-59-2016",
+      "src-law-166-2009-agro"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-subsidy-uses-banks",
+    "source_id": "doc-agro-subsidy-credit",
+    "target_id": "auth-commercial-banks",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Выдача льготных агрокредитов по программам Кабинета Министров КР осуществляется через уполномоченные коммерческие банки с госучастием (ОАО «Айыл Банк», ОАО «Элдик Банк»).",
+    "legal_function": "Банковский канал доведения льготных кредитов до фермеров.",
+    "article_ref": "Закон № 166; КЗ № 93 (банковская система)",
+    "legal_basis": "Закон № 166; распоряжения КМ КР о ФСХ.",
+    "source_ids": [
+      "src-law-166-2009-agro",
+      "src-bk-59-2016"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-subsidy-ref-treasury",
+    "source_id": "doc-agro-subsidy-credit",
+    "target_id": "auth-treasury",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Перечисление бюджетных средств на субсидирование процентных ставок агрокредитов банкам-участникам проходит через Единый казначейский счёт Центрального казначейства при Минфине КР.",
+    "legal_function": "Казначейское исполнение субсидирования ставок ФСХ.",
+    "article_ref": "БК № 59; ПКМ № 253",
+    "legal_basis": "БК КР № 59; ПКМ КР № 253.",
+    "source_ids": [
+      "src-bk-59-2016",
+      "src-pkm-253-minfin"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-irrigation-derived-watercode",
+    "source_id": "doc-agro-irrigation-wua",
+    "target_id": "doc-water-code-permit",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Ежегодные контракты на поставку поливной воды и взимание платы за ирригационные услуги (ПКМ № 207) базируются на общем режиме водопользования Водного кодекса № 128.",
+    "legal_function": "Опора договоров орошения на базовый режим Водного кодекса № 128.",
+    "article_ref": "ВК № 128 (2025); ПКМ № 207",
+    "legal_basis": "Водный кодекс КР № 128; ПКМ № 207.",
+    "source_ids": [
+      "src-vk-128-2025",
+      "src-pkm-207-2024-irrigation"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-irrigation-req-producer",
+    "source_id": "doc-agro-irrigation-wua",
+    "target_id": "doc-agro-producer-coop",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Поливная вода поставляется сельхозтоваропроизводителям (КФХ, кооперативам, членам АВП) в пределах зоны обслуживания АВП на основе ежегодных договоров водоподачи.",
+    "legal_function": "Приоритетная поставка поливной воды через АВП.",
+    "article_ref": "Закон № 38; ВК № 128",
+    "legal_basis": "Закон № 38; ВК № 128.",
+    "source_ids": [
+      "src-law-38-2002-wua",
+      "src-vk-128-2025"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-wateracc-checks-irrigation",
+    "source_id": "doc-agro-water-land-supervision",
+    "target_id": "doc-agro-irrigation-wua",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Служба по земельному и водному надзору (СЗВН) контролирует соблюдение лимитов водозабора, порядка учёта воды (ПКМ № 544) и сохранность ирригационных систем АВП.",
+    "legal_function": "Госконтроль забора и учёта поливной воды.",
+    "article_ref": "ПКМ № 544 от 13.08.2026; прил. № 7 ПКМ № 98",
+    "legal_basis": "ПКМ КР от 13.08.2026 № 544; ПКМ КР № 98.",
+    "source_ids": [
+      "src-pkm-544-2026-wateracc",
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-wateracc-checks-pastures",
+    "source_id": "doc-agro-water-land-supervision",
+    "target_id": "doc-agro-pastures-lease",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "СЗВН проверяет целевое использование сельскохозяйственных земель и соблюдение порядка пастбищепользования, разграничивая эти полномочия с эконазором МПРЭТН.",
+    "legal_function": "Земельный надзор за пастбищами и с/х землями.",
+    "article_ref": "прил. № 7 к ПКМ № 98; ЗК № 149",
+    "legal_basis": "ПКМ КР № 98 (прил. № 7); ЗК КР № 149.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-zk-149-2025"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-wateracc-ref-ecoinsp",
+    "source_id": "doc-agro-water-land-supervision",
+    "target_id": "doc-eco-inspection-control",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Разграничение ведомственного надзора: СЗВН при Минводсельпроме контролирует водохозяйственный учёт и целевое с/х землепользование (ПКМ № 98, № 544), тогда как Служба эконазора при МПРЭТН осуществляет экологический контроль загрязнения вод и почв.",
+    "legal_function": "Разграничение земельно-водного надзора СЗВН и эконазора МПРЭТН.",
+    "article_ref": "ПКМ № 98; ПКМ № 544; ПКМ № 338",
+    "legal_basis": "ПКМ № 98; ПКМ № 544; ПКМ № 338.",
+    "source_ids": [
+      "src-pkm-98-2024-water",
+      "src-pkm-544-2026-wateracc",
+      "src-pkm-338-2021-mnrsub"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-animalid-used-sioj",
+    "source_id": "doc-vet-animal-id-passport",
+    "target_id": "sys-animal-id",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Все данные об идентифицированных животных, их владельцах, хозяйствах и ветмероприятиях вносятся и отслеживаются в Едином госреестре СИОЖ по ПКМ № 105.",
+    "legal_function": "Цифровая фиксация идентификации животных в СИОЖ.",
+    "article_ref": "Закон № 91; ПКМ № 105 от 03.03.2025",
+    "legal_basis": "Закон № 91; ПКМ КР от 03.03.2025 № 105.",
+    "source_ids": [
+      "src-law-91-2013-animalid",
+      "src-pkm-105-2025-animalid"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-breeding-req-animalid",
+    "source_id": "doc-vet-breeding-certificate",
+    "target_id": "doc-vet-animal-id-passport",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Бонитировка, геномная оценка и выдача племенного свидетельства по Закону № 44 от 07.04.2026 невозможны без индивидуальной идентификации и регистрации животного в СИОЖ.",
+    "legal_function": "Идентификация как база племенного учёта.",
+    "article_ref": "Закон № 44 (2026); Закон № 91",
+    "legal_basis": "Закон № 44 от 07.04.2026; Закон № 91.",
+    "source_ids": [
+      "src-law-44-2026-breeding",
+      "src-law-91-2013-animalid"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-vetcert-req-animalid",
+    "source_id": "doc-vet-certificate-quarantine",
+    "target_id": "doc-vet-animal-id-passport",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Оформление ветеринарного сертификата (ВСД) на перемещение, убой и выпуск животноводческой продукции требует подтверждённой прослеживаемости в реестре СИОЖ.",
+    "legal_function": "Прослеживаемость в СИОЖ как условие выдачи ВСД.",
+    "article_ref": "Закон № 91; Закон № 175; ПКМ № 105",
+    "legal_basis": "Закон № 91; Закон № 175; ПКМ № 105.",
+    "source_ids": [
+      "src-law-91-2013-animalid",
+      "src-law-175-2014-vet",
+      "src-pkm-105-2025-animalid"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-vetcert-used-singlewindow",
+    "source_id": "doc-vet-certificate-quarantine",
+    "target_id": "sys-single-window-vet",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Ветеринарные сертификаты и разрешительные документы для экспортно-импортных операций в рамках ЕАЭС и ВЭД оформляются через ГИС «Единое окно» (trade.kg).",
+    "legal_function": "Электронное оформление ВСД при ВЭД через «Единое окно».",
+    "article_ref": "Закон № 175; Решение КТС № 317",
+    "legal_basis": "Закон № 175; Решение КТС № 317.",
+    "source_ids": [
+      "src-law-175-2014-vet",
+      "src-ktc-317-318-eaeu"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-phyto-used-singlewindow",
+    "source_id": "doc-phyto-certificate-quarantine",
+    "target_id": "sys-single-window-vet",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Подача заявлений и выдача фитосанитарного сертификата и разрешения на ввоз подкарантинной продукции (ПКМ № 678) осуществляются в ГИС «Единое окно» (trade.kg) с интеграцией в «Түндүк».",
+    "legal_function": "Электронное оформление ФСС и разрешений на ввоз через «Единое окно».",
+    "article_ref": "Закон № 2; ПКМ № 678; Решение КТС № 318",
+    "legal_basis": "Закон № 2; ПКМ № 678; Решение КТС № 318.",
+    "source_ids": [
+      "src-law-2-2015-quarantine",
+      "src-pkm-678-2023-edulic",
+      "src-ktc-317-318-eaeu"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-seeds-used-phyto",
+    "source_id": "doc-phyto-seeds-certification",
+    "target_id": "doc-phyto-certificate-quarantine",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Ввоз и вывоз сертифицированного семенного и посадочного материала (Закон № 38) подлежат обязательному карантинному фитосанитарному контролю и сопровождению ФСС (Закон № 2).",
+    "legal_function": "Фитосанитарное сопровождение трансграничного оборота семян.",
+    "article_ref": "Закон № 38; Закон № 2",
+    "legal_basis": "Закон № 38; Закон № 2.",
+    "source_ids": [
+      "src-law-38-1997-seeds",
+      "src-law-2-2015-quarantine"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-sw-feeds-customs",
+    "source_id": "sys-single-window-vet",
+    "target_id": "sys-customs-as",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "ГИС «Единое окно» (trade.kg) передаёт в ЕАИС ГТС КР сведения о выданных ВСД, ФСС, разрешениях на ввоз подкарантинной продукции и СГР для таможенного оформления.",
+    "legal_function": "Межведомственный электронный обмен разрешений для таможни.",
+    "article_ref": "ТК ЕАЭС; Закон № 52; ПКМ № 678",
+    "legal_basis": "ТК ЕАЭС; Закон № 52; ПКМ № 678.",
+    "source_ids": [
+      "src-tk-eaeu-2017",
+      "src-pkm-678-2023-edulic"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-customs-req-vet",
+    "source_id": "doc-customs-release-postcontrol",
+    "target_id": "doc-vet-certificate-quarantine",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Выпуск таможенными органами подконтрольных товаров животного происхождения и скота требует подтверждённого прохождения ветеринарного контроля и наличия ВСД (Решение КТС № 317).",
+    "legal_function": "Ветеринарное условие таможенного выпуска подконтрольных товаров.",
+    "article_ref": "ТК ЕАЭС; Решение КТС № 317",
+    "legal_basis": "ТК ЕАЭС; Решение КТС № 317.",
+    "source_ids": [
+      "src-tk-eaeu-2017",
+      "src-ktc-317-318-eaeu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-customs-req-phyto",
+    "source_id": "doc-customs-release-postcontrol",
+    "target_id": "doc-phyto-certificate-quarantine",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Таможенный выпуск подкарантинной растительной продукции возможен только после карантинного фитосанитарного контроля с предъявлением ФСС и разрешения на ввоз (Решение КТС № 318, ПКМ № 678).",
+    "legal_function": "Фитосанитарное условие таможенного выпуска растительных грузов.",
+    "article_ref": "ТК ЕАЭС; Решение КТС № 318; ПКМ № 678",
+    "legal_basis": "ТК ЕАЭС; Решение КТС № 318; ПКМ № 678.",
+    "source_ids": [
+      "src-tk-eaeu-2017",
+      "src-ktc-317-318-eaeu",
+      "src-pkm-678-2023-edulic"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-vet-ref-eec",
+    "source_id": "doc-vet-certificate-quarantine",
+    "target_id": "auth-eec-eaeu",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Единые ветеринарно-санитарные требования и формы ветеринарных сертификатов при перемещении товаров в ЕАЭС определяются наднациональными актами ЕЭК (Решение КТС № 317).",
+    "legal_function": "Наднациональный стандарт ЕАЭС для ветсертификатов.",
+    "article_ref": "Решение КТС № 317; ТК ЕАЭС",
+    "legal_basis": "Решение КТС № 317; Договор о ЕАЭС.",
+    "source_ids": [
+      "src-ktc-317-318-eaeu",
+      "src-tk-eaeu-2017"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-phyto-ref-eec",
+    "source_id": "doc-phyto-certificate-quarantine",
+    "target_id": "auth-eec-eaeu",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Единые карантинные фитосанитарные требования и перечень подкарантинной продукции в ЕАЭС устанавливаются наднациональными актами ЕЭК (Решение КТС № 318).",
+    "legal_function": "Наднациональный стандарт ЕАЭС для фитосанитарного контроля.",
+    "article_ref": "Решение КТС № 318; ТК ЕАЭС",
+    "legal_basis": "Решение КТС № 318; Договор о ЕАЭС.",
+    "source_ids": [
+      "src-ktc-317-318-eaeu",
+      "src-tk-eaeu-2017"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsafety-req-vet",
+    "source_id": "doc-food-safety-haccp",
+    "target_id": "doc-vet-certificate-quarantine",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "По Закону № 254 («от поля до стола») и ст. 32 ТР ТС 021/2011 выпуск и переработка непереработанного пищевого сырья животного происхождения требуют прохождения ВСЭ и наличия ВСД.",
+    "legal_function": "Первичный ветеринарный допуск животного сырья в пищевую цепь.",
+    "article_ref": "ст. 32 ТР ТС 021/2011; Закон № 254",
+    "legal_basis": "ТР ТС 021/2011 (ст. 32); Закон № 254 от 12.11.2025.",
+    "source_ids": [
+      "src-trts-021-2011-food",
+      "src-law-254-2025-foodsafety"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsafety-ref-phyto",
+    "source_id": "doc-food-safety-haccp",
+    "target_id": "doc-phyto-certificate-quarantine",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Принцип «от поля до стола» (Закон № 254) увязывает прослеживаемость растительного пищевого сырья и кормов с фитосанитарным контролем и карантинной безопасностью.",
+    "legal_function": "Стыковка пищевой прослеживаемости и фитосанитарного контроля.",
+    "article_ref": "Закон № 254; Закон № 2",
+    "legal_basis": "Закон № 254 от 12.11.2025; Закон № 2.",
+    "source_ids": [
+      "src-law-254-2025-foodsafety",
+      "src-law-2-2015-quarantine"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsafety-ref-eec",
+    "source_id": "doc-food-safety-haccp",
+    "target_id": "auth-eec-eaeu",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Единые требования безопасности пищевой продукции и обязательность процедур ХАССП установлены наднациональным Техническим регламентом ЕАЭС ТР ТС 021/2011 (Решение КТС № 880).",
+    "legal_function": "Наднациональный техрегламент безопасности пищевой продукции ЕАЭС.",
+    "article_ref": "ТР ТС 021/2011 (Решение КТС № 880)",
+    "legal_basis": "ТР ТС 021/2011; Договор о ЕАЭС.",
+    "source_ids": [
+      "src-trts-021-2011-food"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsec-triggers-reserve",
+    "source_id": "doc-food-security-balance",
+    "target_id": "doc-food-state-reserve",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Продовольственные балансы и выявление угроз продовольственной безопасности по Закону № 183 служат основанием для накопления зерна и товарных интервенций Фонда госматрезервов (Закон № 78).",
+    "legal_function": "Переход от мониторинга продовольственного баланса к интервенциям матрезерва.",
+    "article_ref": "Закон № 183; Закон № 78",
+    "legal_basis": "Закон КР № 183; Закон КР № 78.",
+    "source_ids": [
+      "src-law-183-2008-foodsec",
+      "src-law-78-2014-matreserve"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-reserve-derived-budget",
+    "source_id": "doc-food-state-reserve",
+    "target_id": "doc-republican-budget",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Закупка, закладка и освежение материальных ценностей государственного материального резерва финансируются за счёт республиканского бюджета по БК № 59 и Закону № 78.",
+    "legal_function": "Бюджетное обеспечение государственного материального резерва.",
+    "article_ref": "Закон № 78; БК № 59",
+    "legal_basis": "Закон № 78; Бюджетный кодекс КР № 59.",
+    "source_ids": [
+      "src-law-78-2014-matreserve",
+      "src-bk-59-2016"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-foodsec-ref-customs",
+    "source_id": "doc-food-security-balance",
+    "target_id": "doc-customs-declaration",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Решения в сфере продовольственной безопасности (Закон № 183) определяют введение временных тарифных льгот на импорт или ограничений на вывоз социально значимых продтоваров при таможенном декларировании.",
+    "legal_function": "Влияние продовольственной безопасности на таможенные режимы.",
+    "article_ref": "Закон № 183; Закон № 52",
+    "legal_basis": "Закон № 183; Закон № 52.",
+    "source_ids": [
+      "src-law-183-2008-foodsec",
+      "src-law-52-2019-customs"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-vetcert-uses-offense",
+    "source_id": "doc-vet-certificate-quarantine",
+    "target_id": "doc-agro-vet-offenses-liability",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Нарушение ветеринарно-санитарных правил, режима карантина животных и обращения продукции без ВСД влечёт ответственность по ст. 222, 222-1 – 222-6 КоП № 128 или ст. 301 УК № 127.",
+    "legal_function": "Санкционная охрана ветеринарно-карантинного режима.",
+    "article_ref": "ст. 222, 222-1–222-6 КоП; ст. 301 УК",
+    "legal_basis": "КоП № 128 (ред. № 103); УК № 127 (ст. 301).",
+    "source_ids": [
+      "src-law-103-2025-kopvet",
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-wateracc-uses-offense",
+    "source_id": "doc-agro-water-land-supervision",
+    "target_id": "doc-agro-vet-offenses-liability",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Выявленные СЗВН нарушения порядка использования с/х земель, пастбищ и водохозяйственных/ирригационных объектов передаются для привлечения к ответственности по КоП № 128.",
+    "legal_function": "Переход от проверок СЗВН к административным санкциям КоП.",
+    "article_ref": "КоП № 128 (разд. VII); ПКМ № 98",
+    "legal_basis": "КоП КР № 128; ПКМ КР № 98.",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-phyto-uses-offense",
+    "source_id": "doc-phyto-certificate-quarantine",
+    "target_id": "doc-agro-vet-offenses-liability",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Нарушение правил карантина растений и ввоза/перемещения подкарантинной продукции без ФСС влечёт административную ответственность по гл. 24 КоП № 128.",
+    "legal_function": "Ответственность за нарушение фитосанитарного карантина.",
+    "article_ref": "гл. 24 КоП № 128; Закон № 2",
+    "legal_basis": "КоП КР № 128; Закон КР № 2.",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-law-2-2015-quarantine"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-uses-erpn",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "doc-offense-protocol-erpn",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Протоколы о ветеринарных, фитосанитарных и пастбищных правонарушениях по КоП № 128 подлежат обязательной регистрации в АИС ЕРПН по ПКМ № 803.",
+    "legal_function": "Фиксация административных правонарушений АПК в ЕРПН.",
+    "article_ref": "КоП № 128; ПКМ № 803",
+    "legal_basis": "КоП КР № 128; ПКМ КР № 803.",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-pkm-803-2025-erpn"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-uses-erp",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "doc-crime-report-erp",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "При наступлении тяжких последствий или распространении эпизоотий в результате нарушения ветеринарных правил (ст. 301 УК КР № 127) материалы регистрируются в ЕРП (ПКМ № 141).",
+    "legal_function": "Переход к уголовному преследованию по ст. 301 УК в ЕРП.",
+    "article_ref": "ст. 301 УК № 127; ПКМ № 141",
+    "legal_basis": "УК КР № 127 (ст. 301); ПКМ № 141.",
+    "source_ids": [
+      "src-uk-127-2021",
+      "src-pkm-141-2025-erp"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-uses-delimiter",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "doc-criminal-vs-admin-delimiter",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Разграничение административных составов гл. 24 КоП (ст. 222, 222-1 – 222-6) и уголовного состава ст. 301 УК № 127 определяется наличием эпизоотических или тяжких последствий.",
+    "legal_function": "Межкодексный делитель КоП vs УК в ветеринарии.",
+    "article_ref": "гл. 24 КоП № 128; ст. 301 УК № 127",
+    "legal_basis": "КоП № 128; УК № 127.",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-appeal-court",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "doc-court-decision",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Постановления, предписания и действия ветеринарных, фитосанитарных и земельно-водных органов могут быть обжалованы в судебном порядке по АПК № 13 / КоП № 128.",
+    "legal_function": "Судебная защита субъектов АПК.",
+    "article_ref": "АПК № 13; гл. 57 КоП № 128",
+    "legal_basis": "АПК КР № 13; КоП КР № 128.",
+    "source_ids": [
+      "src-apc-13",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-appeal-admin",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "doc-admin-complaint",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Решения и предписания подведомственных служб подлежат досудебному административному обжалованию в вышестоящий орган (Минводсельпром / Минздрав) по Закону № 210.",
+    "legal_function": "Досудебное ведомственное обжалование актов агро- и ветнадзора.",
+    "article_ref": "Закон № 210",
+    "legal_basis": "Закон КР от 31.07.2015 № 210.",
+    "source_ids": [
+      "src-law-210"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-agrooff-exec-bailiffs",
+    "source_id": "doc-agro-vet-offenses-liability",
+    "target_id": "doc-enforcement-writ",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Неуплаченные в установленный срок штрафы по делам КоП в аграрно-ветеринарной сфере и взысканный ущерб подлежат принудительному исполнению через ССИ (Закон № 15).",
+    "legal_function": "Принудительное взыскание штрафов и ущерба через ССИ.",
+    "article_ref": "Закон № 15 (ред. № 79); КоП № 128",
+    "legal_basis": "Закон КР № 15; КоП КР № 128.",
+    "source_ids": [
+      "src-law-15-exec",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-law44-repeals-law133-breeding",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-vet-breeding-certificate",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 07.04.2026 № 44 «О племенном деле в животноводстве» признал утратившим силу прежний Закон № 133 от 27.04.2009.",
+    "legal_function": "Правопреемственная отмена закона 2009 г. при переходе к Закону № 44-2026.",
+    "article_ref": "Закон № 44 от 07.04.2026; Закон № 133-2009 (утратил силу)",
+    "legal_basis": "Закон КР от 07.04.2026 № 44; Закон № 133 (Утратил силу).",
+    "source_ids": [
+      "src-law-44-2026-breeding",
+      "src-law-133-2009-breeding-old"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-law78-repeals-law75-reserve",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-food-state-reserve",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 26.05.2014 № 78 «О государственном материальном резерве» заменил и отменил прежний Закон № 75 от 16.07.1999.",
+    "legal_function": "Отмена прежнего закона 1999 г. о госматрезерве.",
+    "article_ref": "Закон № 78 от 26.05.2014; Закон № 75-1999 (утратил силу)",
+    "legal_basis": "Закон № 78 от 26.05.2014; Закон № 75 (Утратил силу).",
+    "source_ids": [
+      "src-law-78-2014-matreserve",
+      "src-law-75-1999-matreserve-old"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-law103-amends-kop-vet",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-agro-vet-offenses-liability",
+    "relationship_type": "AMENDS",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "Закон КР от 22.05.2025 № 103 дополнил Кодекс о правонарушениях № 128 статьями 222-1 – 222-6 в области ветеринарно-санитарных правил и карантина животных.",
+    "legal_function": "Дифференциация административной ответственности в ветеринарии в 2025 г.",
+    "article_ref": "Закон № 103 от 22.05.2025 (ст. 222-1–222-6 КоП)",
+    "legal_basis": "Закон КР от 22.05.2025 № 103; КоП № 128.",
+    "source_ids": [
+      "src-law-103-2025-kopvet",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-law248-amends-foodsec",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-food-security-balance",
+    "relationship_type": "AMENDS",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "Закон КР от 31.10.2025 № 248 внёс поправки в Закон № 183 от 04.08.2008 «О продовольственной безопасности Кыргызской Республики».",
+    "legal_function": "Обновление законодательства о продовольственной безопасности в 2025 г.",
+    "article_ref": "Закон № 248 от 31.10.2025",
+    "legal_basis": "Закон КР № 183 в ред. Закона № 248 от 31.10.2025.",
+    "source_ids": [
+      "src-law-183-2008-foodsec"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-law44-reqimpl",
+    "source_id": "doc-vet-breeding-certificate",
+    "target_id": "doc-subordinate-delegated-act",
+    "relationship_type": "REQUIRES_IMPLEMENTATION_BY",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "Применение положений нового Закона № 44 от 07.04.2026 о геномной оценке, бонитировке и реестрах племенной продукции требует принятия подзаконных актов Кабинета Министров КР.",
+    "legal_function": "Подзаконная имплементация Закона № 44-2026.",
+    "article_ref": "Закон № 44 от 07.04.2026",
+    "legal_basis": "Закон КР от 07.04.2026 № 44 (LRB-58).",
+    "source_ids": [
+      "src-law-44-2026-breeding"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-law254-reqimpl",
+    "source_id": "doc-food-safety-haccp",
+    "target_id": "doc-subordinate-delegated-act",
+    "relationship_type": "REQUIRES_IMPLEMENTATION_BY",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "Развертывание риск-ориентированного надзора «от поля до стола» по Закону № 254 от 12.11.2025 требует синхронизации подзаконных регламентов КМ КР между ДПЗиГСЭН и Ветслужбой.",
+    "legal_function": "Подзаконная детализация Закона № 254-2025.",
+    "article_ref": "Закон № 254 от 12.11.2025",
+    "legal_basis": "Закон КР от 12.11.2025 № 254 (LRB-61).",
+    "source_ids": [
+      "src-law-254-2025-foodsafety"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pkm98-details-minvod",
+    "source_id": "doc-subordinate-delegated-act",
+    "target_id": "auth-minvodselprom",
+    "relationship_type": "DETAILS",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "ПКМ КР № 98 от 07.03.2024 (в ред. № 321, № 338, № 492 от 17.07.2026) детализирует структуру Минводсельпрома КР и полномочия его подведомственных служб и департаментов.",
+    "legal_function": "Подзаконное закрепление компетенции Минводсельпрома.",
+    "article_ref": "ПКМ № 98 (ред. № 492 от 17.07.2026)",
+    "legal_basis": "ПКМ КР от 07.03.2024 № 98.",
+    "source_ids": [
+      "src-pkm-98-2024-water"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pkm105-impl-animalid",
+    "source_id": "doc-subordinate-delegated-act",
+    "target_id": "doc-vet-animal-id-passport",
+    "relationship_type": "IMPLEMENTS",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "ПКМ КР от 03.03.2025 № 105 реализует Закон № 91, утвердив Правила идентификации животных и Правила ведения Единого государственного реестра идентифицированных животных (СИОЖ).",
+    "legal_function": "Подзаконная реализация идентификации животных.",
+    "article_ref": "ПКМ № 105 от 03.03.2025",
+    "legal_basis": "ПКМ КР от 03.03.2025 № 105; Закон № 91.",
+    "source_ids": [
+      "src-pkm-105-2025-animalid",
+      "src-law-91-2013-animalid"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pkm207-impl-irrigation",
+    "source_id": "doc-subordinate-delegated-act",
+    "target_id": "doc-agro-irrigation-wua",
+    "relationship_type": "IMPLEMENTS",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "ПКМ КР от 29.04.2024 № 207 делегирует Службе водных ресурсов полномочия по утверждению ставок за услуги по поставке поливной воды во исполнение Водного кодекса.",
+    "legal_function": "Тарифное регулирование ирригационных услуг.",
+    "article_ref": "ПКМ № 207 от 29.04.2024",
+    "legal_basis": "ПКМ КР от 29.04.2024 № 207; ВК № 128.",
+    "source_ids": [
+      "src-pkm-207-2024-irrigation",
+      "src-vk-128-2025"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-pkm544-impl-wateracc",
+    "source_id": "doc-subordinate-delegated-act",
+    "target_id": "doc-agro-water-land-supervision",
+    "relationship_type": "IMPLEMENTS",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "ПКМ КР от 13.08.2026 № 544 утверждает Положение о порядке ведения государственного учёта и контроля использования вод во исполнение Водного кодекса № 128.",
+    "legal_function": "Введение порядка госучёта использования вод.",
+    "article_ref": "ПКМ № 544 от 13.08.2026",
+    "legal_basis": "ПКМ КР от 13.08.2026 № 544; ВК № 128.",
+    "source_ids": [
+      "src-pkm-544-2026-wateracc",
+      "src-vk-128-2025"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-eaeu-harm-vet",
+    "source_id": "doc-vet-certificate-quarantine",
+    "target_id": "doc-international-treaty",
+    "relationship_type": "HARMONIZES_WITH",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Национальный ветеринарный контроль и оформление ВСД гармонизированы с наднациональными ветеринарно-санитарными мерами ЕАЭС (Решение КТС № 317 и Договор о ЕАЭС).",
+    "legal_function": "Гармонизация с правом ЕАЭС в сфере ветеринарии.",
+    "article_ref": "Решение КТС № 317; ТК ЕАЭС",
+    "legal_basis": "Решение КТС № 317 от 18.06.2010; Закон № 175.",
+    "source_ids": [
+      "src-ktc-317-318-eaeu",
+      "src-law-175-2014-vet"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-eaeu-harm-phyto",
+    "source_id": "doc-phyto-certificate-quarantine",
+    "target_id": "doc-international-treaty",
+    "relationship_type": "HARMONIZES_WITH",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Карантинный фитосанитарный контроль и выдача ФСС в КР гармонизированы с карантинными фитосанитарными мерами ЕАЭС (Решение КТС № 318).",
+    "legal_function": "Гармонизация с правом ЕАЭС в сфере карантина растений.",
+    "article_ref": "Решение КТС № 318",
+    "legal_basis": "Решение КТС № 318 от 18.06.2010; Закон № 2.",
+    "source_ids": [
+      "src-ktc-317-318-eaeu",
+      "src-law-2-2015-quarantine"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s16-eaeu-harm-food",
+    "source_id": "doc-food-safety-haccp",
+    "target_id": "doc-international-treaty",
+    "relationship_type": "HARMONIZES_WITH",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Система безопасности пищевой продукции по Закону № 254 (ХАССП, прослеживаемость, ВСЭ) гармонизирована с Техническим регламентом ТР ТС 021/2011 (Решение КТС № 880).",
+    "legal_function": "Гармонизация пищевого законодательства КР с ТР ТС 021/2011.",
+    "article_ref": "ТР ТС 021/2011; Закон № 254",
+    "legal_basis": "ТР ТС 021/2011; Закон КР от 12.11.2025 № 254.",
+    "source_ids": [
+      "src-trts-021-2011-food",
+      "src-law-254-2025-foodsafety"
+    ],
+    "verification_status": "CONFIRMED"
   }
 ]
