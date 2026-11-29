@@ -45,6 +45,7 @@ export type DocumentCategory =
 
 export type GraphMode =
   | 'documents'
+  | 'roadmap'
   | 'legislation'
   | 'authorities'
   | 'procedures'

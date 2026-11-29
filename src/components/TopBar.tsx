@@ -9,8 +9,9 @@ interface TopBarProps {
   onToggleTheme: () => void;
 }
 
-const MODE_ORDER: GraphMode[] = [
+export const MODE_ORDER: GraphMode[] = [
   'documents',
+  'roadmap',
   'legislation',
   'authorities',
   'procedures',
@@ -24,12 +25,12 @@ export function TopBar({
   onToggleTheme,
 }: TopBarProps) {
   return (
-    <header className="h-14 shrink-0 flex items-center justify-between gap-8 px-6 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] transition-colors">
+    <header className="no-print h-14 shrink-0 flex items-center justify-between gap-4 xl:gap-8 px-4 xl:px-6 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] transition-colors">
       {/* Zone 1: Brand wordmark (single line, no extra badges) */}
       <button
         type="button"
         onClick={() => onSelectMode('documents')}
-        className="text-base font-semibold tracking-tight text-stone-900 dark:text-[#E6EDF3] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-500 rounded-sm"
+        className="text-sm xl:text-base font-semibold tracking-tight text-stone-900 dark:text-[#E6EDF3] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-500 rounded-sm"
       >
         {ru.appTitle}
       </button>
@@ -37,7 +38,7 @@ export function TopBar({
       {/* Zone 2: Concise single-line mode links */}
       <nav
         aria-label="Режимы карты"
-        className="hidden lg:flex items-center gap-6 overflow-x-auto"
+        className="hidden lg:flex items-center gap-4 xl:gap-6 overflow-x-auto"
       >
         {MODE_ORDER.map((modeKey) => {
           const mode = ru.modes[modeKey];
@@ -47,7 +48,7 @@ export function TopBar({
               key={modeKey}
               type="button"
               onClick={() => onSelectMode(modeKey)}
-              className={`relative py-4 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 ${
+              className={`relative py-4 text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 ${
                 isActive
                   ? 'text-stone-950 dark:text-white'
                   : mode.status === 'active'

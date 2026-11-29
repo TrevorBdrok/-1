@@ -16,6 +16,10 @@ import {
   RelationshipType,
   VerificationStatus,
 } from '../types/graph';
+import {
+  getPlainVerificationDescription,
+  SynonymMatchHint,
+} from './modes/ModeShared';
 
 interface FilterSidebarProps {
   filters: GraphFilterState;
@@ -180,6 +184,8 @@ export function FilterSidebar({
           )}
         </div>
 
+        <SynonymMatchHint query={filters.searchQuery} />
+
         <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-slate-400 font-mono-tabular">
           <span>
             Узлы: {visibleNodes}/{totalNodes}
@@ -341,7 +347,7 @@ export function FilterSidebar({
                       {ru.verification[status].label}
                     </div>
                     <div className="text-[11px] leading-snug text-stone-500 dark:text-slate-400">
-                      {ru.verification[status].description}
+                      {getPlainVerificationDescription(status)}
                     </div>
                   </div>
                 </label>

@@ -14,11 +14,13 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ru } from '../i18n/ru';
 import { getDocumentById, getSourcesByIds } from '../services/knowledgeBase';
+import { getNodeSvgDataUri } from '../services/nodeIcons';
 import {
   ColorPaletteConfig,
   DocumentNode,
   DocumentRelationship,
 } from '../types/graph';
+import { NodeVisualIcon } from './icons/NodeVisualIcon';
 
 interface GraphCanvasProps {
   nodes: DocumentNode[];
@@ -95,6 +97,11 @@ export function GraphCanvas({
           width: 'data(size)',
           height: 'data(size)',
           'background-color': nodeFill,
+          'background-image': 'data(iconUri)',
+          'background-fit': 'contain',
+          'background-width': '58%',
+          'background-height': '58%',
+          'background-image-opacity': 0.92,
           'border-width': 2,
           'border-color': nodeBorder,
           'transition-property': 'opacity, border-color, background-color',
@@ -234,6 +241,7 @@ export function GraphCanvas({
             category: node.category,
             verificationStatus: node.verification_status,
             size,
+            iconUri: getNodeSvgDataUri(node, theme === 'dark'),
           },
         };
       }),
@@ -333,7 +341,15 @@ export function GraphCanvas({
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
+    const isDark = theme === 'dark';
+    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
     cy.batch(() => {
+      cy.nodes().forEach((nodeEl) => {
+        const nodeObj = nodeMap.get(nodeEl.id());
+        if (nodeObj) {
+          nodeEl.data('iconUri', getNodeSvgDataUri(nodeObj, isDark));
+        }
+      });
       cy.edges().forEach((edgeEl) => {
         const edgeObj = edges.find((e) => e.id === edgeEl.id());
         if (edgeObj) {
@@ -347,7 +363,7 @@ export function GraphCanvas({
       });
       cy.style(stylesheet);
     });
-  }, [stylesheet, colorPalette, edges]);
+  }, [stylesheet, colorPalette, edges, nodes, theme]);
 
   // Highlight selected node + 1-hop neighborhood
   useEffect(() => {
@@ -486,13 +502,20 @@ export function GraphCanvas({
             top: Math.max(72, Math.min(window.innerHeight - 160, hoveredNode.y + 40)),
           }}
         >
-          <div className="flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-slate-400">
-            <span>{ru.categories[hoveredNode.node.category]}</span>
-            <span aria-hidden="true">·</span>
-            <span>{ru.verification[hoveredNode.node.verification_status].label}</span>
-          </div>
-          <div className="text-sm font-semibold text-stone-900 dark:text-white leading-snug">
-            {hoveredNode.node.name}
+          <div className="flex items-start gap-2.5">
+            <NodeVisualIcon node={hoveredNode.node} size="sm" className="mt-0.5" />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-slate-400">
+                <span className="truncate">{ru.categories[hoveredNode.node.category]}</span>
+                <span aria-hidden="true">·</span>
+                <span className="shrink-0">
+                  {ru.verification[hoveredNode.node.verification_status].label}
+                </span>
+              </div>
+              <div className="text-sm font-semibold text-stone-900 dark:text-white leading-snug">
+                {hoveredNode.node.name}
+              </div>
+            </div>
           </div>
           <p className="text-xs text-stone-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
             {hoveredNode.node.purpose}

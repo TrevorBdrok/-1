@@ -3,8 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
-import { PlannedModeView } from './components/PlannedModeView';
-import { TopBar } from './components/TopBar';
+import { MODE_ORDER, TopBar } from './components/TopBar';
+import { AppealsView } from './components/modes/AppealsView';
+import { AuthoritiesView } from './components/modes/AuthoritiesView';
+import { LegislationView } from './components/modes/LegislationView';
+import { ProceduresView } from './components/modes/ProceduresView';
+import { RoadmapTreeView } from './components/modes/RoadmapTreeView';
 import { ru } from './i18n/ru';
 import {
   DEFAULT_COLOR_PALETTE,
@@ -93,6 +97,13 @@ export default function App() {
     DEFAULT_COLOR_PALETTE
   );
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>('doc-id-card');
+  const [focusedSourceId, setFocusedSourceId] = useState<string | null>(null);
+  const [focusedAppealNodeId, setFocusedAppealNodeId] = useState<string | null>(null);
+  const [roadmapLaunch, setRoadmapLaunch] = useState<{
+    goalId: string;
+    autoOpenAppeal?: boolean;
+    nonce: number;
+  } | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Sync `.dark` class on <html>
@@ -130,6 +141,33 @@ export default function App() {
     setFilters(createInitialFilters());
   };
 
+  const handleInspectInGraph = (nodeId: string) => {
+    setSelectedNodeId(nodeId);
+    setActiveMode('documents');
+  };
+
+  const handleOpenLegislationSource = (sourceId: string) => {
+    setFocusedSourceId(sourceId);
+    setActiveMode('legislation');
+  };
+
+  const handleOpenAppealsForNode = (nodeId: string) => {
+    setFocusedAppealNodeId(nodeId);
+    setActiveMode('appeals');
+  };
+
+  const handleOpenRoadmapForNode = (
+    nodeId: string,
+    autoOpenAppeal = false
+  ) => {
+    setRoadmapLaunch({
+      goalId: nodeId,
+      autoOpenAppeal,
+      nonce: Date.now(),
+    });
+    setActiveMode('roadmap');
+  };
+
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#F7F5F0] dark:bg-[#0D1117] text-stone-900 dark:text-[#E6EDF3]">
       <TopBar
@@ -139,7 +177,31 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      {activeMode === 'documents' ? (
+      {/* Mobile & Tablet Mode Switcher */}
+      <nav
+        aria-label="Переключение режимов на мобильном экране"
+        className="no-print lg:hidden shrink-0 flex items-center gap-1 px-3 py-1.5 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] overflow-x-auto custom-scrollbar"
+      >
+        {MODE_ORDER.map((modeKey) => {
+          const isActive = activeMode === modeKey;
+          return (
+            <button
+              key={modeKey}
+              type="button"
+              onClick={() => setActiveMode(modeKey)}
+              className={`px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                isActive
+                  ? 'bg-blue-600 text-white'
+                  : 'text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-white/5'
+              }`}
+            >
+              {ru.modes[modeKey].label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {activeMode === 'documents' && (
         <div className="relative flex-1 flex min-h-0 overflow-hidden">
           {/* Mobile Filter Trigger */}
           <button
@@ -180,12 +242,49 @@ export default function App() {
             selectedNodeId={selectedNodeId}
             onSelectNode={setSelectedNodeId}
             colorPalette={colorPalette}
+            onOpenRoadmapForNode={handleOpenRoadmapForNode}
           />
         </div>
-      ) : (
-        <PlannedModeView
-          mode={activeMode}
-          onReturnToDocuments={() => setActiveMode('documents')}
+      )}
+
+      {activeMode === 'roadmap' && (
+        <RoadmapTreeView
+          launchTarget={roadmapLaunch}
+          onInspectInGraph={handleInspectInGraph}
+          onOpenLegislationSource={handleOpenLegislationSource}
+          onOpenAppealsForNode={handleOpenAppealsForNode}
+        />
+      )}
+
+      {activeMode === 'authorities' && (
+        <AuthoritiesView
+          onInspectInGraph={handleInspectInGraph}
+          onOpenLegislationSource={handleOpenLegislationSource}
+        />
+      )}
+
+      {activeMode === 'legislation' && (
+        <LegislationView
+          initialSourceId={focusedSourceId}
+          onInspectInGraph={handleInspectInGraph}
+        />
+      )}
+
+      {activeMode === 'procedures' && (
+        <ProceduresView
+          onInspectInGraph={handleInspectInGraph}
+          onOpenLegislationSource={handleOpenLegislationSource}
+          onOpenAppealsForNode={handleOpenAppealsForNode}
+          onOpenRoadmapForNode={handleOpenRoadmapForNode}
+        />
+      )}
+
+      {activeMode === 'appeals' && (
+        <AppealsView
+          initialNodeId={focusedAppealNodeId}
+          onInspectInGraph={handleInspectInGraph}
+          onOpenLegislationSource={handleOpenLegislationSource}
+          onOpenRoadmapForNode={handleOpenRoadmapForNode}
         />
       )}
     </div>

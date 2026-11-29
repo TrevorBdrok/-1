@@ -1,8 +1,8 @@
 import {
   AlertTriangle,
   ArrowRight,
-  Building2,
   CheckCircle2,
+  Compass,
   ExternalLink,
   HelpCircle,
   Network,
@@ -18,11 +18,14 @@ import {
   getSourcesByIds,
 } from '../services/knowledgeBase';
 import { ColorPaletteConfig, DocumentNode } from '../types/graph';
+import { AuthoritySealBadge, NodeVisualIcon } from './icons/NodeVisualIcon';
+import { getPlainVerificationDescription } from './modes/ModeShared';
 
 interface DocumentInspectorProps {
   selectedNodeId: string | null;
   onSelectNode: (nodeId: string | null) => void;
   colorPalette: ColorPaletteConfig;
+  onOpenRoadmapForNode?: (nodeId: string, autoOpenAppeal?: boolean) => void;
 }
 
 type InspectorTab = 'overview' | 'relations' | 'basis' | 'sources' | 'history';
@@ -31,6 +34,7 @@ export function DocumentInspector({
   selectedNodeId,
   onSelectNode,
   colorPalette,
+  onOpenRoadmapForNode,
 }: DocumentInspectorProps) {
   const [activeTab, setActiveTab] = useState<InspectorTab>('overview');
 
@@ -106,17 +110,23 @@ export function DocumentInspector({
               Этап 1 · Паспорта, ЗАГС и учёт
             </div>
             <div className="space-y-1">
-              {stage1Scenarios.map((item) => (
-                <button
-                  key={item.nodeId}
-                  type="button"
-                  onClick={() => onSelectNode(item.nodeId)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                </button>
-              ))}
+              {stage1Scenarios.map((item) => {
+                const scenarioNode = getDocumentById(item.nodeId);
+                return (
+                  <button
+                    key={item.nodeId}
+                    type="button"
+                    onClick={() => onSelectNode(item.nodeId)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      {scenarioNode && <NodeVisualIcon node={scenarioNode} size="xs" />}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -125,17 +135,23 @@ export function DocumentInspector({
               Этап 2 · Нотариат, недвижимость и обжалование
             </div>
             <div className="space-y-1">
-              {stage2Scenarios.map((item) => (
-                <button
-                  key={item.nodeId}
-                  type="button"
-                  onClick={() => onSelectNode(item.nodeId)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                </button>
-              ))}
+              {stage2Scenarios.map((item) => {
+                const scenarioNode = getDocumentById(item.nodeId);
+                return (
+                  <button
+                    key={item.nodeId}
+                    type="button"
+                    onClick={() => onSelectNode(item.nodeId)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      {scenarioNode && <NodeVisualIcon node={scenarioNode} size="xs" />}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -144,17 +160,23 @@ export function DocumentInspector({
               Этап 3 · Органы власти, гражданство и миграция
             </div>
             <div className="space-y-1">
-              {stage3Scenarios.map((item) => (
-                <button
-                  key={item.nodeId}
-                  type="button"
-                  onClick={() => onSelectNode(item.nodeId)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                </button>
-              ))}
+              {stage3Scenarios.map((item) => {
+                const scenarioNode = getDocumentById(item.nodeId);
+                return (
+                  <button
+                    key={item.nodeId}
+                    type="button"
+                    onClick={() => onSelectNode(item.nodeId)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      {scenarioNode && <NodeVisualIcon node={scenarioNode} size="xs" />}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -163,17 +185,23 @@ export function DocumentInspector({
               Этап 4 · Высшая власть, суды, ССИ, прокуратура и МСУ
             </div>
             <div className="space-y-1">
-              {stage4Scenarios.map((item) => (
-                <button
-                  key={item.nodeId}
-                  type="button"
-                  onClick={() => onSelectNode(item.nodeId)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                </button>
-              ))}
+              {stage4Scenarios.map((item) => {
+                const scenarioNode = getDocumentById(item.nodeId);
+                return (
+                  <button
+                    key={item.nodeId}
+                    type="button"
+                    onClick={() => onSelectNode(item.nodeId)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      {scenarioNode && <NodeVisualIcon node={scenarioNode} size="xs" />}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -182,17 +210,23 @@ export function DocumentInspector({
               Этап 5 · Здравоохранение, ОМС, МСЭК, пенсии и пособия
             </div>
             <div className="space-y-1">
-              {stage5Scenarios.map((item) => (
-                <button
-                  key={item.nodeId}
-                  type="button"
-                  onClick={() => onSelectNode(item.nodeId)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                </button>
-              ))}
+              {stage5Scenarios.map((item) => {
+                const scenarioNode = getDocumentById(item.nodeId);
+                return (
+                  <button
+                    key={item.nodeId}
+                    type="button"
+                    onClick={() => onSelectNode(item.nodeId)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      {scenarioNode && <NodeVisualIcon node={scenarioNode} size="xs" />}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -201,17 +235,23 @@ export function DocumentInspector({
               Этап 6 · Налоги, бизнес, лицензирование и споры
             </div>
             <div className="space-y-1">
-              {stage6Scenarios.map((item) => (
-                <button
-                  key={item.nodeId}
-                  type="button"
-                  onClick={() => onSelectNode(item.nodeId)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                </button>
-              ))}
+              {stage6Scenarios.map((item) => {
+                const scenarioNode = getDocumentById(item.nodeId);
+                return (
+                  <button
+                    key={item.nodeId}
+                    type="button"
+                    onClick={() => onSelectNode(item.nodeId)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left rounded-md border border-stone-200 dark:border-white/10 hover:border-blue-500 dark:hover:border-blue-400 text-stone-800 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      {scenarioNode && <NodeVisualIcon node={scenarioNode} size="xs" />}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -269,9 +309,16 @@ export function DocumentInspector({
           </button>
         </div>
 
-        <h2 className="text-lg font-semibold leading-snug text-stone-950 dark:text-white">
-          {node.name}
-        </h2>
+        <div className="flex items-start gap-3">
+          {node.node_type === 'authority' ? (
+            <AuthoritySealBadge shortName={node.short_name} node={node} compact />
+          ) : (
+            <NodeVisualIcon node={node} size="md" className="mt-0.5" />
+          )}
+          <h2 className="text-lg font-semibold leading-snug text-stone-950 dark:text-white">
+            {node.name}
+          </h2>
+        </div>
 
         <div className="text-[11px] text-stone-500 dark:text-slate-400 font-mono-tabular">
           <span>ID: {node.id}</span>
@@ -283,17 +330,35 @@ export function DocumentInspector({
           </span>
         </div>
 
-        {/* Explicit caution notice for UNVERIFIED or PARTIALLY_CONFIRMED */}
+        {/* Explicit plain-language caution notice */}
         {node.verification_status !== 'CONFIRMED' && (
           <div className="p-3 rounded-lg border border-stone-200 dark:border-white/12 bg-stone-50 dark:bg-[#0D1117] text-xs leading-relaxed text-stone-700 dark:text-slate-300 flex items-start gap-2.5">
             <VerificationIcon
               className={`w-4 h-4 mt-0.5 shrink-0 ${verificationColor}`}
             />
-            <span>
-              {node.verification_status === 'UNVERIFIED'
-                ? ru.ui.unverifiedWarning
-                : ru.ui.partialWarning}
-            </span>
+            <span>{getPlainVerificationDescription(node.verification_status)}</span>
+          </div>
+        )}
+
+        {onOpenRoadmapForNode && node.node_type !== 'authority' && (
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenRoadmapForNode(node.id, false)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>Построить в «Дереве пути»</span>
+            </button>
+            {node.refusal_and_appeal && (
+              <button
+                type="button"
+                onClick={() => onOpenRoadmapForNode(node.id, true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-rose-300 dark:border-rose-500/40 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer"
+              >
+                <span>Ветка обжалования</span>
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -379,18 +444,28 @@ export function DocumentInspector({
                 <button
                   type="button"
                   onClick={() => onSelectNode(authority.id)}
-                  className="w-full text-left p-3 rounded-lg border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#0D1117] hover:border-purple-400 dark:hover:border-purple-500/60 transition-colors cursor-pointer space-y-1"
+                  className="w-full text-left p-3 rounded-lg border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#0D1117] hover:border-purple-400 dark:hover:border-purple-500/60 transition-colors cursor-pointer flex items-center gap-3"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-900 dark:text-white">
-                      <Building2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
-                      <span>{authority.name}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                  <AuthoritySealBadge
+                    shortName={authority.short_name}
+                    compact
+                    node={{
+                      id: authority.id,
+                      node_type: 'authority',
+                      category: 'authority',
+                      name: authority.name,
+                      short_name: authority.short_name,
+                    }}
+                  />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="text-sm font-medium text-stone-900 dark:text-white leading-snug">
+                      {authority.name}
+                    </div>
+                    <div className="text-xs text-stone-500 dark:text-slate-400 truncate">
+                      {authority.parent_ministry}
+                    </div>
                   </div>
-                  <div className="text-xs text-stone-500 dark:text-slate-400">
-                    {authority.parent_ministry}
-                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 </button>
               </section>
             )}
@@ -440,8 +515,9 @@ export function DocumentInspector({
                         <button
                           type="button"
                           onClick={() => onSelectNode(target.id)}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer text-left"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer text-left"
                         >
+                          <NodeVisualIcon node={target} size="xs" />
                           <span>{target.name}</span>
                           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                         </button>
@@ -523,8 +599,9 @@ export function DocumentInspector({
                         <button
                           type="button"
                           onClick={() => onSelectNode(source.id)}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer text-left"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer text-left"
                         >
+                          <NodeVisualIcon node={source} size="xs" />
                           <span>{source.name}</span>
                           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                         </button>

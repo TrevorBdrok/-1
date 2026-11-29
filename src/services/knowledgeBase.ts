@@ -78,6 +78,8 @@ export function getNodeConnections(nodeId: string): NodeConnections {
   return { outgoing, incoming };
 }
 
+import { matchQueryWithSynonyms } from './searchSynonyms';
+
 export interface GraphFilterState {
   searchQuery: string;
   visibleCategories: Set<DocumentCategory>;
@@ -90,7 +92,7 @@ export function filterGraphData(filters: GraphFilterState): {
   nodes: DocumentNode[];
   edges: DocumentRelationship[];
 } {
-  const query = filters.searchQuery.trim().toLowerCase();
+  const query = filters.searchQuery.trim();
 
   const matchingNodes = documents.filter((doc) => {
     if (!filters.visibleCategories.has(doc.category)) return false;
@@ -98,21 +100,18 @@ export function filterGraphData(filters: GraphFilterState): {
 
     if (!query) return true;
 
-    const inTitle =
-      doc.name.toLowerCase().includes(query) ||
-      doc.short_name.toLowerCase().includes(query);
-    const inDesc =
-      doc.description.toLowerCase().includes(query) ||
-      doc.legal_basis.toLowerCase().includes(query) ||
-      doc.legal_meaning.toLowerCase().includes(query);
     const docSources = getSourcesByIds(doc.source_ids);
-    const inSources = docSources.some(
-      (s) =>
-        s.title.toLowerCase().includes(query) ||
-        s.document_number.toLowerCase().includes(query)
-    );
+    const { matched } = matchQueryWithSynonyms(query, [
+      doc.name,
+      doc.short_name,
+      doc.description,
+      doc.legal_basis,
+      doc.legal_meaning,
+      ...doc.situations,
+      ...docSources.flatMap((s) => [s.title, s.document_number, s.article]),
+    ]);
 
-    return inTitle || inDesc || inSources;
+    return matched;
   });
 
   const visibleNodeIds = new Set(matchingNodes.map((n) => n.id));
@@ -135,3 +134,112 @@ export function filterGraphData(filters: GraphFilterState): {
 
   return { nodes: matchingNodes, edges: matchingEdges };
 }
+
+const nodesBySourceIndex = new Map<string, DocumentNode[]>();
+for (const doc of documents) {
+  for (const srcId of doc.source_ids) {
+    const list = nodesBySourceIndex.get(srcId);
+    if (list) {
+      list.push(doc);
+    } else {
+      nodesBySourceIndex.set(srcId, [doc]);
+    }
+  }
+}
+
+const relsBySourceIndex = new Map<string, DocumentRelationship[]>();
+for (const rel of relationships) {
+  for (const srcId of rel.source_ids) {
+    const list = relsBySourceIndex.get(srcId);
+    if (list) {
+      list.push(rel);
+    } else {
+      relsBySourceIndex.set(srcId, [rel]);
+    }
+  }
+}
+
+export function getNodesBySourceId(sourceId: string): DocumentNode[] {
+  return nodesBySourceIndex.get(sourceId) ?? [];
+}
+
+export function getRelationshipsBySourceId(sourceId: string): DocumentRelationship[] {
+  return relsBySourceIndex.get(sourceId) ?? [];
+}
+
+export function getDocumentsIssuedByAuthority(authorityId: string): DocumentNode[] {
+  const seen = new Set<string>();
+  const result: DocumentNode[] = [];
+
+  for (const doc of documents) {
+    if (doc.id !== authorityId && doc.issuing_authority_id === authorityId) {
+      seen.add(doc.id);
+      result.push(doc);
+    }
+  }
+
+  for (const rel of relationships) {
+    if (rel.relationship_type === 'ISSUED_BY' && rel.target_id === authorityId) {
+      const sourceNode = documentMap.get(rel.source_id);
+      if (sourceNode && sourceNode.id !== authorityId && !seen.has(sourceNode.id)) {
+        seen.add(sourceNode.id);
+        result.push(sourceNode);
+      }
+    }
+  }
+
+  return result;
+}
+
+export interface RepealReformPair {
+  relationship: DocumentRelationship;
+  targetNode: DocumentNode | undefined;
+  repealedSources: Source[];
+  activeSources: Source[];
+  sortDate: string;
+}
+
+export function getRepealReformPairs(): RepealReformPair[] {
+  const pairs: RepealReformPair[] = [];
+
+  for (const rel of relationships) {
+    const isLegislativeReform =
+      rel.relationship_type === 'REPEALS' ||
+      (rel.relationship_type === 'REPLACES' &&
+        rel.source_id === 'doc-amending-introductory-act');
+    if (!isLegislativeReform) continue;
+
+    const relSources = getSourcesByIds(rel.source_ids);
+    const repealedSources = relSources.filter(
+      (s) => s.legal_status === 'Утратил силу'
+    );
+    const activeSources = relSources.filter(
+      (s) => s.legal_status !== 'Утратил силу'
+    );
+    const targetNode = documentMap.get(rel.target_id);
+    const primaryDate =
+      activeSources[0]?.effective_date ||
+      activeSources[0]?.document_date ||
+      repealedSources[0]?.termination_date ||
+      '';
+
+    pairs.push({
+      relationship: rel,
+      targetNode,
+      repealedSources,
+      activeSources,
+      sortDate: primaryDate,
+    });
+  }
+
+  return pairs.sort((a, b) => {
+    if (a.sortDate !== b.sortDate) {
+      return b.sortDate.localeCompare(a.sortDate);
+    }
+    return a.relationship.article_ref.localeCompare(
+      b.relationship.article_ref,
+      'ru'
+    );
+  });
+}
+
