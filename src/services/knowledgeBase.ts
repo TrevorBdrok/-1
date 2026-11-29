@@ -51,34 +51,6 @@ export function getAuthorityById(id: string | null): Authority | undefined {
   return authorityMap.get(id);
 }
 
-export interface IssuerInfo {
-  id: string;
-  name: string;
-  subtitle?: string;
-}
-
-/**
- * Resolves an issuing authority for display. `authorities.json` holds only the
- * early-stage bodies; later ones exist solely as `node_type: "authority"` nodes
- * in `documents.json`, so we fall back to those.
- */
-export function getIssuerById(id: string | null | undefined): IssuerInfo | undefined {
-  if (!id) return undefined;
-  const legacy = authorityMap.get(id);
-  if (legacy) {
-    return { id: legacy.id, name: legacy.name, subtitle: legacy.parent_ministry || undefined };
-  }
-  const node = documentMap.get(id);
-  if (node) {
-    return {
-      id: node.id,
-      name: node.name,
-      subtitle: node.short_name && node.short_name !== node.name ? node.short_name : undefined,
-    };
-  }
-  return undefined;
-}
-
 export interface NodeConnections {
   outgoing: Array<{ relationship: DocumentRelationship; target: DocumentNode }>;
   incoming: Array<{ relationship: DocumentRelationship; source: DocumentNode }>;
