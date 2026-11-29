@@ -14282,14 +14282,14 @@
     "color_group": "blue",
     "description": "Обучение в общеобразовательной школе или очное обучение по аккредитованным программам НПО/СПО/ВПО является законным основанием для отсрочки от призыва (Закон № 43, обмен с Минобразования в ЦТС «Аскер» по ПКМ № 632).",
     "legal_function": "Межкластерный маршрут Образование -> Отсрочка от призыва.",
-    "article_ref": "Закон № 43; ПКМ № 632; Закон № 179",
+    "article_ref": "Ст. 33 Закона № 43-2009 (отсрочка по очному обучению)",
     "legal_basis": "Закон № 43; ПКМ № 632 от 21.09.2026; Закон № 179.",
     "source_ids": [
       "src-law-43-military",
       "src-pkm-632-2026-asker",
       "src-law-179-2023-edu"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s13-conscript-ref-eduaccred",
@@ -14317,13 +14317,13 @@
     "color_group": "gray",
     "description": "Семейные основания для отсрочки или альтернативной службы (содержание детей, родителей-инвалидов I–II группы, многодетная семья) подтверждаются документами ЗАГС (свидетельства о браке/рождении).",
     "legal_function": "Связка актов ЗАГС с семейными отсрочками и альтернативной службой.",
-    "article_ref": "Закон № 43; ПКМ № 545",
+    "article_ref": "Ст. 33 Закона № 43-2009 (отсрочка по семейным обстоятельствам)",
     "legal_basis": "Закон № 43; ПКМ № 545 от 01.09.2025.",
     "source_ids": [
       "src-law-43-military",
       "src-pkm-545-2025-altservice"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s13-conscript-to-complaint",
@@ -14476,13 +14476,13 @@
     "color_group": "red",
     "description": "Уклонение резервиста/военнообязанного от сборов (ст. 421 КоП — 100/200 РП) и уклонение от мобилизации (ст. 363 УК) или воинские преступления (ст. 361–365 УК) разграничиваются между КоП № 128 и УК № 127.",
     "legal_function": "Деликтный контур призыва, сборов и мобилизации.",
-    "article_ref": "ст. 421 КоП № 128; ст. 361–365 УК № 127",
+    "article_ref": "гл. 45 КоП № 128; ст. 385 УК № 127; Закон № 43",
     "legal_basis": "КоП № 128; УК № 127.",
     "source_ids": [
       "src-kop-128-2021",
       "src-uk-127-2021"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s13-evasion-to-kop",
@@ -14525,13 +14525,13 @@
     "color_group": "red",
     "description": "Преступления против военной службы и уклонение от призыва по мобилизации (ст. 361–365 УК КР № 127) расследуются в рамках досудебного производства по УПК КР № 129 с регистрацией в ЕРП.",
     "legal_function": "Уголовно-процессуальный контур военных преступлений и мобилизации.",
-    "article_ref": "ст. 361–365 УК № 127; УПК № 129",
+    "article_ref": "ст. 385 (ч. 1, ч. 2), гл. 50 ст. 361–365 УК № 127",
     "legal_basis": "УК № 127; УПК № 129; ПКМ № 141.",
     "source_ids": [
       "src-uk-127-2021",
       "src-upk-129-2021"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s13-evasion-used-erp",
@@ -14558,13 +14558,13 @@
     "color_group": "gray",
     "description": "Разграничение административных проступков воинского учёта/сборов (гл. 45 КоП № 128) и уголовных преступлений (гл. 49–50 УК № 127) опирается на 2-уровневый деликтный делитель.",
     "legal_function": "Чёткое разделение КоП vs УК в сфере военной безопасности.",
-    "article_ref": "КоП № 128 (гл. 45) vs УК № 127 (гл. 49–50)",
+    "article_ref": "гл. 45 КоП № 128 vs ст. 385 УК № 127",
     "legal_basis": "КоП № 128; УК № 127.",
     "source_ids": [
       "src-kop-128-2021",
       "src-uk-127-2021"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s13-evasion-to-ssi",
@@ -19494,14 +19494,14 @@
     "color_group": "yellow",
     "description": "Необоснованный отказ в предоставлении информации либо нарушение сроков ответа обжалуются в административном и судебном порядке.",
     "legal_function": "Обжалование отказа в доступе к информации",
-    "article_ref": "Закон № 217; Закон № 210; АПК № 13",
+    "article_ref": "Ст. 17 Закона № 217-2023 (10+10 / 15 раб. дн.); Закон № 210; АПК № 13",
     "legal_basis": "Закон № 217; Закон № 210; АПК № 13.",
     "source_ids": [
       "src-law-217-2023-infoaccess",
       "src-law-210",
       "src-apc-13"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s19-media-ref-complaint",
@@ -19683,13 +19683,13 @@
     "color_group": "red",
     "description": "Нарушения требований по обработке и защите персональных данных влекут ответственность по КоП № 128 и смежным нормам УК № 127.",
     "legal_function": "Деликтная ответственность за утечки ПДн",
-    "article_ref": "ПКМ № 384; КоП № 128",
+    "article_ref": "ст. 228-1 (Закон № 150-2026), ст. 228, 228-2 КоП № 128; ПКМ № 384",
     "legal_basis": "ПКМ № 384; КоП № 128.",
     "source_ids": [
       "src-pkm-384-2026-pdn",
       "src-kop-128-2021"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s19-tm-used-offenses",
@@ -19718,13 +19718,13 @@
     "color_group": "red",
     "description": "Нарушение правил размещения и достоверности рекламы влечёт ответственность по КоП № 128.",
     "legal_function": "Административная ответственность за рекламу",
-    "article_ref": "Закон № 155; КоП № 128",
+    "article_ref": "ст. 403, 405, 107 ч. 2 КоП № 128; Закон № 155",
     "legal_basis": "Закон № 155; КоП № 128.",
     "source_ids": [
       "src-law-155-1998-adv",
       "src-kop-128-2021"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s19-offenses-used-erpn",
@@ -19735,13 +19735,13 @@
     "color_group": "red",
     "description": "Административные правонарушения в сфере ПДн, доступа к информации, СМИ, рекламы и ИС фиксируются в ЕРПН по КоП № 128.",
     "legal_function": "Регистрация в ЕРПН",
-    "article_ref": "КоП № 128; ПКМ № 803",
+    "article_ref": "ст. 107-1, 228, 228-1, 228-2, 403, 405, 413-1 КоП № 128; ПКМ № 803",
     "legal_basis": "КоП № 128; ПКМ № 803.",
     "source_ids": [
       "src-kop-128-2021",
       "src-pkm-803-2025-erpn"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s19-offenses-used-erp",
@@ -20639,13 +20639,13 @@
     "color_group": "green",
     "description": "Суды КР рассматривают дела об уклонении от призыва/воинских преступлениях (гл. 49–50 УК) и жалобы на постановления КоП гл. 45.",
     "legal_function": "Судебное рассмотрение дел о воинских нарушениях.",
-    "article_ref": "КоП № 128 гл. 45; УК № 127 гл. 49–50",
+    "article_ref": "п. 1 ч. 3 ст. 454 КоП № 128 (ст. 421–422); ст. 385, гл. 50 УК № 127",
     "legal_basis": "КоП № 128 гл. 45; УК № 127 гл. 49–50",
     "source_ids": [
       "src-kop-128-2021",
       "src-uk-127-2021"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s20-inst-pres-admin-president",
@@ -20849,7 +20849,7 @@
       "src-law-217-2023-infoaccess",
       "src-law-241-npa"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s20-bridge-public-info-access-international-eco-conventions",
@@ -20866,7 +20866,7 @@
       "src-law-217-2023-infoaccess",
       "src-treaty-aarhus-2001"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s20-bridge-renewable-energy-res-eia-public-hearing",
@@ -21077,12 +21077,12 @@
     "color_group": "gray",
     "description": "Регистрацию кандидатов, организацию кампаний и определение результатов выборов Президента КР и депутатов ЖК КР проводит ЦИК КР.",
     "legal_function": "Проведение общереспубликанских выборов",
-    "article_ref": "КЗ № 68 (ред. 2025 г.)",
+    "article_ref": "КЗ № 68 (ред. № 113-2025: 30 округов / 90 мандатов, залог 1 млн сом.)",
     "legal_basis": "КЗ № 68 (ред. 2025 г.)",
     "source_ids": [
       "src-const-law-68-2011-elections"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s21-locelec-issued-oik",
@@ -21109,12 +21109,12 @@
     "color_group": "gray",
     "description": "Подготовку, проведение и подведение итогов референдума КР осуществляет ЦИК КР (КЗ № 106 от 08.07.2026).",
     "legal_function": "Организация всенародного голосования",
-    "article_ref": "КЗ № 106 от 08.07.2026",
+    "article_ref": "КЗ № 106 от 08.07.2026 (кворум >30%, >50%, >=300 тыс. подписей)",
     "legal_basis": "КЗ № 106 от 08.07.2026",
     "source_ids": [
       "src-const-law-106-2026-referendum"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s21-eldisp-used-courts",
@@ -21158,12 +21158,12 @@
     "color_group": "gray",
     "description": "Акты реагирования, представления в КС КР и парламентские доклады оформляются Акыйкатчы КР.",
     "legal_function": "Вынесение актов реагирования Акыйкатчы",
-    "article_ref": "КЗ № 203 от 22.09.2025",
+    "article_ref": "Ст. 14 КЗ № 203 от 22.09.2025 (месячный срок принятия мер)",
     "legal_basis": "КЗ № 203 от 22.09.2025",
     "source_ids": [
       "src-const-law-203-2025-ombudsman"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s21-gsgz-issued-mchs",
@@ -21191,12 +21191,12 @@
     "color_group": "gray",
     "description": "Чрезвычайное положение вводится указом Президента КР с последующим утверждением Жогорку Кенешем КР.",
     "legal_function": "Введение конституционного режима ЧП",
-    "article_ref": "КЗ № 135 от 24.10.1998",
+    "article_ref": "Ст. 13 КЗ № 135 от 24.10.1998 (30/60 суток, 3-дневное утверждение ЖК)",
     "legal_basis": "КЗ № 135 от 24.10.1998",
     "source_ids": [
       "src-const-law-135-1998-emerg"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s21-fire-issued-firesup",
@@ -21514,13 +21514,13 @@
     "color_group": "gray",
     "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Конституционный Закон КР от 08.07.2026 № 106 признал утратившим силу прежний КЗ КР от 31.10.2016 № 173 «О референдуме КР».",
     "legal_function": "Отмена прежнего закона о референдуме 2016 г.",
-    "article_ref": "КЗ № 106 от 08.07.2026",
+    "article_ref": "КЗ № 106 от 08.07.2026 (вступил 21.07.2026, отм. КЗ № 173-2016)",
     "legal_basis": "КЗ № 106 от 08.07.2026",
     "source_ids": [
       "src-const-law-106-2026-referendum",
       "src-const-law-173-2016-ref-old"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED",
+    "verification_status": "CONFIRMED",
     "temporal_note": "КЗ № 173-2016 (утратил силу с вступлением КЗ № 106 от 08.07.2026)"
   },
   {
@@ -21611,8 +21611,8 @@
       "src-pkm-251-2025-firerules",
       "src-pp-381-2018-firerules-old"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED",
-    "temporal_note": "ПП № 381-2018 утратило силу по п. 4 ПКМ № 251 от 13.05.2025"
+    "verification_status": "CONFIRMED",
+    "temporal_note": "ПП № 381 от 22.08.2018 утратило силу с 26.05.2025 (вступление ПКМ № 251 от 13.05.2025 через 10 дн. после публикации «Эркин-Тоо» № 35 от 16.05.2025)."
   },
   {
     "id": "rel-s21-tizme-ref-tunduk",
@@ -21711,7 +21711,7 @@
       "src-const-law-106-2026-referendum",
       "src-law-241-npa"
     ],
-    "verification_status": "PARTIALLY_CONFIRMED"
+    "verification_status": "CONFIRMED"
   },
   {
     "id": "rel-s21-eldisp-used-erp",
@@ -21996,6 +21996,3058 @@
     "legal_basis": "Ст. 143 КоП; ст. 275 УК",
     "source_ids": [
       "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-csm-under-mek",
+    "source_id": "auth-kyrgyzstandart",
+    "target_id": "auth-mek",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Центр по стандартизации и метрологии («Кыргызстандарт») является подведомственным подразделением МЭК КР (ПП № 91, ПКМ № 300).",
+    "legal_function": "Ведомственная подчинённость в сфере стандартизации и метрологии",
+    "article_ref": "ПП № 91; ПКМ № 300",
+    "legal_basis": "ПП № 91 от 12.02.2010; ПКМ № 300 от 10.12.2021",
+    "source_ids": [
+      "src-pp-91-2010-csm",
+      "src-pkm-300-2021-antimonopoly"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-kca-under-mek",
+    "source_id": "auth-kca",
+    "target_id": "auth-mek",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Кыргызский центр аккредитации (КЦА) действует при Министерстве экономики и коммерции КР (ПП № 795, ПКМ № 300).",
+    "legal_function": "Ведомственная подчинённость национального органа аккредитации",
+    "article_ref": "ПП № 795; ПКМ № 300",
+    "legal_basis": "ПП № 795 от 16.11.2006; ПКМ № 300 от 10.12.2021",
+    "source_ids": [
+      "src-pp-795-2006-kca",
+      "src-pkm-300-2021-antimonopoly"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankruptcy-under-mek",
+    "source_id": "auth-bankruptcy-dept",
+    "target_id": "auth-mek",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Департамент по делам банкротства является подведомственным подразделением МЭК КР (ПКМ № 300, ПКМ № 250).",
+    "legal_function": "Ведомственная подчинённость органа по делам несостоятельности",
+    "article_ref": "ПКМ № 300; ПКМ № 250",
+    "legal_basis": "ПКМ № 300 от 10.12.2021; ПКМ № 250 от 15.11.2021",
+    "source_ids": [
+      "src-pkm-300-2021-antimonopoly",
+      "src-pkm-250-mek"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-nai-under-president",
+    "source_id": "auth-invest-agency",
+    "target_id": "auth-president",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Национальное агентство по инвестициям действует при Президенте КР и реализует единую инвестполитику (УП № 115, ред. УП № 339).",
+    "legal_function": "Статус НАИ при Президенте КР",
+    "article_ref": "УП № 115 от 15.04.2022",
+    "legal_basis": "УП № 115 от 15.04.2022 (ред. УП № 339 от 30.09.2026)",
+    "source_ids": [
+      "src-ukaz-115-2022-nai"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-under-nai",
+    "source_id": "auth-ppp-center",
+    "target_id": "auth-invest-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "ГУ «Центр ГЧП» находится в ведении Национального агентства по инвестициям при Президенте КР (ПКМ № 556).",
+    "legal_function": "Ведомственное подчинение Центра ГЧП НАИ КР",
+    "article_ref": "ПКМ № 556 от 07.10.2022",
+    "legal_basis": "ПКМ № 556 от 07.10.2022",
+    "source_ids": [
+      "src-pkm-556-2022-ppp",
+      "src-ukaz-115-2022-nai"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-under-cabinet",
+    "source_id": "auth-htp-directorate",
+    "target_id": "auth-cabinet",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Дирекция и Наблюдательный совет ПВТ КР созданы и функционируют по решению Правительства/Кабинета Министров КР (ПП № 267).",
+    "legal_function": "Учреждение и нормативная подотчётность ПВТ КР",
+    "article_ref": "ПП № 267; Закон № 84",
+    "legal_basis": "Закон № 84 от 08.07.2011; ПП № 267 от 02.05.2012",
+    "source_ids": [
+      "src-pp-267-2012-htp",
+      "src-law-84-2011-htp"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-consumer-issued-antimonop",
+    "source_id": "doc-consumer-protection-claim",
+    "target_id": "auth-antimonopoly",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Госантимонополия при МЭК КР осуществляет государственный контроль за соблюдением законодательства о защите прав потребителей и рассматривает жалобы граждан.",
+    "legal_function": "Административная защита прав потребителей",
+    "article_ref": "Закон № 90; ПКМ № 300",
+    "legal_basis": "Закон № 90 от 10.12.1997; ПКМ № 300 от 10.12.2021",
+    "source_ids": [
+      "src-law-90-1997-consumer",
+      "src-pkm-300-2021-antimonopoly"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-consumer-used-courts",
+    "source_id": "doc-consumer-protection-claim",
+    "target_id": "auth-courts",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Иски потребителей о расторжении договора, обмене, взыскании неустойки и компенсации морального вреда рассматриваются судами по ГПК № 14.",
+    "legal_function": "Судебная защита прав потребителей",
+    "article_ref": "Закон № 90; ГПК № 14",
+    "legal_basis": "Закон № 90 от 10.12.1997; ГПК № 14",
+    "source_ids": [
+      "src-law-90-1997-consumer",
+      "src-gpk-14"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-consumer-ref-adv",
+    "source_id": "doc-consumer-protection-claim",
+    "target_id": "doc-advertising-regulation",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Недостоверная информация о товаре/услуге и недобросовестная реклама пересекаются в контрольной практике Госантимонополии.",
+    "legal_function": "Защита потребителя от введения в заблуждение",
+    "article_ref": "Закон № 90; Закон № 155",
+    "legal_basis": "Закон № 90 от 10.12.1997; Закон № 155-1998",
+    "source_ids": [
+      "src-law-90-1997-consumer",
+      "src-law-155-1998-adv"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-consumer-req-techreg",
+    "source_id": "doc-consumer-protection-claim",
+    "target_id": "doc-techreg-conformity-cert",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Требования к безопасности товаров для потребителей определяются техническими регламентами и документами оценки соответствия.",
+    "legal_function": "Опора потребительской безопасности на ТР",
+    "article_ref": "Закон № 90; Закон № 67",
+    "legal_basis": "Закон № 90 от 10.12.1997; Закон № 67 от 22.05.2004",
+    "source_ids": [
+      "src-law-90-1997-consumer",
+      "src-law-67-2004-techreg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-techreg-issued-kca",
+    "source_id": "doc-techreg-conformity-cert",
+    "target_id": "auth-kca",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Кыргызский центр аккредитации (КЦА) аккредитует органы сертификации и испытательные лаборатории, выдающие сертификаты и протоколы соответствия.",
+    "legal_function": "Институциональная опора оценки соответствия",
+    "article_ref": "ПП № 795; Закон № 67",
+    "legal_basis": "ПП № 795 от 16.11.2006; Закон № 67 от 22.05.2004",
+    "source_ids": [
+      "src-pp-795-2006-kca",
+      "src-law-67-2004-techreg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-techreg-harm-eaeu",
+    "source_id": "doc-techreg-conformity-cert",
+    "target_id": "auth-eec-eaeu",
+    "relationship_type": "HARMONIZES_WITH",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Национальная оценка соответствия и аккредитация КЦА гармонизированы с техническими регламентами Таможенного союза / ЕАЭС.",
+    "legal_function": "Наднациональная гармонизация техрегулирования ЕАЭС",
+    "article_ref": "Закон № 67; Договор о ЕАЭС",
+    "legal_basis": "Закон № 67 от 22.05.2004 (ред. № 6-2025)",
+    "source_ids": [
+      "src-law-67-2004-techreg"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s22-techreg-used-customs",
+    "source_id": "doc-techreg-conformity-cert",
+    "target_id": "doc-customs-declaration",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "При импорте товаров, подпадающих под обязательные техрегламенты, сертификат или декларация о соответствии представляются при таможенном декларировании.",
+    "legal_function": "Соблюдение запретов и ограничений (меры ТР) на таможне",
+    "article_ref": "Закон № 67; ТК ЕАЭС / Закон № 52",
+    "legal_basis": "Закон № 67 от 22.05.2004; Закон № 52-2019",
+    "source_ids": [
+      "src-law-67-2004-techreg",
+      "src-law-52-2019-customs"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s22-techreg-used-singlewindow",
+    "source_id": "doc-techreg-conformity-cert",
+    "target_id": "sys-single-window-vet",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Разрешительные документы оценки соответствия и СГР/протоколы оформляются и передаются в ГТС через ГИС «Единое окно» (trade.kg).",
+    "legal_function": "Цифровой обмен документами соответствия",
+    "article_ref": "Закон № 67; Закон № 52",
+    "legal_basis": "Закон № 67 от 22.05.2004",
+    "source_ids": [
+      "src-law-67-2004-techreg"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s22-techreg-ref-food",
+    "source_id": "doc-techreg-conformity-cert",
+    "target_id": "doc-food-safety-haccp",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Пищевая безопасность (Закон № 254-2025 и ТР ТС 021/2011) опирается на общие процедуры оценки соответствия и аккредитации лабораторий.",
+    "legal_function": "Стык техрегулирования и пищевой безопасности",
+    "article_ref": "Закон № 67; ТР ТС 021/2011",
+    "legal_basis": "Закон № 67 от 22.05.2004; Закон № 254-2025",
+    "source_ids": [
+      "src-law-67-2004-techreg",
+      "src-law-254-2025-foodsafety"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-std-issued-csm",
+    "source_id": "doc-standardization-metrology",
+    "target_id": "auth-kyrgyzstandart",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Кыргызстандарт ведёт Национальный фонд технических регламентов и стандартов (Закон № 5-2025) и проводит поверку/калибровку средств измерений (Закон № 118-2014).",
+    "legal_function": "Национальный орган по стандартизации и метрологии",
+    "article_ref": "Закон № 5; Закон № 118; ПП № 91",
+    "legal_basis": "Закон № 5 от 11.01.2025; Закон № 118 от 09.07.2014; ПП № 91",
+    "source_ids": [
+      "src-law-5-2025-standard",
+      "src-law-118-2014-metrology",
+      "src-pp-91-2010-csm"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-std-ref-antimonop",
+    "source_id": "doc-standardization-metrology",
+    "target_id": "auth-antimonopoly",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Госантимонополия при МЭК КР осуществляет государственный метрологический надзор за соблюдением Закона № 118-2014 «Об обеспечении единства измерений».",
+    "legal_function": "Метрологический госнадзор Госантимонополии",
+    "article_ref": "ПКМ № 300; Закон № 118",
+    "legal_basis": "ПКМ № 300 от 10.12.2021; Закон № 118 от 09.07.2014",
+    "source_ids": [
+      "src-pkm-300-2021-antimonopoly",
+      "src-law-118-2014-metrology"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-std-details-techreg",
+    "source_id": "doc-standardization-metrology",
+    "target_id": "doc-techreg-conformity-cert",
+    "relationship_type": "DETAILS",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Добровольные национальные/межгосударственные стандарты и методы испытаний, а также поверенные СИ обеспечивают выполнение требований техрегламентов по Закону № 67 (ред. № 6-2025).",
+    "legal_function": "Доказательная база стандартов и измерений для ТР",
+    "article_ref": "Закон № 5-2025; Закон № 67 (ред. № 6-2025)",
+    "legal_basis": "Закон № 5 от 11.01.2025; Закон № 67 от 22.05.2004",
+    "source_ids": [
+      "src-law-5-2025-standard",
+      "src-law-67-2004-techreg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-mktoff-issued-antimonop",
+    "source_id": "doc-market-techreg-offenses",
+    "target_id": "auth-antimonopoly",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Госантимонополия применяет меры административного воздействия и выносит предписания за нарушения прав потребителей и единства измерений.",
+    "legal_function": "Надзорное производство по нарушениям рынка",
+    "article_ref": "ПКМ № 300; ст. 286, 385–387, 390–392 КоП № 128",
+    "legal_basis": "ПКМ № 300 от 10.12.2021; КоП № 128",
+    "source_ids": [
+      "src-pkm-300-2021-antimonopoly",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-consumer-used-mktoff",
+    "source_id": "doc-consumer-protection-claim",
+    "target_id": "doc-market-techreg-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Подтверждённые нарушения прав потребителей, недостоверная информация и обман покупателей влекут санкции по КоП № 128.",
+    "legal_function": "Переход от жалобы потребителя к деликтной ответственности",
+    "article_ref": "Закон № 90-1997; ст. 390, 286 КоП № 128",
+    "legal_basis": "Закон № 90 от 10.12.1997; КоП № 128",
+    "source_ids": [
+      "src-law-90-1997-consumer",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-techreg-used-mktoff",
+    "source_id": "doc-techreg-conformity-cert",
+    "target_id": "doc-market-techreg-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Выпуск или реализация продукции без сертификата/декларации соответствия либо с нарушением техрегламентов образует состав правонарушения или преступления при вреде здоровью.",
+    "legal_function": "Ответственность за нарушение ТР",
+    "article_ref": "Закон № 67-2004; ст. 385–387 КоП № 128; ст. 297 УК № 127",
+    "legal_basis": "Закон № 67-2004; КоП № 128; УК № 127",
+    "source_ids": [
+      "src-law-67-2004-techreg",
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-mktoff-used-erpn",
+    "source_id": "doc-market-techreg-offenses",
+    "target_id": "sys-erpn",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "Административные протоколы и штрафы за нарушения прав потребителей, техрегламентов и метрологии фиксируются в ЕРПН.",
+    "legal_function": "Учёт административных правонарушений рынка в ЕРПН",
+    "article_ref": "ст. 286, 385–387, 390–392 КоП № 128; ПКМ № 803",
+    "legal_basis": "КоП № 128",
+    "source_ids": [
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-mktoff-used-erp",
+    "source_id": "doc-market-techreg-offenses",
+    "target_id": "sys-erp",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "При причинении тяжкого вреда здоровью или смерти потребителя от небезопасной продукции материалы регистрируются в ЕРП по УК № 127.",
+    "legal_function": "Уголовная регистрация тяжких последствий на рынке",
+    "article_ref": "ст. 297 УК № 127; ПКМ № 141",
+    "legal_basis": "УК № 127",
+    "source_ids": [
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-mktoff-ref-delim",
+    "source_id": "doc-market-techreg-offenses",
+    "target_id": "doc-criminal-vs-admin-delimiter",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Наличие тяжкого вреда здоровью/смерти либо крупного ущерба служит границей между КоП № 128 и УК № 127 в сфере потребительского рынка и техрегулирования.",
+    "legal_function": "Деликтный делитель на потребительском рынке",
+    "article_ref": "ст. 385–392 КоП № 128 vs ст. 297 УК № 127",
+    "legal_basis": "КоП № 128; УК № 127",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-issued-dept",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "auth-bankruptcy-dept",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Департамент по делам банкротства при МЭК КР обеспечивает регулирование и контроль процедур несостоятельности и работы спецадминистраторов по Закону № 74-1997.",
+    "legal_function": "Уполномоченный госорган по делам банкротства",
+    "article_ref": "Закон № 74-1997; ПКМ № 300",
+    "legal_basis": "Закон № 74 от 15.10.1997; ПКМ № 300 от 10.12.2021",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-pkm-300-2021-antimonopoly"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-used-courts",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "auth-courts",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Дела о признании должника банкротом в судебном порядке, утверждение мирового соглашения/реабилитации и споры кредиторов рассматриваются судами (ГПК № 14).",
+    "legal_function": "Судебное производство по делам о банкротстве",
+    "article_ref": "Закон № 74-1997; ГПК № 14",
+    "legal_basis": "Закон № 74 от 15.10.1997; ГПК № 14",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-gpk-14"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-alt-bankres",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "doc-bank-resolution-deposits",
+    "relationship_type": "ALTERNATIVE_TO",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Общий порядок Закона № 74-1997 не распространяется на банки и ФКО, для которых действует специальный режим урегулирования/ликвидации через НБКР и АЗД.",
+    "legal_function": "Разграничение общего банкротства и банковского урегулирования",
+    "article_ref": "Закон № 74-1997; Закон № 93-2022",
+    "legal_basis": "Закон № 74 от 15.10.1997; Закон № 93 от 11.08.2022",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-law-93-2022-banks"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-used-egrul",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Завершение специального администрирования (ликвидации) банкрота влечёт внесение записи о прекращении деятельности юридического лица в ЕГРЮЛ Минюста.",
+    "legal_function": "Ликвидация должника в ЕГРЮЛ по итогам банкротства",
+    "article_ref": "Закон № 74-1997; Закон № 44-2023",
+    "legal_basis": "Закон № 74 от 15.10.1997; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-law-44-2023-reg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-ref-taxdebt",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "doc-tax-debt-collection",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Налоговые органы выступают кредиторами в делах о банкротстве по неисполненным налоговым обязательствам в установленной законом очерёдности.",
+    "legal_function": "Учёт налоговой задолженности в реестре кредиторов",
+    "article_ref": "Ст. 9-1 и 4-я очередь Закона № 74-1997 (ред. № 30-2006); НК № 3",
+    "legal_basis": "Закон № 74 от 15.10.1997; НК № 3",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-nk-3-2022"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-ref-bailiffs",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "doc-enforcement-writ",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "С началом специального администрирования индивидуальное исполнительное производство через ССИ приостанавливается/консолидируется в рамках конкурсной массы.",
+    "legal_function": "Стык банкротства и исполнительного производства ССИ",
+    "article_ref": "Закон № 74-1997 (5 очередей удовлетворения); Закон № 15",
+    "legal_basis": "Закон № 74 от 15.10.1997; Закон № 15",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-law-15-exec"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankroff-issued-courts",
+    "source_id": "doc-bankruptcy-offenses",
+    "target_id": "auth-courts",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Суды рассматривают дела о привлечении контролирующих лиц к ответственности и уголовные дела о злоупотреблениях при банкротстве.",
+    "legal_function": "Судебная юрисдикция по делам о криминальном банкротстве",
+    "article_ref": "ст. 19 Закона № 74-1997; общие составы УК № 127",
+    "legal_basis": "Закон № 74 от 15.10.1997; УК № 127",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankr-used-bankroff",
+    "source_id": "doc-bankruptcy-insolvency",
+    "target_id": "doc-bankruptcy-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Специальный администратор обязан проверять наличие признаков ложного или преднамеренного банкротства и передавать материалы в правоохранительные органы.",
+    "legal_function": "Выявление злоупотреблений в процедуре несостоятельности",
+    "article_ref": "Закон № 74-1997",
+    "legal_basis": "Закон № 74 от 15.10.1997",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankroff-used-erp",
+    "source_id": "doc-bankruptcy-offenses",
+    "target_id": "sys-erp",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Материалы по преднамеренному, ложному банкротству и выводу активов регистрируются в ЕРП для досудебного производства по УК № 127.",
+    "legal_function": "Регистрация уголовных материалов при банкротстве в ЕРП",
+    "article_ref": "ст. 19 Закона № 74-1997; общие составы УК № 127 (крупный ущерб >1000 РП)",
+    "legal_basis": "Закон № 74 от 15.10.1997; УК № 127",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-bankroff-ref-prosecutor",
+    "source_id": "doc-bankruptcy-offenses",
+    "target_id": "auth-prosecutor",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Органы прокуратуры осуществляют надзор за законностью досудебного производства по экономическим преступлениям в сфере банкротства.",
+    "legal_function": "Прокурорский надзор по уголовным материалам банкротства",
+    "article_ref": "КЗ № 114; УПК № 129; ст. 19 Закона № 74-1997",
+    "legal_basis": "Закон № 74-1997; УПК № 129",
+    "source_ids": [
+      "src-law-74-1997-bankruptcy"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-syspledge-issued-minjust",
+    "source_id": "sys-movable-pledge-registry",
+    "target_id": "auth-minjust",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Ведение, хранение данных и информационная безопасность Единого государственного реестра прав требования на движимое имущество (ЕГРПТнДИ) возложены на Минюст КР.",
+    "legal_function": "Оператор и администратор ЕГРПТнДИ",
+    "article_ref": "ст. 21-1 Закона № 49; ПП № 99",
+    "legal_basis": "Закон № 49 от 12.03.2005; ПП № 99 от 13.02.2017",
+    "source_ids": [
+      "src-pp-99-2017-pledgereg",
+      "src-law-49-2005-pledge"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-syspledge-ref-tunduk",
+    "source_id": "sys-movable-pledge-registry",
+    "target_id": "sys-tunduk-smev",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "ЕГРПТнДИ интегрирован с порталом госуслуг и СМЭВ «Түндүк» для онлайн-проверки обременений движимого имущества.",
+    "legal_function": "Межведомственный обмен данными о залогах через «Түндүк»",
+    "article_ref": "ПП № 99; ЦК № 178",
+    "legal_basis": "ПП № 99 от 13.02.2017; ЦК № 178-2025",
+    "source_ids": [
+      "src-pp-99-2017-pledgereg",
+      "src-dc-178-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-syspledge-used-vehicle",
+    "source_id": "sys-movable-pledge-registry",
+    "target_id": "doc-vehicle-registration-plate",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Сведения о залогах транспортных средств из ЕГРПТнДИ проверяются в реальном времени при регистрационных действиях с автомобилями в АИС ТС/ВУ.",
+    "legal_function": "Блокировка/проверка заложенных авто при перерегистрации",
+    "article_ref": "ПП № 99; ПКМ № 760",
+    "legal_basis": "ПП № 99 от 13.02.2017",
+    "source_ids": [
+      "src-pp-99-2017-pledgereg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-pledge-issued-minjust",
+    "source_id": "doc-movable-pledge-registration",
+    "target_id": "auth-minjust",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Официальные выписки и регистрация прав требования в ЕГРПТнДИ предоставляются через систему Министерства юстиции КР.",
+    "legal_function": "Учёт залогов движимого имущества в Минюсте",
+    "article_ref": "ст. 21-1 Закона № 49; ПП № 99",
+    "legal_basis": "Закон № 49 от 12.03.2005; ПП № 99 от 13.02.2017",
+    "source_ids": [
+      "src-law-49-2005-pledge",
+      "src-pp-99-2017-pledgereg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-pledge-used-sys",
+    "source_id": "doc-movable-pledge-registration",
+    "target_id": "sys-movable-pledge-registry",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Договоры залога движимого имущества и предварительные уведомления регистрируются в ЕГРПТнДИ для установления старшинства залога.",
+    "legal_function": "Фиксация залогового приоритета в электронном реестре",
+    "article_ref": "ст. 21-1 Закона № 49; ПП № 99",
+    "legal_basis": "Закон № 49 от 12.03.2005; ПП № 99 от 13.02.2017",
+    "source_ids": [
+      "src-law-49-2005-pledge",
+      "src-pp-99-2017-pledgereg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-pledge-used-banks",
+    "source_id": "doc-movable-pledge-registration",
+    "target_id": "auth-commercial-banks",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Коммерческие банки и МФО используют регистрацию в ЕГРПТнДИ для обеспечения выдаваемых кредитов залогом движимого имущества.",
+    "legal_function": "Обеспечение банковского кредитования движимым залогом",
+    "article_ref": "Закон № 49; Закон № 93",
+    "legal_basis": "Закон № 49 от 12.03.2005; Закон № 93-2022",
+    "source_ids": [
+      "src-law-49-2005-pledge",
+      "src-law-93-2022-banks"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-pledge-alt-realty",
+    "source_id": "doc-movable-pledge-registration",
+    "target_id": "doc-real-estate-contract",
+    "relationship_type": "ALTERNATIVE_TO",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Залог движимого имущества учитывается в ЕГРПТнДИ Минюста, тогда как ипотека (залог недвижимости) подлежит регистрации в ЕГРП ГАЗРК (Закон № 153).",
+    "legal_function": "Разграничение реестров движимого залога и ипотеки",
+    "article_ref": "Закон № 49; Закон № 153",
+    "legal_basis": "Закон № 49 от 12.03.2005; Закон № 153-1998",
+    "source_ids": [
+      "src-law-49-2005-pledge",
+      "src-law-153"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-pledge-ref-bankr",
+    "source_id": "doc-movable-pledge-registration",
+    "target_id": "doc-bankruptcy-insolvency",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Зарегистрированное право залога определяет статус обеспеченного (залогового) кредитора при несостоятельности должника.",
+    "legal_function": "Учёт залогового обеспечения в банкротстве",
+    "article_ref": "Закон № 49-2005; Закон № 74-1997 (приоритет залоговых кредиторов)",
+    "legal_basis": "Закон № 49 от 12.03.2005; Закон № 74-1997",
+    "source_ids": [
+      "src-law-49-2005-pledge",
+      "src-law-74-1997-bankruptcy"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-kib-issued-nbkr",
+    "source_id": "doc-credit-history-bureau",
+    "target_id": "auth-nbkr",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Национальный банк КР осуществляет регулирование и надзор за деятельностью кредитных бюро и обменом кредитной информацией по Закону № 160-2014.",
+    "legal_function": "Надзор НБКР за КИБ",
+    "article_ref": "Закон № 160-2014; КЗ № 92",
+    "legal_basis": "Закон № 160 от 25.11.2014; КЗ № 92-2022",
+    "source_ids": [
+      "src-law-160-2014-creditinfo",
+      "src-const-law-92-nbkr"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-kib-used-banks",
+    "source_id": "doc-credit-history-bureau",
+    "target_id": "auth-commercial-banks",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Коммерческие банки и микрофинансовые организации выступают поставщиками и пользователями кредитных историй в системе КИБ.",
+    "legal_function": "Скоринг и обмен кредитными историями в банковском секторе",
+    "article_ref": "Закон № 160-2014",
+    "legal_basis": "Закон № 160 от 25.11.2014",
+    "source_ids": [
+      "src-law-160-2014-creditinfo",
+      "src-law-93-2022-banks"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-kib-ref-secrecy",
+    "source_id": "doc-credit-history-bureau",
+    "target_id": "doc-bank-account-secrecy",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Передача сведений в КИБ и запрос кредитного отчёта увязываются с режимом банковской тайны (Закон № 93-2022) и согласием клиента.",
+    "legal_function": "Легальный режим раскрытия банковской информации в КИБ",
+    "article_ref": "Закон № 160-2014; Закон № 93-2022",
+    "legal_basis": "Закон № 160 от 25.11.2014; Закон № 93-2022",
+    "source_ids": [
+      "src-law-160-2014-creditinfo",
+      "src-law-93-2022-banks"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-kib-req-pdn",
+    "source_id": "doc-credit-history-bureau",
+    "target_id": "doc-personal-data-protection",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Обработка и передача кредитных историй физических лиц требуют согласия субъекта и соблюдения мер защиты персональных данных по Цифровому кодексу № 178.",
+    "legal_function": "Защита персональных данных субъекта кредитной истории",
+    "article_ref": "Закон № 160-2014; ЦК № 178",
+    "legal_basis": "Закон № 160 от 25.11.2014; ЦК № 178-2025",
+    "source_ids": [
+      "src-law-160-2014-creditinfo",
+      "src-dc-178-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-invest-issued-nai",
+    "source_id": "doc-investment-regime-guarantees",
+    "target_id": "auth-invest-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "НАИ при Президенте КР выступает уполномоченным органом по сопровождению инвесторов, заключению инвестиционных соглашений и защите прав инвесторов по Закону № 198-2025.",
+    "legal_function": "Государственное сопровождение инвестиций",
+    "article_ref": "Закон № 198-2025; УП № 115",
+    "legal_basis": "Закон № 198 от 12.08.2025; УП № 115 от 15.04.2022",
+    "source_ids": [
+      "src-law-198-2025-invest",
+      "src-ukaz-115-2022-nai"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-invest198-repeals-66",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-investment-regime-guarantees",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 12.08.2025 № 198 «Об инвестициях в Кыргызской Республике» (опубл. 19.08.2025, вступил 03.09.2025 по ст. 36) признал утратившим силу прежний Закон № 66 от 27.03.2003.",
+    "legal_function": "Формальная отмена Закона № 66-2003 с 03.09.2025",
+    "article_ref": "ст. 36 Закона № 198-2025",
+    "legal_basis": "Закон № 198 от 12.08.2025",
+    "source_ids": [
+      "src-law-198-2025-invest",
+      "src-law-66-2003-invest-old"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-invest-req-egrul",
+    "source_id": "doc-investment-regime-guarantees",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Реализация инвестиционного проекта через местную проектную компанию требует государственной регистрации юридического лица в ЕГРЮЛ Минюста.",
+    "legal_function": "Корпоративная основа инвестпроекта в КР",
+    "article_ref": "Закон № 198-2025; ПКМ № 257",
+    "legal_basis": "Закон № 198 от 12.08.2025; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-198-2025-invest",
+      "src-pkm-257-2026"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-invest-ref-taxes",
+    "source_id": "doc-investment-regime-guarantees",
+    "target_id": "doc-tax-obligation",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Налоговые преференции и стабилизационные гарантии по инвестиционным соглашениям соотносятся с нормами Налогового кодекса № 3.",
+    "legal_function": "Стык инвестиционных гарантий и налогообложения",
+    "article_ref": "Ст. 3 Закона № 198-2025 (стабилизация 10 лет при >= $3 млн); НК № 3",
+    "legal_basis": "Закон № 198 от 12.08.2025; НК № 3",
+    "source_ids": [
+      "src-law-198-2025-invest",
+      "src-nk-3-2022"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-invest-used-courts",
+    "source_id": "doc-investment-regime-guarantees",
+    "target_id": "auth-courts",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Инвестиционные споры при отсутствии арбитражной оговорки или по публично-правовым вопросам рассматриваются судами КР (АПК/ГПК).",
+    "legal_function": "Судебная защита прав инвесторов",
+    "article_ref": "Закон № 198-2025; АПК № 13",
+    "legal_basis": "Закон № 198 от 12.08.2025; АПК № 13",
+    "source_ids": [
+      "src-law-198-2025-invest",
+      "src-apc-13"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-issued-center",
+    "source_id": "doc-ppp-project-agreement",
+    "target_id": "auth-ppp-center",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "ГУ «Центр ГЧП» при НАИ КР сопровождает подготовку, экспертизу, конкурс и мониторинг проектов и соглашений о ГЧП по Закону № 98-2021.",
+    "legal_function": "Институциональное сопровождение ГЧП",
+    "article_ref": "Закон № 98-2021; ПКМ № 556",
+    "legal_basis": "Закон № 98 от 11.08.2021; ПКМ № 556 от 07.10.2022",
+    "source_ids": [
+      "src-law-98-2021-ppp",
+      "src-pkm-556-2022-ppp"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-derived-invest",
+    "source_id": "doc-ppp-project-agreement",
+    "target_id": "doc-investment-regime-guarantees",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "ГЧП опирается на общие гарантии защиты частных инвестиций, дополняя их долгосрочным распределением рисков с публичным партнёром.",
+    "legal_function": "Связь ГЧП с инвестиционным правом",
+    "article_ref": "Закон № 98-2021; Закон № 198-2025",
+    "legal_basis": "Закон № 98 от 11.08.2021; Закон № 198 от 12.08.2025",
+    "source_ids": [
+      "src-law-98-2021-ppp",
+      "src-law-198-2025-invest"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-alt-procure",
+    "source_id": "doc-ppp-project-agreement",
+    "target_id": "doc-procurement-plan-tender",
+    "relationship_type": "ALTERNATIVE_TO",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Отбор частного партнёра и заключение соглашения о ГЧП регулируются специальным Законом № 98-2021, а не общими процедурами госзакупок Закона № 27-2022.",
+    "legal_function": "Разграничение конкурсов ГЧП и госзакупок",
+    "article_ref": "Закон № 98-2021; Закон № 27-2022",
+    "legal_basis": "Закон № 98 от 11.08.2021; Закон № 27-2022",
+    "source_ids": [
+      "src-law-98-2021-ppp",
+      "src-law-27-2022-proc"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-ref-budget",
+    "source_id": "doc-ppp-project-agreement",
+    "target_id": "doc-republican-budget",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Принятые государством финансовые/гарантийные обязательства по соглашениям о ГЧП учитываются в бюджетном планировании по БК № 59.",
+    "legal_function": "Бюджетный учёт обязательств по ГЧП",
+    "article_ref": "Закон № 98-2021; БК № 59",
+    "legal_basis": "Закон № 98 от 11.08.2021; БК № 59",
+    "source_ids": [
+      "src-law-98-2021-ppp",
+      "src-bk-59-2016"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-ref-land",
+    "source_id": "doc-ppp-project-agreement",
+    "target_id": "doc-land-allocation",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Реализация инфраструктурных проектов ГЧП предусматривает предоставление публичным партнёром или ОМСУ земельных участков в порядке ЗК № 149.",
+    "legal_function": "Земельное обеспечение объектов ГЧП",
+    "article_ref": "Закон № 98-2021; ЗК № 149",
+    "legal_basis": "Закон № 98 от 11.08.2021; ЗК № 149",
+    "source_ids": [
+      "src-law-98-2021-ppp",
+      "src-zk-149-2025"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-ppp-used-msu",
+    "source_id": "doc-ppp-project-agreement",
+    "target_id": "auth-msu",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Органы местного самоуправления выступают муниципальными партнёрами в локальных инфраструктурных и коммунальных проектах ГЧП.",
+    "legal_function": "Муниципальные проекты ГЧП",
+    "article_ref": "Закон № 98-2021; Закон № 123",
+    "legal_basis": "Закон № 98 от 11.08.2021; Закон № 123",
+    "source_ids": [
+      "src-law-98-2021-ppp",
+      "src-law-123-msu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-sez-issued-nai",
+    "source_id": "doc-sez-regime-subject",
+    "target_id": "auth-invest-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "НАИ при Президенте КР координирует политику развития СЭЗ наряду с оперативным управлением Генеральных дирекций СЭЗ по Закону № 6-2014.",
+    "legal_function": "Инвестиционная координация режима СЭЗ",
+    "article_ref": "УП № 115; Закон № 6-2014",
+    "legal_basis": "УП № 115 от 15.04.2022; Закон № 6 от 11.01.2014",
+    "source_ids": [
+      "src-ukaz-115-2022-nai",
+      "src-law-6-2014-sez"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-sez-req-egrul",
+    "source_id": "doc-sez-regime-subject",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Для получения статуса субъекта СЭЗ в Генеральной дирекции СЭЗ требуется предварительная регистрация юридического лица в ЕГРЮЛ Минюста.",
+    "legal_function": "Обязательная корпоративная регистрация до входа в СЭЗ",
+    "article_ref": "Закон № 6-2014; ПКМ № 257",
+    "legal_basis": "Закон № 6 от 11.01.2014; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-6-2014-sez",
+      "src-pkm-257-2026"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-sez-conf-spectax",
+    "source_id": "doc-sez-regime-subject",
+    "target_id": "doc-special-tax-regimes",
+    "relationship_type": "CONFIRMS",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Статус субъекта СЭЗ по Закону № 6-2014 подтверждает право на специальный льготный налоговый режим СЭЗ, предусмотренный НК № 3.",
+    "legal_function": "Применение налоговых льгот субъектом СЭЗ",
+    "article_ref": "Закон № 6-2014; НК № 3",
+    "legal_basis": "Закон № 6 от 11.01.2014; НК № 3",
+    "source_ids": [
+      "src-law-6-2014-sez",
+      "src-nk-3-2022"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-sez-used-customs",
+    "source_id": "doc-sez-regime-subject",
+    "target_id": "doc-customs-declaration",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Территория СЭЗ действует как свободная таможенная зона: ввоз оборудования/сырья и вывоз товаров оформляются под контролем ГТС (ЕАИС).",
+    "legal_function": "Таможенная процедура свободной таможенной зоны СЭЗ",
+    "article_ref": "Закон № 6-2014; ТК ЕАЭС / Закон № 52",
+    "legal_basis": "Закон № 6 от 11.01.2014; Закон № 52-2019",
+    "source_ids": [
+      "src-law-6-2014-sez",
+      "src-law-52-2019-customs"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s22-sez-ref-posts",
+    "source_id": "doc-sez-regime-subject",
+    "target_id": "auth-customs-posts",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Таможенные органы (посты ГТС) контролируют перемещение товаров через границы СЭЗ и выпуск продукции на внутренний рынок КР/ЕАЭС.",
+    "legal_function": "Таможенный контроль границ СЭЗ",
+    "article_ref": "Закон № 6-2014; Закон № 52",
+    "legal_basis": "Закон № 6 от 11.01.2014; Закон № 52-2019",
+    "source_ids": [
+      "src-law-6-2014-sez",
+      "src-law-52-2019-customs"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-issued-dir",
+    "source_id": "doc-htp-resident-status",
+    "target_id": "auth-htp-directorate",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Статус резидента ПВТ КР присваивается Дирекцией и Наблюдательным советом ПВТ по Закону № 84-2011 и ПП № 267-2012.",
+    "legal_function": "Регистрация и комплаенс резидентов ПВТ",
+    "article_ref": "Закон № 84-2011; ПП № 267-2012",
+    "legal_basis": "Закон № 84 от 08.07.2011; ПП № 267 от 02.05.2012",
+    "source_ids": [
+      "src-law-84-2011-htp",
+      "src-pp-267-2012-htp"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-req-egrul",
+    "source_id": "doc-htp-resident-status",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Юридическое лицо перед подачей заявки в Дирекцию ПВТ должно пройти госрегистрацию в ЕГРЮЛ Минюста.",
+    "legal_function": "Регистрация юрлица для входа в ПВТ",
+    "article_ref": "Закон № 84-2011; ПП № 267",
+    "legal_basis": "Закон № 84 от 08.07.2011; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-84-2011-htp",
+      "src-pkm-257-2026"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-req-ie",
+    "source_id": "doc-htp-resident-status",
+    "target_id": "doc-ie-registration",
+    "relationship_type": "ALTERNATIVE_TO",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Резидентом ПВТ вправе стать как юридическое лицо, так и индивидуальный предприниматель (ИП в УГНС), занимающийся разрешённой IT-деятельностью.",
+    "legal_function": "Выбор организационно-правовой формы резидента ПВТ (ЮЛ или ИП)",
+    "article_ref": "Закон № 84-2011; ПП № 267",
+    "legal_basis": "Закон № 84 от 08.07.2011; ПП № 267 от 02.05.2012",
+    "source_ids": [
+      "src-law-84-2011-htp",
+      "src-pp-267-2012-htp"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-conf-spectax",
+    "source_id": "doc-htp-resident-status",
+    "target_id": "doc-special-tax-regimes",
+    "relationship_type": "CONFIRMS",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Свидетельство резидента ПВТ подтверждает освобождение от налога на прибыль, НДС и налога с продаж по специальному режиму НК № 3.",
+    "legal_function": "Доступ резидента ПВТ к налоговым льготам НК КР",
+    "article_ref": "Закон № 84-2011; НК № 3",
+    "legal_basis": "Закон № 84 от 08.07.2011; НК № 3",
+    "source_ids": [
+      "src-law-84-2011-htp",
+      "src-nk-3-2022"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-ref-digital",
+    "source_id": "doc-htp-resident-status",
+    "target_id": "doc-digital-code-egov",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Деятельность резидентов ПВТ по созданию ПО, ЦОД и ИИ-решений соотносится с нормами Цифрового кодекса КР № 178-2025.",
+    "legal_function": "Стык режима ПВТ и Цифрового кодекса КР",
+    "article_ref": "Закон № 84-2011; ЦК № 178-2025",
+    "legal_basis": "Закон № 84 от 08.07.2011; ЦК № 178-2025",
+    "source_ids": [
+      "src-law-84-2011-htp",
+      "src-dc-178-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s22-htp-ref-ip",
+    "source_id": "doc-htp-resident-status",
+    "target_id": "doc-ip-trademark-copyright",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Программное обеспечение и базы данных, создаваемые резидентами ПВТ, охраняются Законом № 6-1998 «Об авторском праве и смежных правах» (реестры МНВОИ).",
+    "legal_function": "Охрана прав ИС на ПО резидентов ПВТ",
+    "article_ref": "Закон № 84-2011; Закон № 6-1998",
+    "legal_basis": "Закон № 84 от 08.07.2011; Закон № 6-1998",
+    "source_ids": [
+      "src-law-84-2011-htp",
+      "src-law-6-1998-copyright"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-natstat-ref-pres",
+    "source_id": "auth-natstatkom",
+    "target_id": "auth-president",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Нацстатком КР осуществляет полномочия в системе органов, подчинённых и подотчётных Президенту КР (Положение утв. УП № 178 от 22.09.2020).",
+    "legal_function": "Институциональная подчинённость Нацстаткома Президенту КР",
+    "article_ref": "УП № 178 от 22.09.2020",
+    "legal_basis": "Указ Президента КР от 22.09.2020 № 178",
+    "source_ids": [
+      "src-ukaz-178-2020-stat"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-archive-ref-digital",
+    "source_id": "auth-archive-service",
+    "target_id": "auth-digital-dev",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Архивная служба является подведомственным подразделением при МЦРиИТ КР (Приложение № 4 к ПКМ № 308 от 02.06.2025).",
+    "legal_function": "Ведомственная подчинённость Архивной службы МЦРиИТ КР",
+    "article_ref": "ПКМ № 308 от 02.06.2025, Прил. № 4",
+    "legal_basis": "ПКМ КР от 02.06.2025 № 308",
+    "source_ids": [
+      "src-pkm-308-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-religion-ref-pres",
+    "source_id": "auth-religion-agency",
+    "target_id": "auth-president",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "НАДРМО при Президенте КР образовано путём преобразования ГКДР и подчиняется Президенту КР (УП № 126 от 10.04.2025, в ред. УП № 273).",
+    "legal_function": "Институциональная подчинённость НАДРМО Президенту КР",
+    "article_ref": "УП № 126 от 10.04.2025",
+    "legal_basis": "Указ Президента КР от 10.04.2025 № 126",
+    "source_ids": [
+      "src-ukaz-126-2025-religion"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-gagsmsu-ref-cab",
+    "source_id": "auth-gagsmsu",
+    "target_id": "auth-cabinet",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "ГАГСМСУ действует при Кабинете Министров КР в соответствии с Положением, утверждённым ПКМ № 258 от 15.11.2021.",
+    "legal_function": "Подчинённость ГАГСМСУ Кабинету Министров КР",
+    "article_ref": "ПКМ № 258 от 15.11.2021",
+    "legal_basis": "ПКМ КР от 15.11.2021 № 258",
+    "source_ids": [
+      "src-pkm-258-2021-gagsmsu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-egrse-issued-stat",
+    "source_id": "sys-egrse-stat",
+    "target_id": "auth-natstatkom",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Ведение и администрирование Единого государственного регистра статистических единиц (ЕГРСЕ) осуществляется Нацстаткомом КР.",
+    "legal_function": "Оператор и владелец статистического регистра ЕГРСЕ",
+    "article_ref": "УП № 178-2020; Закон № 82-2019",
+    "legal_basis": "Закон № 82-2019; УП № 178-2020",
+    "source_ids": [
+      "src-ukaz-178-2020-stat",
+      "src-law-82-2019-stat"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-statrep-issued-stat",
+    "source_id": "doc-official-stat-reporting",
+    "target_id": "auth-natstatkom",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Сбор официальной статистической отчётности, организация переписей и методологическое руководство осуществляются Нацстаткомом КР.",
+    "legal_function": "Уполномоченный орган официальной статистики",
+    "article_ref": "Закон № 82-2019; УП № 178-2020",
+    "legal_basis": "Закон КР от 08.07.2019 № 82; УП № 178-2020",
+    "source_ids": [
+      "src-law-82-2019-stat",
+      "src-ukaz-178-2020-stat"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-naf-issued-arch",
+    "source_id": "doc-national-archival-fund",
+    "target_id": "auth-archive-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Управление Национальным архивном фондом КР и контроль комплектования госархивов осуществляет Архивная служба при МЦРиИТ КР.",
+    "legal_function": "Управление и контроль архивного дела",
+    "article_ref": "Закон № 125-1999; ПКМ № 308-2025 Прил. № 4",
+    "legal_basis": "Закон № 125-1999; ПКМ № 308-2025",
+    "source_ids": [
+      "src-law-125-1999-archive",
+      "src-pkm-308-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-archcert-issued-arch",
+    "source_id": "doc-archival-certificate-request",
+    "target_id": "auth-archive-service",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Архивные справки, копии и выписки по документам НАФ выдаются государственными архивами в системе Архивной службы при МЦРиИТ КР.",
+    "legal_function": "Выдача архивных справок и исполнение запросов",
+    "article_ref": "Закон № 125-1999; ПКМ № 308-2025 Прил. № 4",
+    "legal_basis": "Закон № 125-1999; ПКМ № 308-2025",
+    "source_ids": [
+      "src-law-125-1999-archive",
+      "src-pkm-308-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relreg-issued-nadrmo",
+    "source_id": "doc-religious-org-registration",
+    "target_id": "auth-religion-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Учётную регистрацию религиозных организаций, объектов (молельных помещений), миссий и согласование зарубежного религиозного обучения осуществляет НАДРМО при Президенте КР.",
+    "legal_function": "Учётная регистрация и согласование в религиозной сфере",
+    "article_ref": "Закон № 18-2025; УП № 126-2025",
+    "legal_basis": "Закон № 18-2025; УП № 126-2025",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-ukaz-126-2025-religion"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relexp-issued-nadrmo",
+    "source_id": "doc-religious-expertise-supervision",
+    "target_id": "auth-religion-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Государственную религиоведческую экспертизу, контроль оборота религиозных материалов и религиозного образования организует НАДРМО по ПКМ № 372-2025.",
+    "legal_function": "Экспертиза и контроль в религиозной сфере",
+    "article_ref": "ПКМ № 372-2025; УП № 126-2025",
+    "legal_basis": "ПКМ КР от 27.06.2025 № 372; Закон № 18-2025",
+    "source_ids": [
+      "src-pkm-372-2025-religion",
+      "src-ukaz-126-2025-religion"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngostatus-issued-minjust",
+    "source_id": "doc-ngo-legal-status",
+    "target_id": "auth-minjust",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Государственная регистрация НКО и филиалов/представительств иностранных НКО осуществляется Министерством юстиции КР (ЕГРЮЛ).",
+    "legal_function": "Регистрация НКО и филиалов иностранных НКО",
+    "article_ref": "Закон № 111-1999 (ред. № 72-2024); Закон № 44-2023",
+    "legal_basis": "Закон № 111-1999; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-law-44-2023-reg",
+      "src-pkm-257-2026"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngorep-issued-minjust",
+    "source_id": "doc-ngo-foreign-rep-registry",
+    "target_id": "auth-minjust",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Ведение Реестра НКО, выполняющих функции иностранного представителя, приём отчётности и проверки осуществляет Минюст КР по ПКМ № 518-2024.",
+    "legal_function": "Ведение Реестра НКО — иностранных представителей",
+    "article_ref": "Закон № 72-2024; ПКМ № 518-2024",
+    "legal_basis": "Закон № 111-1999 (ред. № 72-2024); ПКМ № 518-2024",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-pkm-518-2024-ngo"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-polpredgov-issued-polpred",
+    "source_id": "doc-polpred-mga-governance",
+    "target_id": "auth-polpred",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Регламентация областного звена исполнительной власти реализуется через аппарат и акты Полномочного представителя Президента КР в области (УП № 302 ред. № 182-2026).",
+    "legal_function": "Реализация областного государственного управления",
+    "article_ref": "УП № 302-2021 (ред. УП № 182-2026)",
+    "legal_basis": "Указ Президента КР от 15.07.2021 № 302; УП № 182-2026",
+    "source_ids": [
+      "src-ukaz-302-polpred",
+      "src-ukaz-182-2026-polpred"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-civserv-issued-gagsmsu",
+    "source_id": "doc-civil-municipal-service",
+    "target_id": "auth-gagsmsu",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Единую политику, конкурсы, тестирование и резерв кадров государственной гражданской и муниципальной службы координирует ГАГСМСУ при КМ КР.",
+    "legal_function": "Координация государственной гражданской и муниципальной службы",
+    "article_ref": "Закон № 125-2021; ПКМ № 258-2021",
+    "legal_basis": "Закон КР от 27.10.2021 № 125; ПКМ № 258-2021",
+    "source_ids": [
+      "src-law-125-2021-civilservice",
+      "src-pkm-258-2021-gagsmsu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-offenses-issued-courts",
+    "source_id": "doc-stat-archive-religion-ngo-offenses",
+    "target_id": "auth-courts",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Судебное рассмотрение уголовных дел и дел о правонарушениях (включая приостановление/ликвидацию НКО и оспариваемые санкции) осуществляется судами КР по УК № 127 и КоП № 128.",
+    "legal_function": "Судебная юрисдикция по деликтам статистики, архивов, религии и НКО",
+    "article_ref": "КоП № 128; УК № 127",
+    "legal_basis": "КоП № 128-2021; УК № 127-2021",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-stat82-repeals-40",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-official-stat-reporting",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 08.07.2019 № 82 «Об официальной статистике» (ст. 37, вступил 16.07.2020) признал утратившим силу прежний Закон КР от 26.03.2007 № 40 «О государственной статистике» (`src-law-40-2007-stat-old`, `termination_date: 2020-07-16`).",
+    "legal_function": "Отмена прежнего Закона о государственной статистике № 40-2007",
+    "article_ref": "Ст. 37 Закона № 82-2019",
+    "legal_basis": "Закон КР от 08.07.2019 № 82",
+    "source_ids": [
+      "src-law-82-2019-stat",
+      "src-law-40-2007-stat-old"
+    ],
+    "verification_status": "CONFIRMED",
+    "temporal_note": "2020-07-16 — утрата силы Закона № 40-2007"
+  },
+  {
+    "id": "rel-s23-rel18-repeals-282",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-religious-org-registration",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 21.01.2025 № 18 «О свободе вероисповедания и религиозных объединениях» (ст. 40, вступил 01.02.2025) признал утратившим силу Закон КР от 31.12.2008 № 282 (`src-law-282-2008-religion-old`, `termination_date: 2025-02-01`).",
+    "legal_function": "Отмена прежнего Закона о свободе вероисповедания № 282-2008",
+    "article_ref": "Ст. 40 Закона № 18-2025",
+    "legal_basis": "Закон КР от 21.01.2025 № 18",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-law-282-2008-religion-old"
+    ],
+    "verification_status": "CONFIRMED",
+    "temporal_note": "2025-02-01 — утрата силы Закона № 282-2008"
+  },
+  {
+    "id": "rel-s23-civ125-repeals-75",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-civil-municipal-service",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 27.10.2021 № 125 «О государственной гражданской службе и муниципальной службе» (ст. 39, вступил 28.10.2021) признал утратившим силу Закон КР от 30.05.2016 № 75 (`src-law-75-2016-civilservice-old`, `termination_date: 2021-10-28`).",
+    "legal_function": "Отмена прежнего Закона о гражданской и муниципальной службе № 75-2016",
+    "article_ref": "Ст. 39 Закона № 125-2021",
+    "legal_basis": "Закон КР от 27.10.2021 № 125",
+    "source_ids": [
+      "src-law-125-2021-civilservice",
+      "src-law-75-2016-civilservice-old"
+    ],
+    "verification_status": "CONFIRMED",
+    "temporal_note": "2021-10-28 — утрата силы Закона № 75-2016"
+  },
+  {
+    "id": "rel-s23-statrep-used-egrse",
+    "source_id": "doc-official-stat-reporting",
+    "target_id": "sys-egrse-stat",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Формирование выборок респондентов, присвоение кодов ОКПО и учёт статистической отчётности ведутся в ГИС ЕГРСЕ Нацстаткома КР.",
+    "legal_function": "Цифровой статистический учёт единиц экономики",
+    "article_ref": "Закон № 82-2019; УП № 178-2020",
+    "legal_basis": "Закон № 82-2019; УП № 178-2020",
+    "source_ids": [
+      "src-law-82-2019-stat",
+      "src-ukaz-178-2020-stat"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-legalreg-ref-egrse",
+    "source_id": "doc-legal-entity-reg",
+    "target_id": "sys-egrse-stat",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "При регистрации юрлица в ЕГРЮЛ по принципу «единого окна» сведения передаются в Нацстатком для постановки на статучёт в ЕГРСЕ (присвоения ОКПО).",
+    "legal_function": "Межведомственный статучёт юрлиц по принципу «единого окна»",
+    "article_ref": "Закон № 44-2023; Закон № 82-2019",
+    "legal_basis": "Закон № 44-2023; ПКМ № 257-2026; Закон № 82-2019",
+    "source_ids": [
+      "src-law-44-2023-reg",
+      "src-pkm-257-2026",
+      "src-law-82-2019-stat"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-egrse-ref-egrul",
+    "source_id": "sys-egrse-stat",
+    "target_id": "sys-egrul",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "ЕГРСЕ получает базовые регистрационные сведения о юридических лицах и филиалах из ЕГРЮЛ Минюста КР.",
+    "legal_function": "Синхронизация статистического и юридического регистров",
+    "article_ref": "Закон № 44-2023; УП № 178-2020",
+    "legal_basis": "Закон № 44-2023; УП № 178-2020",
+    "source_ids": [
+      "src-law-44-2023-reg",
+      "src-ukaz-178-2020-stat"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ie-ref-egrse",
+    "source_id": "doc-ie-registration",
+    "target_id": "sys-egrse-stat",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Сведения о зарегистрированных индивидуальных предпринимателях включаются в ЕГРСЕ Нацстаткома для статистического наблюдения.",
+    "legal_function": "Статистический учёт индивидуальных предпринимателей",
+    "article_ref": "Закон № 82-2019; УП № 178-2020",
+    "legal_basis": "Закон № 82-2019; УП № 178-2020",
+    "source_ids": [
+      "src-law-82-2019-stat",
+      "src-ukaz-178-2020-stat"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-statrep-ref-pdn",
+    "source_id": "doc-official-stat-reporting",
+    "target_id": "doc-personal-data-protection",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Обработка данных переписей и статистической информации граждан и респондентов соотносится с режимом защиты ПДн (Цифровой кодекс № 178) и принципом статконфиденциальности.",
+    "legal_function": "Защита первичных данных и ПДн при статнаблюдениях",
+    "article_ref": "Закон № 82-2019; ЦК № 178-2025",
+    "legal_basis": "Закон № 82-2019; Цифровой кодекс № 178",
+    "source_ids": [
+      "src-law-82-2019-stat",
+      "src-dc-178-2025-digital"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-archcert-derived-naf",
+    "source_id": "doc-archival-certificate-request",
+    "target_id": "doc-national-archival-fund",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Архивные справки, копии и выписки формируются на основе документов Национального архивного фонда КР, принятых на хранение по Закону № 125-1999.",
+    "legal_function": "Первоисточник архивных справок и выписок",
+    "article_ref": "Закон № 125-1999",
+    "legal_basis": "Закон КР от 22.11.1999 № 125",
+    "source_ids": [
+      "src-law-125-1999-archive"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-archcert-used-tunduk",
+    "source_id": "doc-archival-certificate-request",
+    "target_id": "sys-tunduk-smev",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Запросы социально-правового характера (подтверждение стажа, зарплаты и т.д.) подаются в электронном виде через портал государственных услуг «Түндүк» (EGOV.KG).",
+    "legal_function": "Электронный канал подачи архивных запросов",
+    "article_ref": "ЦК № 178-2025; ПКМ № 308-2025",
+    "legal_basis": "Цифровой кодекс № 178; ПКМ № 308-2025; Закон № 125-1999",
+    "source_ids": [
+      "src-dc-178-2025-digital",
+      "src-pkm-308-2025-digital",
+      "src-law-125-1999-archive"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-pension-ref-archcert",
+    "source_id": "doc-pension-grant",
+    "target_id": "doc-archival-certificate-request",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "При отсутствии в трудовой книжке или персонифицированном учёте сведений о стаже и заработке до внедрения ЭТК заявитель подтверждает их архивной справкой госархива.",
+    "legal_function": "Архивное подтверждение трудового стажа и зарплаты для пенсии",
+    "article_ref": "Закон № 57-1997; Закон № 125-1999",
+    "legal_basis": "Закон № 57 от 21.07.1997; Закон № 125-1999",
+    "source_ids": [
+      "src-law-57-pension",
+      "src-law-125-1999-archive"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-etk-ref-archcert",
+    "source_id": "doc-electronic-workbook",
+    "target_id": "doc-archival-certificate-request",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "В случае утраты бумажной трудовой книжки или ликвидации работодателя трудовой стаж восстанавливается через архивные справки по документам личного состава в НАФ КР.",
+    "legal_function": "Восстановление сведений о трудовом стаже через госархивы",
+    "article_ref": "Закон № 125-1999",
+    "legal_basis": "Закон № 125-1999",
+    "source_ids": [
+      "src-law-125-1999-archive"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-naf-ref-legalreg",
+    "source_id": "doc-legal-entity-reg",
+    "target_id": "doc-national-archival-fund",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "При ликвидации юридического лица в установленных случаях требуется передача документов по личному составу и документов НАФ в государственный архив (Закон № 125-1999).",
+    "legal_function": "Архивное условие сохранности кадровых дел при ликвидации юрлица",
+    "article_ref": "Закон № 125-1999; Закон № 44-2023",
+    "legal_basis": "Закон № 125-1999; Закон № 44-2023",
+    "source_ids": [
+      "src-law-125-1999-archive",
+      "src-law-44-2023-reg"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-naf-ref-infoaccess",
+    "source_id": "doc-archival-certificate-request",
+    "target_id": "doc-public-info-access",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Доступ к открытым архивным документам органов государственной власти и ОМСУ соотносится с правом на доступ к информации по Закону № 217-2023.",
+    "legal_function": "Соотнесение архивного доступа и права на информацию",
+    "article_ref": "Закон № 125-1999; Закон № 217-2023",
+    "legal_basis": "Закон № 125-1999; Закон № 217-2023",
+    "source_ids": [
+      "src-law-125-1999-archive",
+      "src-law-217-2023-infoaccess"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relreg-req-relexp",
+    "source_id": "doc-religious-org-registration",
+    "target_id": "doc-religious-expertise-supervision",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "Учётная регистрация религиозной организации/миссии и оценка представленных вероучительных материалов сопряжены с проведением государственной религиоведческой экспертизы в НАДРМО (Закон № 18-2025, ПКМ № 372-2025).",
+    "legal_function": "Экспертная проверка при учётной регистрации",
+    "article_ref": "Закон № 18-2025; ПКМ № 372-2025",
+    "legal_basis": "Закон № 18-2025; ПКМ № 372-2025",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-pkm-372-2025-religion"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relreg-ref-legalreg",
+    "source_id": "doc-religious-org-registration",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "После учётной регистрации в НАДРМО религиозная организация подлежит государственной регистрации в качестве юридического лица в ЕГРЮЛ Минюста КР.",
+    "legal_function": "Двухступенчатая регистрация религиозной организации (НАДРМО → Минюст)",
+    "article_ref": "Закон № 18-2025; Закон № 44-2023",
+    "legal_basis": "Закон № 18-2025; Закон № 44-2023; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-law-44-2023-reg",
+      "src-pkm-257-2026"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relexp-ref-customs",
+    "source_id": "doc-religious-expertise-supervision",
+    "target_id": "auth-customs-posts",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Ввоз и вывоз религиозной литературы и предметов религиозного назначения регулируется ПКМ № 372-2025 во взаимодействии с таможенным контролем ГТС.",
+    "legal_function": "Контроль трансграничного перемещения религиозных материалов",
+    "article_ref": "ПКМ № 372-2025; Закон № 18-2025",
+    "legal_basis": "ПКМ КР от 27.06.2025 № 372; Закон № 18-2025",
+    "source_ids": [
+      "src-pkm-372-2025-religion",
+      "src-law-18-2025-religion"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relexp-ref-gknb",
+    "source_id": "doc-religious-expertise-supervision",
+    "target_id": "auth-gknb",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "red",
+    "is_restriction": true,
+    "description": "НАДРМО взаимодействует с ГКНБ и ОВД по вопросам выявления экстремистских материалов и угроз национальной безопасности при соблюдении Закона № 18-2025.",
+    "legal_function": "Пресечение религиозного экстремизма и угроз безопасности",
+    "article_ref": "Закон № 18-2025; ПКМ № 372-2025",
+    "legal_basis": "Закон № 18-2025; ПКМ № 372-2025",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-pkm-372-2025-religion"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relexp-ref-edu",
+    "source_id": "doc-religious-expertise-supervision",
+    "target_id": "auth-minpros",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Регулирование религиозного образования по ПКМ № 372-2025 и Закону № 18-2025 разграничивается со светским школьным и профессиональным образованием (Минпросвещения / Миннауки).",
+    "legal_function": "Разграничение религиозного и светского образования",
+    "article_ref": "ПКМ № 372-2025; Закон № 18-2025",
+    "legal_basis": "ПКМ № 372-2025; Закон № 18-2025",
+    "source_ids": [
+      "src-pkm-372-2025-religion",
+      "src-law-18-2025-religion"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relreg-ref-appeal",
+    "source_id": "doc-religious-org-registration",
+    "target_id": "doc-admin-complaint",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Отказ НАДРМО в учётной регистрации религиозного объединения, миссии или объекта обжалуется по Закону № 210 и в суде по АПК № 13.",
+    "legal_function": "Досудебная и судебная защита при отказе в учётной регистрации",
+    "article_ref": "Закон № 18-2025; Закон № 210; АПК № 13",
+    "legal_basis": "Закон № 18-2025; Закон № 210; АПК № 13",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-law-210",
+      "src-apc-13"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngostatus-used-egrul",
+    "source_id": "doc-ngo-legal-status",
+    "target_id": "sys-egrul",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "purple",
+    "description": "Регистрация, перерегистрация и ликвидация НКО, а также филиалов/представительств иностранных НКО фиксируются в ЕГРЮЛ Минюста КР.",
+    "legal_function": "Учёт НКО и филиалов иностранных НКО в ЕГРЮЛ",
+    "article_ref": "Закон № 111-1999; Закон № 44-2023; ПКМ № 257-2026",
+    "legal_basis": "Закон № 111-1999; ПКМ № 257-2026",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-law-44-2023-reg",
+      "src-pkm-257-2026"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngostatus-derived-legalreg",
+    "source_id": "doc-ngo-legal-status",
+    "target_id": "doc-legal-entity-reg",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Государственная регистрация НКО как юридического лица (либо филиала иностранной НКО) опирается на общую процедуру Закона № 44-2023 и ПКМ № 257-2026 с учётом особенностей Закона № 111-1999.",
+    "legal_function": "Связь специального статуса НКО с общим порядком госрегистрации юрлиц",
+    "article_ref": "Закон № 111-1999; Закон № 44-2023",
+    "legal_basis": "Закон № 111-1999; Закон № 44-2023",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-law-44-2023-reg"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngorep-derived-ngostatus",
+    "source_id": "doc-ngo-foreign-rep-registry",
+    "target_id": "doc-ngo-legal-status",
+    "relationship_type": "DERIVED_FROM",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Специальный режим Реестра НКО — иностранных представителей по Закону № 72-2024 и ПКМ № 518-2024 применяется к зарегистрированным НКО при сочетании иностранного финансирования и политической деятельности.",
+    "legal_function": "Возникновение специального статуса иностранного представителя на базе НКО",
+    "article_ref": "Закон № 111-1999 (ред. № 72-2024); ПКМ № 518-2024",
+    "legal_basis": "Закон № 111-1999 (ред. № 72-2024); ПКМ № 518-2024",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-pkm-518-2024-ngo"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngostatus-ref-tax",
+    "source_id": "doc-ngo-legal-status",
+    "target_id": "doc-tax-obligation",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "НКО и филиалы иностранных НКО состоят на налоговом учёте и представляют налоговую и сводную отчётность в ГНС КР (вкл. НК № 3 и нормы Закона № 111-1999).",
+    "legal_function": "Налоговый учёт и финансовая прозрачность НКО",
+    "article_ref": "Закон № 111-1999; НК № 3",
+    "legal_basis": "Закон № 111-1999; НК КР № 3",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-nk-3-2022"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngorep-ref-appeal",
+    "source_id": "doc-ngo-foreign-rep-registry",
+    "target_id": "doc-admin-complaint",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Решения и предписания Минюста КР по Реестру НКО — иностранных представителей подлежат досудебному и судебному обжалованию (Закон № 210, АПК № 13).",
+    "legal_function": "Обжалование включения в Реестр и предписаний Минюста",
+    "article_ref": "Закон № 72-2024; ПКМ № 518-2024; АПК № 13",
+    "legal_basis": "Закон № 111-1999; ПКМ № 518-2024; Закон № 210; АПК № 13",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-pkm-518-2024-ngo",
+      "src-law-210",
+      "src-apc-13"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-polpredgov-ref-mga",
+    "source_id": "doc-polpred-mga-governance",
+    "target_id": "auth-local-admin",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Регламент территориального управления координирует деятельность районных МГА (ПП № 594-2015, Закон № 123-2021) с областным звеном полпредов Президента.",
+    "legal_function": "Координация областного и районного звеньев исполнительной власти",
+    "article_ref": "УП № 302-2021 (ред. № 182-2026); ПП № 594-2015; Закон № 123-2021",
+    "legal_basis": "УП № 302; ПП № 594-2015; Закон № 123-2021",
+    "source_ids": [
+      "src-ukaz-302-polpred",
+      "src-pp-594-2015-mga",
+      "src-law-123-msu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-polpredgov-ref-msu",
+    "source_id": "doc-polpred-mga-governance",
+    "target_id": "auth-msu",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "В рамках Закона № 123-2021 и АТР (УП № 370-2023 / ПКМ № 52-2024) разграничиваются государственные функции полпредов/МГА и компетенция укрупнённых айыл окмоту, мэрий и местных кенешей.",
+    "legal_function": "Разграничение госуправления и МСУ, делегирование полномочий и АТР",
+    "article_ref": "Закон № 123-2021; УП № 370-2023",
+    "legal_basis": "Закон № 123-2021; УП № 370-2023",
+    "source_ids": [
+      "src-law-123-msu",
+      "src-ukaz-370-2023-atr"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-polpredgov-ref-locbudget",
+    "source_id": "doc-polpred-mga-governance",
+    "target_id": "doc-local-budget",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Административно-территориальная реформа и делегирование госполномочий МГА и МСУ напрямую влияют на формирование и трансферты местных бюджетов.",
+    "legal_function": "Финансовое обеспечение территориального управления и АТР",
+    "article_ref": "Закон № 123-2021; УП № 370-2023",
+    "legal_basis": "Закон № 123-2021; УП № 370-2023",
+    "source_ids": [
+      "src-law-123-msu",
+      "src-ukaz-370-2023-atr"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-polpredgov-ref-locelec",
+    "source_id": "doc-polpred-mga-governance",
+    "target_id": "doc-local-kenesh-election",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Укрупнение айылных аймаков и городов в рамках АТР (УП № 370-2023) предопределяет формирование представительных органов (местных кенешей) по Закону № 98-2011.",
+    "legal_function": "Связь территориального деления после АТР с выборами в местные кенеши",
+    "article_ref": "УП № 370-2023; Закон № 123-2021",
+    "legal_basis": "УП № 370-2023; Закон № 123-2021",
+    "source_ids": [
+      "src-ukaz-370-2023-atr",
+      "src-law-123-msu"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-civserv-ref-polpred",
+    "source_id": "doc-civil-municipal-service",
+    "target_id": "doc-polpred-mga-governance",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Кадровые конкурсы, резерв и прохождение службы сотрудниками аппаратов полпредов Президента, МГА и исполнительных органов МСУ регулируются Законом № 125-2021 и актами ГАГСМСУ.",
+    "legal_function": "Кадровое обеспечение территориальных госорганов и МСУ",
+    "article_ref": "Закон № 125-2021; ПКМ № 258-2021",
+    "legal_basis": "Закон № 125-2021; ПКМ № 258-2021",
+    "source_ids": [
+      "src-law-125-2021-civilservice",
+      "src-pkm-258-2021-gagsmsu"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-civserv-ref-msu",
+    "source_id": "doc-civil-municipal-service",
+    "target_id": "auth-msu",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "ГАГСМСУ осуществляет методическую координацию органов МСУ и ведение кадрового резерва муниципальных служащих (ПКМ № 258-2021, Закон № 125-2021).",
+    "legal_function": "Муниципальная служба и методическое содействие МСУ",
+    "article_ref": "ПКМ № 258-2021; Закон № 125-2021",
+    "legal_basis": "ПКМ № 258-2021; Закон № 125-2021",
+    "source_ids": [
+      "src-pkm-258-2021-gagsmsu",
+      "src-law-125-2021-civilservice"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-civserv-ref-labor",
+    "source_id": "doc-civil-municipal-service",
+    "target_id": "doc-labor-contract-hiring",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Закон № 125-2021 является специальным публично-правовым законом; в части, не урегулированной им, к служащим применяются нормы Трудового кодекса КР № 23 (вкл. ЭТК).",
+    "legal_function": "Соотношение Закона № 125-2021 и Трудового кодекса № 23",
+    "article_ref": "Закон № 125-2021",
+    "legal_basis": "Закон № 125-2021; ТК КР № 23",
+    "source_ids": [
+      "src-law-125-2021-civilservice"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-civserv-ref-anticorr",
+    "source_id": "doc-civil-municipal-service",
+    "target_id": "doc-anticorruption-orgcrime",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "red",
+    "is_restriction": true,
+    "description": "Государственные гражданские и муниципальные служащие несут антикоррупционные ограничения и запреты конфликта интересов по Закону № 153-2012 и Закону № 125-2021.",
+    "legal_function": "Антикоррупционные ограничения на публичной службе",
+    "article_ref": "Закон № 125-2021; Закон № 153-2012",
+    "legal_basis": "Закон № 125-2021; Закон № 153-2012",
+    "source_ids": [
+      "src-law-125-2021-civilservice",
+      "src-law-153-2012-anticorr"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-statrep-used-offenses",
+    "source_id": "doc-official-stat-reporting",
+    "target_id": "doc-stat-archive-religion-ngo-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Непредставление, просрочка или искажение обязательной статистической отчётности по Закону № 82-2019 влекут ответственность по КоП № 128.",
+    "legal_function": "Деликтная ответственность в сфере официальной статистики",
+    "article_ref": "ст. 439 КоП № 128 (30/130 РП); Закон № 82-2019",
+    "legal_basis": "Закон № 82-2019; КоП № 128",
+    "source_ids": [
+      "src-law-82-2019-stat",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-naf-used-offenses",
+    "source_id": "doc-national-archival-fund",
+    "target_id": "doc-stat-archive-religion-ngo-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Нарушение правил сохранности, учёта, незаконное уничтожение или непередача документов НАФ КР влекут ответственность по КоП № 128 / УК № 127.",
+    "legal_function": "Ответственность за сохранность Национального архивного фонда",
+    "article_ref": "Закон № 125-1999; КоП № 128; УК № 127",
+    "legal_basis": "Закон № 125-1999; КоП № 128; УК № 127",
+    "source_ids": [
+      "src-law-125-1999-archive",
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-relreg-used-offenses",
+    "source_id": "doc-religious-org-registration",
+    "target_id": "doc-stat-archive-religion-ngo-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Деятельность без учётной регистрации, подомовой обход, незаконное миссионерство или нарушение правил зарубежного обучения по Закону № 18-2025 влекут санкции КоП № 128 / УК № 127.",
+    "legal_function": "Ответственность за нарушение законодательства о свободе вероисповедания",
+    "article_ref": "ст. 141, ст. 142 КоП № 128 (ред. Закона № 17-2025); Закон № 18-2025",
+    "legal_basis": "Закон № 18-2025; КоП № 128; УК № 127",
+    "source_ids": [
+      "src-law-18-2025-religion",
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s23-ngorep-used-offenses",
+    "source_id": "doc-ngo-foreign-rep-registry",
+    "target_id": "doc-stat-archive-religion-ngo-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Уклонение от включения в Реестр НКО — иностранных представителей, непредставление отчётности и неисполнение предписаний влекут меры ответственности и приостановление/ликвидацию.",
+    "legal_function": "Ответственность в сфере деятельности НКО и иностранных представителей",
+    "article_ref": "Закон № 72-2024; ПКМ № 518-2024; КоП № 128",
+    "legal_basis": "Закон № 111-1999 (ред. № 72-2024); КоП № 128",
+    "source_ids": [
+      "src-law-111-1999-ngo",
+      "src-pkm-518-2024-ngo",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-offenses-used-erpn",
+    "source_id": "doc-stat-archive-religion-ngo-offenses",
+    "target_id": "sys-erpn",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Протоколы и постановления по административным правонарушениям в сферах статистики, архивов, религии и НКО подлежат фиксации в АИС ЕРПН.",
+    "legal_function": "Электронный учёт правонарушений в ЕРПН",
+    "article_ref": "КоП № 128",
+    "legal_basis": "КоП КР № 128 от 28.10.2021",
+    "source_ids": [
+      "src-kop-128-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-offenses-used-erp",
+    "source_id": "doc-stat-archive-religion-ngo-offenses",
+    "target_id": "sys-erp",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "При выявлении признаков уголовного деяния (экстремизм, уничтожение особо ценных фондов, злостные нарушения) материалы регистрируются в АИС ЕРП.",
+    "legal_function": "Уголовно-правовая регистрация материалов в ЕРП",
+    "article_ref": "УК № 127",
+    "legal_basis": "УК КР № 127 от 28.10.2021",
+    "source_ids": [
+      "src-uk-127-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s23-offenses-ref-delim",
+    "source_id": "doc-stat-archive-religion-ngo-offenses",
+    "target_id": "doc-criminal-vs-admin-delimiter",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "Отграничение административных проступков от преступлений в указанных сферах производится по критериям КоП № 128 и УК № 127.",
+    "legal_function": "Межотраслевое разграничение КоП № 128 и УК № 127",
+    "article_ref": "КоП № 128; УК № 127",
+    "legal_basis": "КоП № 128; УК № 127",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-mincult-ref-cab",
+    "source_id": "auth-minculture",
+    "target_id": "auth-cabinet",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "МКИиМП КР является центральным органом исполнительной власти в системе Кабинета Министров КР (УП № 42-2025, ПКМ № 328-2025).",
+    "legal_function": "Подчинённость МКИиМП КР Кабинету Министров КР",
+    "article_ref": "ПКМ № 328 от 10.06.2025",
+    "legal_basis": "ПКМ № 328 от 10.06.2025; УП № 42 от 11.02.2025",
+    "source_ids": [
+      "src-pkm-328-2025-minculture",
+      "src-ukaz-42-2025-gov"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sportag-ref-cab",
+    "source_id": "auth-sport-agency",
+    "target_id": "auth-cabinet",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Госагентство физической культуры и спорта выделено из МКИСиМП в самостоятельный орган при Кабинете Министров КР.",
+    "legal_function": "Подчинённость Госагентства спорта Кабинету Министров КР",
+    "article_ref": "УП № 42-2025; ПКМ № 210-2025",
+    "legal_basis": "УП № 42 от 11.02.2025; ПКМ № 210 от 17.04.2025",
+    "source_ids": [
+      "src-pkm-210-2025-sport",
+      "src-ukaz-42-2025-gov"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tourag-ref-cab",
+    "source_id": "auth-tourism-agency",
+    "target_id": "auth-cabinet",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Госагентство по развитию туризма образовано при Кабинете Министров КР по УП № 133 от 31.03.2026 и ПКМ № 348 от 18.05.2026.",
+    "legal_function": "Подчинённость Госагентства туризма Кабинету Министров КР",
+    "article_ref": "УП № 133-2026; ПКМ № 348-2026",
+    "legal_basis": "УП № 133 от 31.03.2026; ПКМ № 348 от 18.05.2026",
+    "source_ids": [
+      "src-ukaz-133-2026-tourism",
+      "src-pkm-348-2026-tourism"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tourag-rep-mek",
+    "source_id": "auth-tourism-agency",
+    "target_id": "auth-mek",
+    "relationship_type": "REPLACES",
+    "is_mandatory": false,
+    "color_group": "gray",
+    "description": "Госагентство по развитию туризма при КМ КР является правопреемником упразднённого Департамента туризма при МЭК КР.",
+    "legal_function": "Институциональное правопреемство в сфере туризма",
+    "article_ref": "УП № 133-2026; ПКМ № 348-2026",
+    "legal_basis": "УП № 133 от 31.03.2026; ПКМ № 348 от 18.05.2026",
+    "source_ids": [
+      "src-ukaz-133-2026-tourism",
+      "src-pkm-348-2026-tourism"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-langcomm-ref-pres",
+    "source_id": "auth-language-commission",
+    "target_id": "auth-president",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Нацкомиссия по государственному языку и языковой политике действует при Президенте КР.",
+    "legal_function": "Подчинённость Нацкомиссии по госязыку Президенту КР",
+    "article_ref": "УП № 319-2021 (ред. № 271-2025)",
+    "legal_basis": "УП № 319 от 28.07.2021; КЗ № 140 от 17.07.2023",
+    "source_ids": [
+      "src-ukaz-319-2021-langcomm",
+      "src-const-law-140-2023-lang"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-awardcomm-ref-pres",
+    "source_id": "auth-awards-commission",
+    "target_id": "auth-president",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Комиссия по государственным наградам является консультативно-совещательным органом при Президенте КР.",
+    "legal_function": "Обеспечение полномочий Президента КР по награждению",
+    "article_ref": "УП № 78-2021 (ред. № 355-2025)",
+    "legal_basis": "УП № 78 от 19.03.2021; Закон № 52 от 21.04.2026",
+    "source_ids": [
+      "src-ukaz-78-2021-awards-comm",
+      "src-law-52-2026-awards"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-cult-issued-mincult",
+    "source_id": "doc-culture-museums-libraries",
+    "target_id": "auth-minculture",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Государственное управление культурой, музеями, библиотеками и молодёжной политикой осуществляет МКИиМП КР.",
+    "legal_function": "Отраслевая компетенция МКИиМП КР",
+    "article_ref": "ПКМ № 328-2025; № 119-2009",
+    "legal_basis": "ПКМ № 328 от 10.06.2025; Законы № 119-2009, № 193-2015, № 145-1998",
+    "source_ids": [
+      "src-pkm-328-2025-minculture",
+      "src-law-119-2009-culture"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-herit-issued-mincult",
+    "source_id": "doc-cultural-heritage-protection",
+    "target_id": "auth-minculture",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Государственный учёт и охрану объектов историко-культурного наследия осуществляет МКИиМП КР.",
+    "legal_function": "Орган охраны памятников истории и культуры",
+    "article_ref": "Закон № 91-1999; ПКМ № 328-2025",
+    "legal_basis": "Закон № 91 от 26.07.1999; ПКМ № 328 от 10.06.2025",
+    "source_ids": [
+      "src-law-91-1999-heritage",
+      "src-pkm-328-2025-minculture"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-cinema-issued-mincult",
+    "source_id": "doc-cinema-film-support",
+    "target_id": "auth-minculture",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Учёт фильмов, поддержку кинематографии и ведение фильмофонда координирует МКИиМП КР (профильный департамент).",
+    "legal_function": "Госрегулирование кинематографии",
+    "article_ref": "Закон № 86-2001; ПКМ № 328-2025",
+    "legal_basis": "Закон № 86 от 02.10.2001; ПКМ № 328 от 10.06.2025",
+    "source_ids": [
+      "src-law-86-2001-cinema",
+      "src-pkm-328-2025-minculture"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sport-issued-sportag",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "auth-sport-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Реализацию Закона № 36-2000, аккредитацию федераций и присвоение спортивных званий осуществляет Госагентство физкультуры и спорта.",
+    "legal_function": "Отраслевая компетенция Госагентства физкультуры и спорта",
+    "article_ref": "ПКМ № 210-2025; Закон № 36-2000",
+    "legal_basis": "ПКМ № 210 от 17.04.2025; Закон № 36 от 21.01.2000",
+    "source_ids": [
+      "src-pkm-210-2025-sport",
+      "src-law-36-2000-sport"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-issued-tourag",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "auth-tourism-agency",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Учёт субъектов туриндустрии и политику в сфере туризма реализует Госагентство по развитию туризма при КМ КР.",
+    "legal_function": "Отраслевая компетенция Госагентства по развитию туризма",
+    "article_ref": "ПКМ № 348-2026; Закон № 34-1999",
+    "legal_basis": "ПКМ № 348 от 18.05.2026; Закон № 34 от 25.03.1999",
+    "source_ids": [
+      "src-pkm-348-2026-tourism",
+      "src-law-34-1999-tourism"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-awards-issued-pres",
+    "source_id": "doc-state-awards-honors",
+    "target_id": "auth-president",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Государственные награды, почётные звания и госпремии КР присваиваются указами Президента КР.",
+    "legal_function": "Исключительное конституционное полномочие Президента КР по награждению",
+    "article_ref": "Закон № 52-2026",
+    "legal_basis": "Закон № 52 от 21.04.2026; ст. 70 Конституции КР",
+    "source_ids": [
+      "src-law-52-2026-awards",
+      "src-const-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-lang-issued-langcomm",
+    "source_id": "doc-state-language-kyrgyztest",
+    "target_id": "auth-language-commission",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Координацию внедрения государственного языка и тестирование «Кыргызтест» осуществляет Нацкомиссия при Президенте КР.",
+    "legal_function": "Реализация языковой политики и «Кыргызтест»",
+    "article_ref": "КЗ № 140-2023; УП № 319-2021",
+    "legal_basis": "КЗ № 140 от 17.07.2023; УП № 319 от 28.07.2021",
+    "source_ids": [
+      "src-const-law-140-2023-lang",
+      "src-ukaz-319-2021-langcomm"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sym-issued-cab",
+    "source_id": "doc-state-symbols-regime",
+    "target_id": "auth-cabinet",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "Технические спецификации Государственного флага и Государственного герба утверждены Кабинетом (Правительством) КР во исполнение Закона № 91-2004.",
+    "legal_function": "Утверждение технических эталонов госсимволов",
+    "article_ref": "ПП № 205-2017; Закон № 91-2004",
+    "legal_basis": "Закон № 91 от 17.07.2004; ПП № 205 от 11.04.2017",
+    "source_ids": [
+      "src-law-91-2004-symbols"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-off-issued-courts",
+    "source_id": "doc-sociocultural-offenses",
+    "target_id": "auth-courts",
+    "relationship_type": "ISSUED_BY",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "Суды КР рассматривают уголовные дела (в т.ч. ст. 231 УК) и пересматривают/рассматривают дела о правонарушениях в социокультурной сфере.",
+    "legal_function": "Судебное рассмотрение дел по КоП № 128 и УК № 127",
+    "article_ref": "КоП № 128; УК № 127",
+    "legal_basis": "КоП № 128 от 28.10.2021; УК № 127 от 28.10.2021",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-awards-req-comm",
+    "source_id": "doc-state-awards-honors",
+    "target_id": "auth-awards-commission",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Представления о государственных наградах предварительно рассматриваются Комиссией по государственным наградам при Президенте КР.",
+    "legal_function": "Обязательная наградная экспертиза Комиссией",
+    "article_ref": "УП № 78-2021; Закон № 52-2026",
+    "legal_basis": "Закон № 52 от 21.04.2026; УП № 78 от 19.03.2021",
+    "source_ids": [
+      "src-ukaz-78-2021-awards-comm",
+      "src-law-52-2026-awards"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-herit-ref-cult",
+    "source_id": "doc-cultural-heritage-protection",
+    "target_id": "doc-culture-museums-libraries",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Охрана памятников истории и культуры образует единый культурный контур с музейным и библиотечным делом по Закону № 119-2009.",
+    "legal_function": "Взаимосвязь наследия и музейного фонда",
+    "article_ref": "Закон № 91-1999; № 119-2009",
+    "legal_basis": "Законы № 91-1999, № 119-2009, № 193-2015",
+    "source_ids": [
+      "src-law-91-1999-heritage",
+      "src-law-119-2009-culture",
+      "src-law-193-2015-museums"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-ref-herit",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "doc-cultural-heritage-protection",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Туристские маршруты на объектах культурного и археологического наследия учитывают охранный режим Закона № 91-1999.",
+    "legal_function": "Соблюдение охранного режима памятников при туризме",
+    "article_ref": "Закон № 34-1999; № 91-1999",
+    "legal_basis": "Законы № 34-1999, № 91-1999",
+    "source_ids": [
+      "src-law-34-1999-tourism",
+      "src-law-91-1999-heritage"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sym-ref-sport",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "doc-state-symbols-regime",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Официальные спортивные соревнования и выступления сборных КР сопровождаются использованием Государственного флага, Герба и Гимна КР.",
+    "legal_function": "Использование госсимволов на спортивных мероприятиях",
+    "article_ref": "Закон № 91-2004; № 36-2000",
+    "legal_basis": "Законы № 91-2004 и № 36-2000",
+    "source_ids": [
+      "src-law-91-2004-symbols",
+      "src-law-36-2000-sport"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-pkm328-repeals-251",
+    "source_id": "doc-subordinate-delegated-act",
+    "target_id": "doc-culture-museums-libraries",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Пункт 6 ПКМ КР от 10.06.2025 № 328 (опубл. 13.06.2025, вступило 23.06.2025) признал утратившим силу ПКМ КР от 15.11.2021 № 251 (`src-pkm-251-2021-minculture-old`, `termination_date: 2025-06-23`).",
+    "legal_function": "Отмена прежнего Положения о МКИСиМП (ПКМ № 251-2021)",
+    "article_ref": "П. 6 ПКМ № 328 от 10.06.2025",
+    "legal_basis": "ПКМ КР от 10.06.2025 № 328",
+    "source_ids": [
+      "src-pkm-328-2025-minculture",
+      "src-pkm-251-2021-minculture-old"
+    ],
+    "verification_status": "CONFIRMED",
+    "temporal_note": "2025-06-23 — утрата силы ПКМ № 251-2021"
+  },
+  {
+    "id": "rel-s24-awards52-repeals-175-157",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-state-awards-honors",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Закон КР от 21.04.2026 № 52 (ст. 27) признал утратившим силу Закон № 175 от 09.08.2023, который ранее заменил Закон № 157 от 28.07.2017.",
+    "legal_function": "Преемственная отмена прежних законов о госнаградах 2017 г. и 2023 г.",
+    "article_ref": "Ст. 27 Закона № 52-2026",
+    "legal_basis": "Закон КР от 21.04.2026 № 52",
+    "source_ids": [
+      "src-law-52-2026-awards",
+      "src-law-175-2023-awards-old",
+      "src-law-157-2017-awards-old"
+    ],
+    "verification_status": "CONFIRMED",
+    "temporal_note": "Закон № 175-2023 отменён Законом № 52-2026 (точная дата уточняется в LRB-107)"
+  },
+  {
+    "id": "rel-s24-lang140-repeals-54",
+    "source_id": "doc-amending-introductory-act",
+    "target_id": "doc-state-language-kyrgyztest",
+    "relationship_type": "REPEALS",
+    "is_mandatory": true,
+    "color_group": "gray",
+    "description": "[Отмена исторического НПА из sources.json; действующий доменный узел графа не отменяется] Конституционный закон КР от 17.07.2023 № 140 (ст. 40, вступил 18.07.2023) признал утратившим силу Закон КР от 02.04.2004 № 54 (`src-law-54-2004-lang-old`, `termination_date: 2023-07-18`).",
+    "legal_function": "Отмена прежнего Закона о государственном языке № 54-2004",
+    "article_ref": "Ст. 40 КЗ № 140-2023",
+    "legal_basis": "КЗ КР от 17.07.2023 № 140",
+    "source_ids": [
+      "src-const-law-140-2023-lang",
+      "src-law-54-2004-lang-old"
+    ],
+    "verification_status": "CONFIRMED",
+    "temporal_note": "2023-07-18 — утрата силы Закона № 54-2004"
+  },
+  {
+    "id": "rel-s24-cult-ref-archive",
+    "source_id": "doc-culture-museums-libraries",
+    "target_id": "doc-national-archival-fund",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Музейные и библиотечные фонды разграничиваются и координируются с документами Национального архивного фонда КР.",
+    "legal_function": "Стыковка музейно-библиотечного и архивного фондов",
+    "article_ref": "Закон № 193-2015; № 125-1999",
+    "legal_basis": "Законы № 193-2015, № 145-1998 и № 125-1999",
+    "source_ids": [
+      "src-law-193-2015-museums",
+      "src-law-125-1999-archive"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-cult-used-customs",
+    "source_id": "doc-culture-museums-libraries",
+    "target_id": "doc-customs-declaration",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Временный вывоз и ввоз музейных предметов и культурных ценностей подлежит таможенному декларированию и контролю.",
+    "legal_function": "Таможенный контроль перемещения культурных ценностей",
+    "article_ref": "Закон № 193-2015; ТК ЕАЭС",
+    "legal_basis": "Закон № 193-2015; ТК ЕАЭС",
+    "source_ids": [
+      "src-law-193-2015-museums"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-cult-ref-copyright",
+    "source_id": "doc-culture-museums-libraries",
+    "target_id": "doc-ip-trademark-copyright",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Использование произведений в музеях, библиотеках и учреждениях культуры подчиняется исключениям и охране по Закону № 6-1998.",
+    "legal_function": "Охрана авторских и смежных прав в сфере культуры",
+    "article_ref": "Закон № 119-2009; Закон № 6-1998",
+    "legal_basis": "Законы № 119-2009 и № 6-1998",
+    "source_ids": [
+      "src-law-119-2009-culture",
+      "src-law-6-1998-copyright"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-cinema-ref-copyright",
+    "source_id": "doc-cinema-film-support",
+    "target_id": "doc-ip-trademark-copyright",
+    "relationship_type": "REQUIRES",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Производство, прокат и публичный показ аудиовизуальных произведений требуют соблюдения авторских и смежных прав по Закону № 6-1998.",
+    "legal_function": "Обязательная очистка авторских прав при кинопрокате",
+    "article_ref": "Закон № 86-2001; Закон № 6-1998",
+    "legal_basis": "Законы № 86-2001 и № 6-1998",
+    "source_ids": [
+      "src-law-86-2001-cinema",
+      "src-law-6-1998-copyright"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-cinema-ref-media",
+    "source_id": "doc-cinema-film-support",
+    "target_id": "doc-media-registration-status",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Телевизионный показ и распространение аудиовизуальной продукции увязаны с режимом СМИ по Закону № 188-2025.",
+    "legal_function": "Стыковка кинематографии и телевещательных СМИ",
+    "article_ref": "Закон № 86-2001; № 188-2025",
+    "legal_basis": "Законы № 86-2001 и № 188-2025",
+    "source_ids": [
+      "src-law-86-2001-cinema",
+      "src-law-188-2025-media"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-herit-used-build",
+    "source_id": "doc-cultural-heritage-protection",
+    "target_id": "doc-build-permit-control",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Проектирование и строительство в зонах охраны памятников истории и культуры требуют учёта ограничений и согласования по Закону № 91-1999.",
+    "legal_function": "Учёт охранных зон памятников при строительстве",
+    "article_ref": "Закон № 91-1999",
+    "legal_basis": "Закон № 91 от 26.07.1999",
+    "source_ids": [
+      "src-law-91-1999-heritage"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-herit-used-kadastr",
+    "source_id": "doc-cultural-heritage-protection",
+    "target_id": "auth-kadastr",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Сведения о границах территорий и охранных зон объектов историко-культурного наследия учитываются в земельном кадастре.",
+    "legal_function": "Кадастровая фиксация охранных зон памятников",
+    "article_ref": "Закон № 91-1999; ЗК КР",
+    "legal_basis": "Закон № 91 от 26.07.1999",
+    "source_ids": [
+      "src-law-91-1999-heritage"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-herit-used-eia",
+    "source_id": "doc-cultural-heritage-protection",
+    "target_id": "doc-eia-public-hearing",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "При проведении ОВОС оценивается воздействие намечаемой деятельности на объекты историко-культурного наследия.",
+    "legal_function": "Учёт памятников наследия при ОВОС",
+    "article_ref": "Закон № 91-1999; ПП № 60",
+    "legal_basis": "Закон № 91-1999",
+    "source_ids": [
+      "src-law-91-1999-heritage"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sport-ref-msec",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "doc-msec-decision",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Закон № 135-2024 запрещает отказывать лицам с инвалидностью в доступе к спортивной инфраструктуре и услугам (адаптивный спорт и параспорт).",
+    "legal_function": "Гарантии инклюзивного доступа ЛОВЗ к спорту",
+    "article_ref": "Закон № 36 (ред. № 135-2024); № 191-2025",
+    "legal_basis": "Закон № 36 в ред. № 135 от 22.07.2024; Закон № 191-2025",
+    "source_ids": [
+      "src-law-36-2000-sport",
+      "src-law-191-disability"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sport-used-mil",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "doc-mil-initial-registration",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Статья 18-1 Закона № 36-2000 (ред. № 21 от 21.01.2025) регламентирует военно-прикладную физическую подготовку допризывной молодёжи, военнослужащих и спасателей.",
+    "legal_function": "Военно-прикладная подготовка допризывников и силовиков",
+    "article_ref": "Ст. 18-1 Закона № 36-2000",
+    "legal_basis": "Закон № 36 в ред. № 21 от 21.01.2025; Закон № 43",
+    "source_ids": [
+      "src-law-36-2000-sport",
+      "src-law-43-military"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sport-ref-mod",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "auth-mod",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "gray",
+    "description": "Военно-прикладная физподготовка по ст. 18-1 Закона № 36-2000 реализуется во взаимодействии с Минобороны КР и силовыми структурами.",
+    "legal_function": "Межведомственное взаимодействие по ст. 18-1 Закона № 36",
+    "article_ref": "Ст. 18-1 Закона № 36-2000",
+    "legal_basis": "Закон № 36 в ред. № 21 от 21.01.2025",
+    "source_ids": [
+      "src-law-36-2000-sport"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sport-ref-mchs",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "auth-mchs",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "gray",
+    "description": "Статья 18-1 Закона № 36-2000 (ред. № 21-2025) прямо охватывает прикладную физподготовку личного состава пожарно-спасательных подразделений МЧС КР.",
+    "legal_function": "Прикладная физподготовка пожарно-спасательных подразделений",
+    "article_ref": "Ст. 18-1 Закона № 36-2000",
+    "legal_basis": "Закон № 36 в ред. № 21 от 21.01.2025",
+    "source_ids": [
+      "src-law-36-2000-sport"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sport-ref-minpros",
+    "source_id": "doc-sport-physical-culture",
+    "target_id": "auth-minpros",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Школьный и детско-юношеский спорт и физическое воспитание обучающихся координируются Госагентством спорта и Минпросвещения КР.",
+    "legal_function": "Физическое воспитание в системе образования",
+    "article_ref": "Закон № 36-2000; № 179-2023",
+    "legal_basis": "Закон № 36 от 21.01.2000; Закон № 179-2023",
+    "source_ids": [
+      "src-law-36-2000-sport"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-req-visa",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "doc-visa-kr",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Въездной туризм иностранцев в КР сопряжён с визовым и безвизовым режимом (в т.ч. электронной туристической визой КР).",
+    "legal_function": "Визовое обеспечение въездного туризма",
+    "article_ref": "Закон № 34-1999",
+    "legal_basis": "Закон № 34 от 25.03.1999",
+    "source_ids": [
+      "src-law-34-1999-tourism"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-ref-forreg",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "doc-foreign-reg",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Размещение иностранных туристов в гостиницах и средствах размещения увязано с регистрацией по месту пребывания (ЕСУВМ).",
+    "legal_function": "Миграционный учёт иностранных туристов",
+    "article_ref": "Закон № 34-1999",
+    "legal_basis": "Закон № 34 от 25.03.1999",
+    "source_ids": [
+      "src-law-34-1999-tourism"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-ref-cons",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "doc-consumer-protection-claim",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "yellow",
+    "description": "Туристы вправе защищать свои права при некачественных туруслугах по Закону № 90-1997 «О защите прав потребителей» и Закону № 34-1999.",
+    "legal_function": "Потребительская защита прав туристов",
+    "article_ref": "Закон № 34-1999; № 90-1997",
+    "legal_basis": "Закон № 34 от 25.03.1999 (ред. № 6-2024); Закон № 90-1997",
+    "source_ids": [
+      "src-law-34-1999-tourism",
+      "src-law-90-1997-consumer"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-ref-oopt",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "doc-protected-areas-oopt",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "green",
+    "description": "Экологический туризм и рекреационная деятельность в национальных парках и ООПТ подчиняются режиму Закона № 18-2011 об ООПТ.",
+    "legal_function": "Экологические ограничения рекреационного туризма на ООПТ",
+    "article_ref": "Закон № 34-1999; ООПТ",
+    "legal_basis": "Закон № 34 от 25.03.1999",
+    "source_ids": [
+      "src-law-34-1999-tourism"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-tour-ref-osago",
+    "source_id": "doc-tourism-activity-registry",
+    "target_id": "doc-osago-auto-insurance",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Туристические автоперевозки и прокат транспорта для туристов подчиняются требованиям ОСАГО (Закон № 192-2015).",
+    "legal_function": "Страховое обеспечение туристических автоперевозок",
+    "article_ref": "Закон № 34-1999; № 192-2015",
+    "legal_basis": "Закон № 34-1999; Закон № 192-2015",
+    "source_ids": [
+      "src-law-34-1999-tourism",
+      "src-law-192-2015-osago"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-awards-ref-law",
+    "source_id": "doc-state-awards-honors",
+    "target_id": "doc-law-act",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "Система государственных наград, почётных званий и премий устанавливается исключительно законом КР (Закон № 52-2026).",
+    "legal_function": "Законодательная форма учреждения госнаград",
+    "article_ref": "Закон № 52-2026; Конст. КР",
+    "legal_basis": "Закон № 52 от 21.04.2026; Конституция КР",
+    "source_ids": [
+      "src-law-52-2026-awards",
+      "src-const-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-awards-ref-civserv",
+    "source_id": "doc-state-awards-honors",
+    "target_id": "doc-civil-municipal-service",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "Ведомственные и государственные награды применяются как форма поощрения за особые заслуги, при этом Закон № 52-2026 оптимизировал наградную систему с 46 до 22 видов.",
+    "legal_function": "Соотнесение госнаград с кадровыми поощрениями на госслужбе",
+    "article_ref": "Закон № 52-2026; Закон № 125-2021",
+    "legal_basis": "Законы № 52-2026 и № 125-2021",
+    "source_ids": [
+      "src-law-52-2026-awards",
+      "src-law-125-2021-civilservice"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-lang-req-civserv",
+    "source_id": "doc-state-language-kyrgyztest",
+    "target_id": "doc-civil-municipal-service",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "blue",
+    "description": "Сертификат владения государственным языком системы «Кыргызтест» используется при поступлении и прохождении государственной гражданской и муниципальной службы.",
+    "legal_function": "Обязательная языковая квалификация в системе ГАГСМСУ",
+    "article_ref": "КЗ № 140-2023; Закон № 125-2021",
+    "legal_basis": "КЗ № 140 от 17.07.2023; УП № 319-2021; Закон № 125-2021",
+    "source_ids": [
+      "src-const-law-140-2023-lang",
+      "src-ukaz-319-2021-langcomm",
+      "src-law-125-2021-civilservice"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-lang-used-edu",
+    "source_id": "doc-state-language-kyrgyztest",
+    "target_id": "doc-edu-org-governance",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "blue",
+    "description": "КЗ № 140-2023 определяет правила применения государственного и официального языков в организациях образования КР.",
+    "legal_function": "Языковой режим в системе образования",
+    "article_ref": "КЗ № 140-2023",
+    "legal_basis": "КЗ № 140 от 17.07.2023",
+    "source_ids": [
+      "src-const-law-140-2023-lang"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-lang-used-media",
+    "source_id": "doc-state-language-kyrgyztest",
+    "target_id": "doc-media-registration-status",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "purple",
+    "description": "СМИ и вещательные организации соблюдают установленные КЗ № 140-2023 требования об объёме вещания и публикаций на государственном языке.",
+    "legal_function": "Языковые требования в деятельности СМИ",
+    "article_ref": "КЗ № 140-2023; Закон № 188-2025",
+    "legal_basis": "КЗ № 140 от 17.07.2023; Закон № 188-2025",
+    "source_ids": [
+      "src-const-law-140-2023-lang",
+      "src-law-188-2025-media"
+    ],
+    "verification_status": "PARTIALLY_CONFIRMED"
+  },
+  {
+    "id": "rel-s24-lang-used-adv",
+    "source_id": "doc-state-language-kyrgyztest",
+    "target_id": "doc-advertising-regulation",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "yellow",
+    "description": "Наружная реклама, вывески и объявления подлежат обязательному оформлению на государственном языке согласно КЗ № 140-2023 и Закону № 155-1998.",
+    "legal_function": "Языковые требования к рекламе и вывескам",
+    "article_ref": "КЗ № 140-2023; Закон № 155-1998",
+    "legal_basis": "КЗ № 140 от 17.07.2023; Закон № 155-1998",
+    "source_ids": [
+      "src-const-law-140-2023-lang",
+      "src-law-155-1998-adv"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sym-used-id",
+    "source_id": "doc-state-symbols-regime",
+    "target_id": "doc-id-card",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "На бланках ID-карт воспроизводятся Государственный флаг и Герб КР; согласно Закону № 208-2023 документы старого образца сохраняют силу до окончания срока действия.",
+    "legal_function": "Переходная действительность ID-карт после реформы Флага 2023 г.",
+    "article_ref": "Закон № 91-2004 (ред. № 208-2023)",
+    "legal_basis": "Закон № 91 от 17.07.2004 в ред. № 208 от 22.12.2023",
+    "source_ids": [
+      "src-law-91-2004-symbols"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sym-used-pass",
+    "source_id": "doc-state-symbols-regime",
+    "target_id": "doc-foreign-passport",
+    "relationship_type": "USED_IN",
+    "is_mandatory": true,
+    "color_group": "green",
+    "description": "Общегражданские паспорта КР содержат изображение Государственного герба и флага; ранее выданные паспорта действуют до истечения срока по Закону № 208-2023.",
+    "legal_function": "Сохранение силы ОГП со старым дизайном флага до плановой замены",
+    "article_ref": "Закон № 91-2004 (ред. № 208-2023)",
+    "legal_basis": "Закон № 91 от 17.07.2004 в ред. № 208 от 22.12.2023",
+    "source_ids": [
+      "src-law-91-2004-symbols"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sym-ref-jk",
+    "source_id": "doc-state-symbols-regime",
+    "target_id": "auth-jogorku-kenesh",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "gray",
+    "description": "Жогорку Кенеш КР утверждает и изменяет государственные символы законом (включая Закон № 208-2023 об изменении лучей Флага) и размещает их в зале заседаний.",
+    "legal_function": "Парламентское утверждение и официальное использование госсимволов",
+    "article_ref": "Закон № 91-2004; Конст. КР",
+    "legal_basis": "Закон № 91 от 17.07.2004; Конституция КР",
+    "source_ids": [
+      "src-law-91-2004-symbols",
+      "src-const-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-herit-used-off",
+    "source_id": "doc-cultural-heritage-protection",
+    "target_id": "doc-sociocultural-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Уничтожение, повреждение или нарушение режима охраны памятников наследия влекут ответственность по КоП № 128 или УК № 127.",
+    "legal_function": "Деликтная защита историко-культурного наследия",
+    "article_ref": "ст. 103–106 КоП № 128; ст. 216 УК № 127",
+    "legal_basis": "Закон № 91-1999; КоП № 128; УК № 127",
+    "source_ids": [
+      "src-law-91-1999-heritage",
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-sym-used-off",
+    "source_id": "doc-state-symbols-regime",
+    "target_id": "doc-sociocultural-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Надругательство над Государственным гербом, флагом или гимном КР квалифицируется по ст. 450 КоП № 128 (штраф 100 РП).",
+    "legal_function": "Административная защита госсимволов по ст. 450 КоП",
+    "article_ref": "ст. 450 КоП № 128",
+    "legal_basis": "КоП КР № 128 ст. 450; Закон № 91-2004",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-law-91-2004-symbols"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-lang-used-off",
+    "source_id": "doc-state-language-kyrgyztest",
+    "target_id": "doc-sociocultural-offenses",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Нарушения требований законодательства о государственном языке влекут административную ответственность по КоП № 128.",
+    "legal_function": "Административная ответственность в сфере госязыка",
+    "article_ref": "ст. 107, 108, 108-1 КоП № 128; КЗ № 140-2023",
+    "legal_basis": "КЗ № 140-2023; КоП № 128",
+    "source_ids": [
+      "src-const-law-140-2023-lang",
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-off-used-erpn",
+    "source_id": "doc-sociocultural-offenses",
+    "target_id": "sys-erpn",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Протоколы по ст. 450 КоП № 128 и иным правонарушениям против памятников и госязыка регистрируются в АИС ЕРПН.",
+    "legal_function": "Электронная регистрация правонарушений в ЕРПН",
+    "article_ref": "КоП № 128",
+    "legal_basis": "КоП КР № 128 от 28.10.2021",
+    "source_ids": [
+      "src-kop-128-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-off-used-erp",
+    "source_id": "doc-sociocultural-offenses",
+    "target_id": "sys-erp",
+    "relationship_type": "USED_IN",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Сообщения о контрабанде культурных ценностей (ст. 231 УК) и уголовном уничтожении/осквернении памятников регистрируются в АИС ЕРП.",
+    "legal_function": "Уголовно-правовая регистрация в ЕРП",
+    "article_ref": "ст. 216, 231, 285 УК № 127",
+    "legal_basis": "УК КР № 127 от 28.10.2021",
+    "source_ids": [
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-off-ref-delim",
+    "source_id": "doc-sociocultural-offenses",
+    "target_id": "doc-criminal-vs-admin-delimiter",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": true,
+    "color_group": "red",
+    "description": "Разграничение административных проступков (в т.ч. ст. 450 КоП) и уголовных преступлений (ст. 231 УК и др.) строится по общественным последствиям и стоимости.",
+    "legal_function": "Разграничение КоП № 128 и УК № 127",
+    "article_ref": "ст. 103–108-1, 450 КоП № 128 vs ст. 216, 231, 285 УК № 127",
+    "legal_basis": "КоП № 128; УК № 127",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-off-ref-mvd",
+    "source_id": "doc-sociocultural-offenses",
+    "target_id": "auth-mvd",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Органы внутренних дел (МВД КР) фиксируют правонарушения против госсимволов (ст. 450 КоП) и факты вандализма/повреждения памятников.",
+    "legal_function": "Полномочия МВД КР по охране памятников и символики",
+    "article_ref": "ст. 103–106, 450 КоП № 128; ст. 216 УК № 127",
+    "legal_basis": "КоП № 128; УК № 127",
+    "source_ids": [
+      "src-kop-128-2021",
+      "src-uk-127-2021"
+    ],
+    "verification_status": "CONFIRMED"
+  },
+  {
+    "id": "rel-s24-off-ref-customs",
+    "source_id": "doc-sociocultural-offenses",
+    "target_id": "auth-customs-posts",
+    "relationship_type": "REFERENCES",
+    "is_mandatory": false,
+    "color_group": "red",
+    "description": "Таможенные органы пресекают незаконный вывоз и контрабанду культурных ценностей (ст. 231 УК № 127).",
+    "legal_function": "Таможенное пресечение контрабанды культурных ценностей",
+    "article_ref": "ст. 231 УК № 127",
+    "legal_basis": "УК КР № 127 ст. 231",
+    "source_ids": [
       "src-uk-127-2021"
     ],
     "verification_status": "CONFIRMED"
