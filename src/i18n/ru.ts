@@ -6,6 +6,14 @@ import {
   VerificationStatus,
 } from '../types/graph';
 
+function pluralAct(n: number): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'акт';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'акта';
+  return 'актов';
+}
+
 export interface LocaleDictionary {
   appTitle: string;
   modes: Record<
@@ -45,6 +53,19 @@ export interface LocaleDictionary {
     basis: string;
     sources: string;
     history: string;
+  };
+  legal: {
+    title: string;
+    noteTitle: string;
+    pendingBylaw: string;
+    partial: string;
+    transition: (n: number) => string;
+    repealed: (n: number) => string;
+    repealedHint: string;
+    effectiveFrom: string;
+    terminatedOn: string;
+    delayedNorms: string;
+    noDate: string;
   };
   ui: {
     searchPlaceholder: string;
@@ -298,6 +319,19 @@ export const ru: LocaleDictionary = {
     basis: 'Основания и требования',
     sources: 'Источники',
     history: 'История изменений',
+  },
+  legal: {
+    title: 'Правовое состояние',
+    noteTitle: 'Примечание к состоянию нормы',
+    pendingBylaw: 'Ожидает подзаконного акта',
+    partial: 'Реализован частично',
+    transition: (n) => `Переходный период: ${n} ${pluralAct(n)} в основании`,
+    repealed: (n) => `В основании есть утратившие силу акты: ${n}`,
+    repealedHint: 'Они сохранены для исторической прослеживаемости; действующая норма указана в источниках.',
+    effectiveFrom: 'Вступил в силу',
+    terminatedOn: 'Утратил силу',
+    delayedNorms: 'Отложенные нормы',
+    noDate: 'дата не указана',
   },
   ui: {
     searchPlaceholder: 'Поиск документа, органа или НПА...',
