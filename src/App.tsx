@@ -4,6 +4,7 @@ import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
 import { MODE_ORDER, TopBar } from './components/TopBar';
+import { AudienceBar, Audience, readAudience } from './components/AudienceBar';
 import { AppealsView } from './components/modes/AppealsView';
 import { AuthoritiesView } from './components/modes/AuthoritiesView';
 import { LegislationView } from './components/modes/LegislationView';
@@ -105,6 +106,7 @@ export default function App() {
     nonce: number;
   } | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [audience, setAudience] = useState<Audience>(() => readAudience());
 
   // Sync `.dark` class on <html>
   useEffect(() => {
@@ -200,6 +202,8 @@ export default function App() {
           );
         })}
       </nav>
+
+      <AudienceBar audience={audience} onChange={setAudience} />
 
       {activeMode === 'documents' && (
         <div className="relative flex-1 flex min-h-0 overflow-hidden">
