@@ -1498,7 +1498,7 @@ export function RoadmapTreeView({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 max-w-full overflow-x-auto custom-scrollbar pb-0.5 w-full sm:w-auto sm:shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             {treeModel && treeModel.prereqItems.length > 0 && (
               <button
                 type="button"

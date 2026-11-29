@@ -1,34 +1,14 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
-import { SearchPalette } from './components/SearchPalette';
 import { MODE_ORDER, TopBar } from './components/TopBar';
-// Mode screens are loaded on first visit, so the map opens without their code.
-const AppealsView = lazy(() =>
-  import('./components/modes/AppealsView').then((m) => ({ default: m.AppealsView }))
-);
-const AuthoritiesView = lazy(() =>
-  import('./components/modes/AuthoritiesView').then((m) => ({ default: m.AuthoritiesView }))
-);
-const LegislationView = lazy(() =>
-  import('./components/modes/LegislationView').then((m) => ({ default: m.LegislationView }))
-);
-const ProceduresView = lazy(() =>
-  import('./components/modes/ProceduresView').then((m) => ({ default: m.ProceduresView }))
-);
-const RoadmapTreeView = lazy(() =>
-  import('./components/modes/RoadmapTreeView').then((m) => ({ default: m.RoadmapTreeView }))
-);
-
-function ModeLoading() {
-  return (
-    <div className="flex-1 flex items-center justify-center text-sm text-stone-500 dark:text-slate-400">
-      Загрузка раздела…
-    </div>
-  );
-}
+import { AppealsView } from './components/modes/AppealsView';
+import { AuthoritiesView } from './components/modes/AuthoritiesView';
+import { LegislationView } from './components/modes/LegislationView';
+import { ProceduresView } from './components/modes/ProceduresView';
+import { RoadmapTreeView } from './components/modes/RoadmapTreeView';
 import { ru } from './i18n/ru';
 import {
   DEFAULT_COLOR_PALETTE,
@@ -116,11 +96,7 @@ export default function App() {
   const [colorPalette, setColorPalette] = useState<ColorPaletteConfig>(
     DEFAULT_COLOR_PALETTE
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(() => {
-    const m = window.location.hash.match(/^#n=([\w-]+)/);
-    return m && documents.some((d) => d.id === m[1]) ? m[1] : null;
-  });
-  const [navHistory, setNavHistory] = useState<string[]>([]);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>('doc-id-card');
   const [focusedSourceId, setFocusedSourceId] = useState<string | null>(null);
   const [focusedAppealNodeId, setFocusedAppealNodeId] = useState<string | null>(null);
   const [roadmapLaunch, setRoadmapLaunch] = useState<{
@@ -129,7 +105,6 @@ export default function App() {
     nonce: number;
   } | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   // Sync `.dark` class on <html>
   useEffect(() => {
@@ -145,79 +120,6 @@ export default function App() {
   const { nodes: filteredNodes, edges: filteredEdges } = useMemo(
     () => filterGraphData(filters),
     [filters]
-  );
-
-  // Any navigation to a node: remember where we came from, un-hide the node if filters hide it
-  const handleSelectNode = useCallback(
-    (id: string | null) => {
-      if (id === selectedNodeId) return;
-      if (id && !filteredNodes.some((n) => n.id === id)) {
-        setFilters(createInitialFilters());
-      }
-      if (id && selectedNodeId) {
-        setNavHistory((h) => [...h.slice(-29), selectedNodeId]);
-      }
-      if (!id) setNavHistory([]);
-      setSelectedNodeId(id);
-    },
-    [selectedNodeId, filteredNodes]
-  );
-
-  const handleBack = useCallback(() => {
-    setNavHistory((h) => {
-      if (h.length === 0) return h;
-      setSelectedNodeId(h[h.length - 1]);
-      return h.slice(0, -1);
-    });
-  }, []);
-
-  // Shareable link to the selected document (#n=<id>)
-  useEffect(() => {
-    const next = selectedNodeId ? `#n=${selectedNodeId}` : '';
-    if (window.location.hash !== next) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search + next);
-    }
-  }, [selectedNodeId]);
-
-  // Pasting a #n=<id> link into an already open tab
-  useEffect(() => {
-    const onHash = () => {
-      const m = window.location.hash.match(/^#n=([\w-]+)/);
-      if (m && documents.some((d) => d.id === m[1])) {
-        setActiveMode('documents');
-        setSelectedNodeId(m[1]);
-      }
-    };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-
-  // Global shortcuts: Ctrl/Cmd+K or "/" opens search, Esc clears selection
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
-      const typing =
-        !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchOpen((v) => !v);
-      } else if (e.key === '/' && !typing) {
-        e.preventDefault();
-        setSearchOpen(true);
-      } else if (e.key === 'Escape' && !typing && !searchOpen) {
-        handleSelectNode(null);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [searchOpen, handleSelectNode]);
-
-  const handlePickFromSearch = useCallback(
-    (id: string) => {
-      setActiveMode('documents');
-      handleSelectNode(id);
-    },
-    [handleSelectNode]
   );
 
   const handleToggleTheme = () => {
@@ -240,7 +142,7 @@ export default function App() {
   };
 
   const handleInspectInGraph = (nodeId: string) => {
-    handleSelectNode(nodeId);
+    setSelectedNodeId(nodeId);
     setActiveMode('documents');
   };
 
@@ -273,13 +175,6 @@ export default function App() {
         onSelectMode={setActiveMode}
         theme={theme}
         onToggleTheme={handleToggleTheme}
-        onOpenSearch={() => setSearchOpen(true)}
-      />
-
-      <SearchPalette
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onPick={handlePickFromSearch}
       />
 
       {/* Mobile & Tablet Mode Switcher */}
@@ -337,7 +232,7 @@ export default function App() {
             nodes={filteredNodes}
             edges={filteredEdges}
             selectedNodeId={selectedNodeId}
-            onSelectNode={handleSelectNode}
+            onSelectNode={setSelectedNodeId}
             colorPalette={colorPalette}
             theme={theme}
             onResetFilters={handleResetFilters}
@@ -345,16 +240,13 @@ export default function App() {
 
           <DocumentInspector
             selectedNodeId={selectedNodeId}
-            onSelectNode={handleSelectNode}
+            onSelectNode={setSelectedNodeId}
             colorPalette={colorPalette}
             onOpenRoadmapForNode={handleOpenRoadmapForNode}
-            canGoBack={navHistory.length > 0}
-            onBack={handleBack}
           />
         </div>
       )}
 
-      <Suspense fallback={<ModeLoading />}>
       {activeMode === 'roadmap' && (
         <RoadmapTreeView
           launchTarget={roadmapLaunch}
@@ -395,7 +287,6 @@ export default function App() {
           onOpenRoadmapForNode={handleOpenRoadmapForNode}
         />
       )}
-      </Suspense>
     </div>
   );
 }

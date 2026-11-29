@@ -1,4 +1,4 @@
-import { Moon, Search, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { GraphMode } from '../types/graph';
 
@@ -7,7 +7,6 @@ interface TopBarProps {
   onSelectMode: (mode: GraphMode) => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onOpenSearch: () => void;
 }
 
 export const MODE_ORDER: GraphMode[] = [
@@ -24,7 +23,6 @@ export function TopBar({
   onSelectMode,
   theme,
   onToggleTheme,
-  onOpenSearch,
 }: TopBarProps) {
   return (
     <header className="no-print h-14 shrink-0 flex items-center justify-between gap-4 xl:gap-8 px-4 xl:px-6 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] transition-colors">
@@ -70,20 +68,8 @@ export function TopBar({
         })}
       </nav>
 
-      {/* Zone 3: search + theme */}
-      <div className="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          aria-label="Поиск по атласу"
-          className="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md border border-stone-200 dark:border-white/12 bg-stone-50 dark:bg-[#0D1117] text-stone-500 dark:text-slate-400 hover:bg-stone-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
-        >
-          <Search className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Поиск</span>
-          <kbd className="hidden md:inline px-1.5 py-0.5 rounded border border-stone-300 dark:border-white/15 text-[10px] font-mono-tabular text-stone-500 dark:text-slate-400">
-            Ctrl K
-          </kbd>
-        </button>
+      {/* Zone 3: Single primary theme toggle action */}
+      <div className="flex items-center shrink-0">
         <button
           type="button"
           onClick={onToggleTheme}
@@ -93,12 +79,12 @@ export function TopBar({
           {theme === 'dark' ? (
             <>
               <Sun className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden sm:inline">{ru.ui.lightTheme}</span>
+              <span>{ru.ui.lightTheme}</span>
             </>
           ) : (
             <>
               <Moon className="w-3.5 h-3.5 text-slate-600" />
-              <span className="hidden sm:inline">{ru.ui.darkTheme}</span>
+              <span>{ru.ui.darkTheme}</span>
             </>
           )}
         </button>
