@@ -71,13 +71,15 @@ export function GraphCanvas({
   const [hoveredNode, setHoveredNode] = useState<HoverPreview | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
   // Tapping a node shows its links on the map; the panel's button opens the document card
+  // The node whose links are shown in the panel (closed by its X)
   const [peekId, setPeekId] = useState<string | null>(null);
-  // Mirror of peekId for the Cytoscape handlers, which are bound once and would see a stale value
+  // The node that is highlighted on the map; it stays after the panel is closed (cleared by a background tap)
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  // Cytoscape handlers are bound once; these refs always hold the latest values
   const peekRef = useRef<string | null>(null);
-  const updatePeek = useCallback((id: string | null) => {
-    peekRef.current = id;
-    setPeekId(id);
-  }, []);
+  peekRef.current = peekId;
+  const onSelectRef = useRef(onSelectNode);
+  onSelectRef.current = onSelectNode;
 
   const nodeDegrees = useMemo(() => {
     const map = new Map<string, number>();
@@ -307,7 +309,15 @@ export function GraphCanvas({
       cy.on('tap', 'node', (evt) => {
         const id = evt.target.id();
         setSelectedEdgeId(null);
-        updatePeek(id);
+        const cyNow = cyRef.current;
+        if (peekRef.current === id) {
+          setPeekId(null);
+          onSelectRef.current(id);
+          return;
+        }
+        setPeekId(id);
+        setHighlightId(id);
+        cyNow?.animate({ center: { eles: evt.target }, duration: 320 } as cytoscape.AnimationOptions);
       });
 
       cy.on('tap', 'edge', (evt) => {
@@ -317,8 +327,9 @@ export function GraphCanvas({
 
       cy.on('tap', (evt) => {
         if (evt.target === cy) {
-          updatePeek(null);
-          onSelectNode(null);
+          setPeekId(null);
+          setHighlightId(null);
+          onSelectRef.current(null);
           setSelectedEdgeId(null);
         }
       });
@@ -419,7 +430,7 @@ export function GraphCanvas({
       cy.elements().removeClass('dimmed highlighted');
       cy.nodes().unselect();
 
-      const focusId = peekId ?? selectedNodeId;
+      const focusId = highlightId ?? selectedNodeId;
       if (focusId) {
         const targetNode = cy.getElementById(focusId);
         if (targetNode && targetNode.length > 0) {
@@ -430,7 +441,7 @@ export function GraphCanvas({
         }
       }
     });
-  }, [selectedNodeId, peekId, nodes, edges]);
+  }, [selectedNodeId, highlightId, nodes, edges]);
 
   // Cleanup Cytoscape instance on unmount
   useEffect(() => {
@@ -468,6 +479,8 @@ export function GraphCanvas({
 
 
   const handleClearSelection = () => {
+    setPeekId(null);
+    setHighlightId(null);
     onSelectNode(null);
     setSelectedEdgeId(null);
   };
@@ -693,7 +706,7 @@ export function GraphCanvas({
               </div>
               <button
                 type="button"
-                onClick={() => updatePeek(null)}
+                onClick={() => setPeekId(null)}
                 aria-label="Закрыть связи"
                 className="p-1 rounded text-stone-400 hover:text-stone-700 dark:hover:text-white cursor-pointer shrink-0"
               >
@@ -708,7 +721,11 @@ export function GraphCanvas({
                 <li key={l.key}>
                   <button
                     type="button"
-                    onClick={() => updatePeek(l.otherId)}
+                    onClick={() => {
+                      setPeekId(l.otherId);
+                      setHighlightId(l.otherId);
+                      cyRef.current?.animate({ center: { eles: cyRef.current.getElementById(l.otherId) }, duration: 320 } as cytoscape.AnimationOptions);
+                    }}
                     className="w-full text-left rounded px-1.5 py-1 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
                   >
                     <span className="block text-[10px] text-stone-500 dark:text-slate-400">{l.type}</span>
@@ -721,7 +738,7 @@ export function GraphCanvas({
               type="button"
               onClick={() => {
                 onSelectNode(peekId);
-                updatePeek(null);
+                setPeekId(null);
               }}
               className="w-full px-3 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
             >
