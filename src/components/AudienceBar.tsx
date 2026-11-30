@@ -90,17 +90,23 @@ export function AudienceBar({
         <div className="flex items-start gap-2 px-3 sm:px-6 pb-2 text-[11px] leading-relaxed text-stone-600 dark:text-slate-300">
           <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-stone-400" />
           <span>
-            Справочник, а не юридическая консультация. Сроки, пошлины и перечень документов уточняйте в
-            ведомстве или на{' '}
-            <a
-              href="https://cbd.minjust.gov.kg"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-blue-600 dark:hover:text-blue-400"
-            >
-              cbd.minjust.gov.kg
-            </a>
-            . Данные сверены по {dataAsOf() || 'последней проверке'}.
+            {/* phones: one line; wider screens: the full note */}
+            <span className="sm:hidden">
+              Справочник, не юридическая консультация. Данные сверены по {dataAsOf() || 'последней проверке'}.
+            </span>
+            <span className="hidden sm:inline">
+              Справочник, а не юридическая консультация. Сроки, пошлины и перечень документов уточняйте в
+              ведомстве или на{' '}
+              <a
+                href="https://cbd.minjust.gov.kg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                cbd.minjust.gov.kg
+              </a>
+              . Данные сверены по {dataAsOf() || 'последней проверке'}.
+            </span>
           </span>
         </div>
       )}
