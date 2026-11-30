@@ -352,6 +352,27 @@ export function GraphCanvas({
     }
   }, [nodes, edges]);
 
+  // When the map area changes size (e.g. the filter panel is hidden), re-fit the graph into it
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const cy = cyRef.current;
+        if (!cy) return;
+        cy.resize();
+        cy.fit(undefined, 48);
+      });
+    });
+    ro.observe(el);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
+  }, []);
+
   // Apply dynamic stylesheet updates (theme / customizable color palette) without re-running layout
   useEffect(() => {
     const cy = cyRef.current;
