@@ -7,12 +7,12 @@ import {
   Maximize2,
   Minus,
   Plus,
-  RefreshCw,
   RotateCcw,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ru } from '../i18n/ru';
+import savedPositions from '../layout/graph-positions.json';
 import { getDocumentById, getSourcesByIds } from '../services/knowledgeBase';
 import { getNodeSvgDataUri } from '../services/nodeIcons';
 import {
@@ -21,6 +21,24 @@ import {
   DocumentRelationship,
 } from '../types/graph';
 import { NodeVisualIcon } from './icons/NodeVisualIcon';
+
+type Pos = { x: number; y: number };
+const SAVED = savedPositions as Record<string, Pos>;
+
+/** Positions for the current elements: saved ones first, unknown nodes parked in a row to the right. */
+function presetPositions(cy: Core): (n: cytoscape.NodeSingular) => Pos {
+  const known = cy.nodes().filter((n) => SAVED[n.id()] !== undefined);
+  const maxX = known.length ? Math.max(...known.map((n) => SAVED[n.id()].x)) : 0;
+  const unknown = new Map<string, Pos>();
+  let i = 0;
+  cy.nodes().forEach((n) => {
+    if (SAVED[n.id()] === undefined) {
+      unknown.set(n.id(), { x: maxX + 220, y: i * 70 });
+      i++;
+    }
+  });
+  return (n) => SAVED[n.id()] ?? unknown.get(n.id()) ?? { x: 0, y: 0 };
+}
 
 interface GraphCanvasProps {
   nodes: DocumentNode[];
@@ -268,16 +286,15 @@ export function GraphCanvas({
         minZoom: 0.25,
         maxZoom: 2.6,
         wheelSensitivity: 0.25,
-        layout: {
-          name: 'cose',
-          animate: false,
-          nodeRepulsion: () => 14000,
-          idealEdgeLength: () => 150,
-          edgeElasticity: () => 120,
-          gravity: 0.25,
-          padding: 48,
-        },
+        layout: { name: 'preset', fit: true, padding: 48, positions: () => ({ x: 0, y: 0 }) } as cytoscape.LayoutOptions,
       });
+      cy.layout({
+        name: 'preset',
+        fit: true,
+        padding: 48,
+        animate: false,
+        positions: presetPositions(cy),
+      } as cytoscape.LayoutOptions).run();
 
       cy.on('tap', 'node', (evt) => {
         const id = evt.target.id();
@@ -325,15 +342,13 @@ export function GraphCanvas({
         cy.add(elements);
       });
       cy.layout({
-        name: 'cose',
-        animate: true,
-        animationDuration: 300,
-        nodeRepulsion: () => 14000,
-        idealEdgeLength: () => 150,
-        edgeElasticity: () => 120,
-        gravity: 0.25,
+        name: 'preset',
+        fit: true,
         padding: 48,
-      }).run();
+        animate: true,
+        animationDuration: 250,
+        positions: presetPositions(cy),
+      } as cytoscape.LayoutOptions).run();
     }
   }, [nodes, edges]);
 
@@ -420,20 +435,6 @@ export function GraphCanvas({
     cy.fit(undefined, 48);
   };
 
-  const handleRelayout = () => {
-    const cy = cyRef.current;
-    if (!cy) return;
-    cy.layout({
-      name: 'cose',
-      animate: true,
-      animationDuration: 400,
-      nodeRepulsion: () => 14000,
-      idealEdgeLength: () => 150,
-      edgeElasticity: () => 120,
-      gravity: 0.25,
-      padding: 48,
-    }).run();
-  };
 
   const handleClearSelection = () => {
     onSelectNode(null);
@@ -665,15 +666,6 @@ export function GraphCanvas({
           className="p-2 rounded text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
         >
           <Maximize2 className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={handleRelayout}
-          title={ru.ui.relayoutGraph}
-          aria-label={ru.ui.relayoutGraph}
-          className="p-2 rounded text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
-        >
-          <RefreshCw className="w-4 h-4" />
         </button>
         {(selectedNodeId || selectedEdgeId) && (
           <button
