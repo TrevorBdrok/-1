@@ -10,10 +10,10 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useCallback, useRef, useState } from 'react';
 import { ru } from '../i18n/ru';
 import savedPositions from '../layout/graph-positions.json';
-import { getDocumentById, getSourcesByIds } from '../services/knowledgeBase';
+import { getDocumentById, getSourcesByIds, relationships } from '../services/knowledgeBase';
 import { getNodeSvgDataUri } from '../services/nodeIcons';
 import {
   ColorPaletteConfig,
@@ -70,6 +70,14 @@ export function GraphCanvas({
 
   const [hoveredNode, setHoveredNode] = useState<HoverPreview | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  // Tapping a node shows its links on the map; the panel's button opens the document card
+  const [peekId, setPeekId] = useState<string | null>(null);
+  // Mirror of peekId for the Cytoscape handlers, which are bound once and would see a stale value
+  const peekRef = useRef<string | null>(null);
+  const updatePeek = useCallback((id: string | null) => {
+    peekRef.current = id;
+    setPeekId(id);
+  }, []);
 
   const nodeDegrees = useMemo(() => {
     const map = new Map<string, number>();
@@ -299,7 +307,7 @@ export function GraphCanvas({
       cy.on('tap', 'node', (evt) => {
         const id = evt.target.id();
         setSelectedEdgeId(null);
-        onSelectNode(id);
+        updatePeek(id);
       });
 
       cy.on('tap', 'edge', (evt) => {
@@ -309,6 +317,7 @@ export function GraphCanvas({
 
       cy.on('tap', (evt) => {
         if (evt.target === cy) {
+          updatePeek(null);
           onSelectNode(null);
           setSelectedEdgeId(null);
         }
@@ -410,8 +419,9 @@ export function GraphCanvas({
       cy.elements().removeClass('dimmed highlighted');
       cy.nodes().unselect();
 
-      if (selectedNodeId) {
-        const targetNode = cy.getElementById(selectedNodeId);
+      const focusId = peekId ?? selectedNodeId;
+      if (focusId) {
+        const targetNode = cy.getElementById(focusId);
         if (targetNode && targetNode.length > 0) {
           targetNode.select();
           const neighborhood = targetNode.closedNeighborhood();
@@ -420,7 +430,7 @@ export function GraphCanvas({
         }
       }
     });
-  }, [selectedNodeId, nodes, edges]);
+  }, [selectedNodeId, peekId, nodes, edges]);
 
   // Cleanup Cytoscape instance on unmount
   useEffect(() => {
@@ -658,6 +668,68 @@ export function GraphCanvas({
           )}
         </div>
       )}
+
+      {/* Node links: shown after a first tap, before the card opens */}
+      {peekId && getDocumentById(peekId) && (() => {
+        const node = getDocumentById(peekId)!;
+        const links = relationships
+          .filter((r) => r.source_id === peekId || r.target_id === peekId)
+          .map((r) => {
+            const otherId = r.source_id === peekId ? r.target_id : r.source_id;
+            const other = getDocumentById(otherId);
+            return {
+              key: r.id,
+              type: ru.relationships[r.relationship_type]?.label ?? r.relationship_type,
+              name: other?.name ?? otherId,
+              otherId,
+            };
+          });
+        return (
+          <div className="absolute bottom-4 left-4 z-30 w-80 max-w-[calc(100%-2rem)] bg-white/95 dark:bg-[#151B23]/95 backdrop-blur-sm border border-stone-200 dark:border-white/10 rounded-xl shadow-lg p-3.5 space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[11px] text-stone-500 dark:text-slate-400">{ru.categories[node.category]}</div>
+                <div className="text-sm font-semibold text-stone-900 dark:text-white leading-snug">{node.name}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => updatePeek(null)}
+                aria-label="Закрыть связи"
+                className="p-1 rounded text-stone-400 hover:text-stone-700 dark:hover:text-white cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
+              Связи: {links.length}
+            </div>
+            <ul className="max-h-48 overflow-y-auto custom-scrollbar space-y-1.5 text-xs">
+              {links.slice(0, 12).map((l) => (
+                <li key={l.key}>
+                  <button
+                    type="button"
+                    onClick={() => updatePeek(l.otherId)}
+                    className="w-full text-left rounded px-1.5 py-1 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+                  >
+                    <span className="block text-[10px] text-stone-500 dark:text-slate-400">{l.type}</span>
+                    <span className="block text-stone-800 dark:text-slate-200 truncate">{l.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => {
+                onSelectNode(peekId);
+                updatePeek(null);
+              }}
+              className="w-full px-3 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+            >
+              Открыть карточку документа
+            </button>
+          </div>
+        );
+      })()}
 
       {/* Top-Right Compact Controls */}
       <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-white/90 dark:bg-[#151B23]/90 backdrop-blur-sm border border-stone-200 dark:border-white/10 rounded-lg p-1 shadow-sm">
