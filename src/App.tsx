@@ -113,6 +113,7 @@ export default function App() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [audience, setAudience] = useState<Audience>(() => readAudience());
   const [searchOpen, setSearchOpen] = useState(false);
+  const [desktopFiltersHidden, setDesktopFiltersHidden] = useState(false);
 
   // Sync `.dark` class on <html>
   useEffect(() => {
@@ -263,16 +264,22 @@ export default function App() {
 
       {activeMode === 'documents' && (
         <div className="relative flex-1 flex min-h-0 overflow-hidden">
-          {/* Mobile Filter Trigger */}
+          {/* Phones: opens the filters drawer. Desktop: hides the side panel to give the map full width */}
           <button
             type="button"
-            onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden absolute top-4 left-4 z-20 inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/10 bg-white/95 dark:bg-[#151B23]/95 text-stone-800 dark:text-slate-200 shadow-sm cursor-pointer"
+            onClick={() =>
+              window.matchMedia('(min-width: 1024px)').matches
+                ? setDesktopFiltersHidden((v) => !v)
+                : setMobileFiltersOpen(true)
+            }
+            aria-pressed={desktopFiltersHidden}
+            className={`absolute top-4 left-4 z-20 inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/10 bg-white/95 dark:bg-[#151B23]/95 text-stone-800 dark:text-slate-200 shadow-sm cursor-pointer ${desktopFiltersHidden ? '' : 'lg:left-[21rem]'}`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>{ru.ui.filtersTitle}</span>
+            <span>{desktopFiltersHidden ? 'Показать фильтры' : ru.ui.filtersTitle}</span>
           </button>
 
+          <div className={desktopFiltersHidden ? 'hidden' : 'contents'}>
           <FilterSidebar
             filters={filters}
             onChangeFilters={setFilters}
@@ -287,6 +294,7 @@ export default function App() {
             isOpen={mobileFiltersOpen}
             onCloseMobile={() => setMobileFiltersOpen(false)}
           />
+          </div>
 
           <GraphCanvas
             nodes={filteredNodes}

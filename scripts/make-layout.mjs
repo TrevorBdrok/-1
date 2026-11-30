@@ -32,17 +32,52 @@ cy.layout({
   name: 'cose',
   animate: false,
   randomize: true,
-  nodeRepulsion: () => 14000,
-  idealEdgeLength: () => 150,
-  edgeElasticity: () => 120,
-  gravity: 0.25,
-  padding: 48,
+  nodeRepulsion: () => 90000,
+  idealEdgeLength: () => 320,
+  edgeElasticity: () => 60,
+  gravity: 0.08,
+  nodeOverlap: 40,
+  padding: 80,
 }).run();
 
+// Spread the picture a little, then push apart any nodes that still sit too close.
+// Keeps the overall shape; guarantees that neighbouring cards do not cover each other.
+const MIN_DIST = 110;
+const pts = cy.nodes().map((n) => ({ id: n.id(), ...n.position() }));
+for (const pt of pts) {
+  pt.x *= 1.6;
+  pt.y *= 1.6;
+}
+for (let iter = 0; iter < 400; iter++) {
+  let moved = false;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i];
+      const b = pts[j];
+      let dx = b.x - a.x;
+      let dy = b.y - a.y;
+      let d = Math.hypot(dx, dy);
+      if (d >= MIN_DIST) continue;
+      if (d < 0.01) {
+        dx = 1;
+        dy = 0;
+        d = 1;
+      }
+      const push = (MIN_DIST - d) / 2;
+      const ux = dx / d;
+      const uy = dy / d;
+      a.x -= ux * push;
+      a.y -= uy * push;
+      b.x += ux * push;
+      b.y += uy * push;
+      moved = true;
+    }
+  }
+  if (!moved) break;
+}
 const out = {};
-cy.nodes().forEach((n) => {
-  const p = n.position();
-  out[n.id()] = { x: Math.round(p.x), y: Math.round(p.y) };
-});
+for (const pt of pts) {
+  out[pt.id] = { x: Math.round(pt.x), y: Math.round(pt.y) };
+}
 writeFileSync(join(root, 'src/layout/graph-positions.json'), JSON.stringify(out));
 console.log(`layout saved for ${Object.keys(out).length} nodes`);
