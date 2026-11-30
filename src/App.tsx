@@ -260,7 +260,16 @@ export default function App() {
         })}
       </nav>
 
-      <AudienceBar audience={audience} onChange={setAudience} />
+      <AudienceBar
+        audience={audience}
+        onChange={(a) => {
+          setAudience(a);
+          // Each audience opens the section that serves it first
+          if (a === 'lawyers') setActiveMode('legislation');
+          if (a === 'state') setActiveMode('authorities');
+          if (a === 'citizens') setActiveMode('documents');
+        }}
+      />
 
       {activeMode === 'documents' && (
         <div className="relative flex-1 flex min-h-0 overflow-hidden">
