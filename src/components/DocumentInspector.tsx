@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Compass,
@@ -9,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { CheckCircle2 as CopiedIcon, Link2 } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import {
   getAuthorityById,
@@ -26,6 +28,8 @@ interface DocumentInspectorProps {
   onSelectNode: (nodeId: string | null) => void;
   colorPalette: ColorPaletteConfig;
   onOpenRoadmapForNode?: (nodeId: string, autoOpenAppeal?: boolean) => void;
+  canGoBack?: boolean;
+  onBack?: () => void;
 }
 
 type InspectorTab = 'overview' | 'relations' | 'basis' | 'sources' | 'history';
@@ -35,7 +39,19 @@ export function DocumentInspector({
   onSelectNode,
   colorPalette,
   onOpenRoadmapForNode,
+  canGoBack = false,
+  onBack,
 }: DocumentInspectorProps) {
+  const [linkCopied, setLinkCopied] = useState(false);
+  const copyLink = () => {
+    navigator.clipboard
+      ?.writeText(window.location.href)
+      .then(() => {
+        setLinkCopied(true);
+        window.setTimeout(() => setLinkCopied(false), 1800);
+      })
+      .catch(() => undefined);
+  };
   const [activeTab, setActiveTab] = useState<InspectorTab>('overview');
 
   const node: DocumentNode | undefined = selectedNodeId
@@ -299,14 +315,40 @@ export function DocumentInspector({
               <span>{ru.verification[node.verification_status].label}</span>
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => onSelectNode(null)}
-            aria-label="Закрыть карточку"
-            className="p-1 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-0.5 shrink-0">
+            {canGoBack && onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Назад к предыдущему документу"
+                title="Назад"
+                className="p-1.5 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={copyLink}
+              aria-label="Скопировать ссылку на документ"
+              title={linkCopied ? 'Ссылка скопирована' : 'Скопировать ссылку'}
+              className="p-1.5 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+            >
+              {linkCopied ? (
+                <CopiedIcon className="w-4 h-4 text-emerald-500" />
+              ) : (
+                <Link2 className="w-4 h-4" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectNode(null)}
+              aria-label="Закрыть карточку"
+              className="p-1.5 rounded text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="flex items-start gap-3">

@@ -1,5 +1,5 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
@@ -98,7 +98,11 @@ export default function App() {
   const [colorPalette, setColorPalette] = useState<ColorPaletteConfig>(
     DEFAULT_COLOR_PALETTE
   );
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>('doc-id-card');
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(() => {
+    const m = window.location.hash.match(/^#n=([\w-]+)/);
+    return m && documents.some((d) => d.id === m[1]) ? m[1] : 'doc-id-card';
+  });
+  const [navHistory, setNavHistory] = useState<string[]>([]);
   const [focusedSourceId, setFocusedSourceId] = useState<string | null>(null);
   const [focusedAppealNodeId, setFocusedAppealNodeId] = useState<string | null>(null);
   const [roadmapLaunch, setRoadmapLaunch] = useState<{
@@ -125,6 +129,46 @@ export default function App() {
     () => filterGraphData(filters),
     [filters]
   );
+
+  // Every change of the open document goes through here, so "Назад" has a history to use
+  const handleSelectNode = useCallback(
+    (id: string | null) => {
+      if (id === selectedNodeId) return;
+      if (id && selectedNodeId) setNavHistory((h) => [...h.slice(-29), selectedNodeId]);
+      if (!id) setNavHistory([]);
+      setSelectedNodeId(id);
+    },
+    [selectedNodeId]
+  );
+
+  const handleBack = useCallback(() => {
+    setNavHistory((h) => {
+      if (h.length === 0) return h;
+      setSelectedNodeId(h[h.length - 1]);
+      return h.slice(0, -1);
+    });
+  }, []);
+
+  // The open document is reflected in the address (#n=<id>), so a link can be shared
+  useEffect(() => {
+    const next = selectedNodeId ? `#n=${selectedNodeId}` : '';
+    if (window.location.hash !== next) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + next);
+    }
+  }, [selectedNodeId]);
+
+  // A link pasted into an already open tab
+  useEffect(() => {
+    const onHash = () => {
+      const m = window.location.hash.match(/^#n=([\w-]+)/);
+      if (m && documents.some((d) => d.id === m[1])) {
+        setActiveMode('documents');
+        setSelectedNodeId(m[1]);
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -187,7 +231,7 @@ export default function App() {
         onClose={() => setSearchOpen(false)}
         onPick={(id) => {
           setActiveMode('documents');
-          setSelectedNodeId(id);
+          handleSelectNode(id);
         }}
       />
 
@@ -248,7 +292,7 @@ export default function App() {
             nodes={filteredNodes}
             edges={filteredEdges}
             selectedNodeId={selectedNodeId}
-            onSelectNode={setSelectedNodeId}
+            onSelectNode={handleSelectNode}
             colorPalette={colorPalette}
             theme={theme}
             onResetFilters={handleResetFilters}
@@ -256,9 +300,11 @@ export default function App() {
 
           <DocumentInspector
             selectedNodeId={selectedNodeId}
-            onSelectNode={setSelectedNodeId}
+            onSelectNode={handleSelectNode}
             colorPalette={colorPalette}
             onOpenRoadmapForNode={handleOpenRoadmapForNode}
+            canGoBack={navHistory.length > 0}
+            onBack={handleBack}
           />
         </div>
       )}
