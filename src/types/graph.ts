@@ -128,6 +128,9 @@ export interface DocumentNode {
   node_type: 'document' | 'authority' | 'system';
   category: DocumentCategory;
   description: string;
+  /** Optional: the age range the norm applies to, taken from the official text. Absent = not specified. */
+  age_min?: number;
+  age_max?: number;
   legal_meaning: string;
   purpose: string;
   situations: string[];

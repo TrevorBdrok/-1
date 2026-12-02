@@ -442,6 +442,19 @@ export function DocumentInspector({
       <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
         {activeTab === 'overview' && (
           <div className="space-y-5">
+            {(node.age_min !== undefined || node.age_max !== undefined) && (
+              <div className="inline-flex items-center gap-2 rounded-md border border-stone-200 dark:border-white/12 px-2.5 py-1.5 text-xs text-stone-700 dark:text-slate-200">
+                <span className="text-stone-500 dark:text-slate-400">Возраст:</span>
+                <span className="font-medium">
+                  {node.age_min !== undefined && node.age_max !== undefined
+                    ? `от ${node.age_min} до ${node.age_max} лет`
+                    : node.age_min !== undefined
+                    ? `от ${node.age_min} лет`
+                    : `до ${node.age_max} лет`}
+                </span>
+              </div>
+            )}
+
             <section className="space-y-1.5">
               <h3 className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                 Назначение и описание
