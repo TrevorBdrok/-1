@@ -75,6 +75,8 @@ export function GraphCanvas({
   const [peekId, setPeekId] = useState<string | null>(null);
   // The node that is highlighted on the map; it stays after the panel is closed (cleared by a background tap)
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  // "Только связи": hide everything except the highlighted node and its direct neighbours
+  const [localOnly, setLocalOnly] = useState(false);
   // Cytoscape handlers are bound once; these refs always hold the latest values
   const peekRef = useRef<string | null>(null);
   peekRef.current = peekId;
@@ -235,6 +237,10 @@ export function GraphCanvas({
         },
       },
       {
+        selector: '.outside',
+        style: { display: 'none' },
+      },
+      {
         selector: '.dimmed',
         style: {
           opacity: 0.14,
@@ -329,6 +335,7 @@ export function GraphCanvas({
         if (evt.target === cy) {
           setPeekId(null);
           setHighlightId(null);
+          setLocalOnly(false);
           onSelectRef.current(null);
           setSelectedEdgeId(null);
         }
@@ -430,6 +437,7 @@ export function GraphCanvas({
       cy.elements().removeClass('dimmed highlighted');
       cy.nodes().unselect();
 
+      cy.elements().removeClass('outside');
       const focusId = highlightId ?? selectedNodeId;
       if (focusId) {
         const targetNode = cy.getElementById(focusId);
@@ -438,10 +446,11 @@ export function GraphCanvas({
           const neighborhood = targetNode.closedNeighborhood();
           cy.elements().not(neighborhood).addClass('dimmed');
           neighborhood.addClass('highlighted');
+          if (localOnly) cy.elements().not(neighborhood).addClass('outside');
         }
       }
     });
-  }, [selectedNodeId, highlightId, nodes, edges]);
+  }, [selectedNodeId, highlightId, localOnly, nodes, edges]);
 
   // Cleanup Cytoscape instance on unmount
   useEffect(() => {
@@ -481,6 +490,7 @@ export function GraphCanvas({
   const handleClearSelection = () => {
     setPeekId(null);
     setHighlightId(null);
+    setLocalOnly(false);
     onSelectNode(null);
     setSelectedEdgeId(null);
   };
@@ -734,6 +744,14 @@ export function GraphCanvas({
                 </li>
               ))}
             </ul>
+            <button
+              type="button"
+              onClick={() => setLocalOnly((v) => !v)}
+              aria-pressed={localOnly}
+              className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+            >
+              {localOnly ? 'Показать всю карту' : 'Показать только связи этого документа'}
+            </button>
             <button
               type="button"
               onClick={() => {
