@@ -6,6 +6,7 @@ import { GraphCanvas } from './components/GraphCanvas';
 import { MODE_ORDER, TopBar } from './components/TopBar';
 import { AudienceBar, Audience, readAudience } from './components/AudienceBar';
 import { SearchPalette } from './components/SearchPalette';
+import { StartScreen, readStartSeen } from './components/StartScreen';
 import { AppealsView } from './components/modes/AppealsView';
 import { AuthoritiesView } from './components/modes/AuthoritiesView';
 import { LegislationView } from './components/modes/LegislationView';
@@ -113,6 +114,7 @@ export default function App() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [audience, setAudience] = useState<Audience>(() => readAudience());
   const [searchOpen, setSearchOpen] = useState(false);
+  const [showStart, setShowStart] = useState<boolean>(() => !readStartSeen());
   const [desktopFiltersHidden, setDesktopFiltersHidden] = useState(false);
 
   // Sync `.dark` class on <html>
@@ -259,6 +261,16 @@ export default function App() {
           );
         })}
       </nav>
+
+      {showStart && (
+        <StartScreen
+          onPickSituation={(goalId, autoOpenAppeal) => {
+            setShowStart(false);
+            handleOpenRoadmapForNode(goalId, autoOpenAppeal ?? false);
+          }}
+          onOpenMap={() => setShowStart(false)}
+        />
+      )}
 
       <AudienceBar
         audience={audience}
