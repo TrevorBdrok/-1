@@ -2,6 +2,7 @@ import cytoscape, { Core, StylesheetStyle } from 'cytoscape';
 import {
   AlertTriangle,
   CheckCircle2,
+  ArrowLeft,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -81,6 +82,8 @@ export function GraphCanvas({
   const [localOnly, setLocalOnly] = useState(false);
   // On phones the links panel is a bottom sheet; it can be folded to its header
   const [peekCollapsed, setPeekCollapsed] = useState(false);
+  // Nodes visited by following links, so that "back" can return along the chain
+  const [hopHistory, setHopHistory] = useState<string[]>([]);
   // Cytoscape handlers are bound once; these refs always hold the latest values
   const peekRef = useRef<string | null>(null);
   peekRef.current = peekId;
@@ -118,6 +121,7 @@ export function GraphCanvas({
           label: 'data(label)',
           'font-family': 'Manrope, system-ui, sans-serif',
           'font-size': 11,
+          'min-zoomed-font-size': 13,
           'font-weight': 600,
           color: labelColor,
           'text-valign': 'bottom',
@@ -241,6 +245,10 @@ export function GraphCanvas({
         },
       },
       {
+        selector: 'node[hub = 1]',
+        style: { 'min-zoomed-font-size': 0 },
+      },
+      {
         selector: '.outside',
         style: { display: 'none' },
       },
@@ -258,6 +266,12 @@ export function GraphCanvas({
       },
     ];
   }, [theme, colorPalette]);
+
+  // The most connected documents: their labels are always visible
+  const hubIds = useMemo(() => {
+    const ranked = [...nodeDegrees.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    return new Set(ranked.map(([id]) => id));
+  }, [nodeDegrees]);
 
   // Initialize / rebuild Cytoscape elements when filtered nodes/edges change
   useEffect(() => {
@@ -279,6 +293,7 @@ export function GraphCanvas({
             category: node.category,
             verificationStatus: node.verification_status,
             size,
+            hub: hubIds.has(node.id) ? 1 : 0,
             iconUri: getNodeSvgDataUri(node, theme === 'dark'),
           },
         };
@@ -340,6 +355,7 @@ export function GraphCanvas({
           setPeekId(null);
           setHighlightId(null);
           setLocalOnly(false);
+          setHopHistory([]);
           onSelectRef.current(null);
           setSelectedEdgeId(null);
         }
@@ -719,6 +735,24 @@ export function GraphCanvas({
                 <div className="text-sm font-semibold text-stone-900 dark:text-white leading-snug">{node.name}</div>
               </div>
               <div className="flex items-center gap-0.5 shrink-0">
+                {hopHistory.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prev = hopHistory[hopHistory.length - 1];
+                      setHopHistory((h) => h.slice(0, -1));
+                      setPeekId(prev);
+                      setHighlightId(prev);
+                      cyRef.current?.animate({ center: { eles: cyRef.current.getElementById(prev) }, duration: 320 } as cytoscape.AnimationOptions);
+                    }}
+                    aria-label="Назад к предыдущему узлу"
+                    title="Назад"
+                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded text-[11px] font-medium text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Назад</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setPeekCollapsed((v) => !v)}
@@ -749,6 +783,7 @@ export function GraphCanvas({
                   <button
                     type="button"
                     onClick={() => {
+                      if (peekId) setHopHistory((h) => [...h.slice(-29), peekId]);
                       setPeekId(l.otherId);
                       setHighlightId(l.otherId);
                       cyRef.current?.animate({ center: { eles: cyRef.current.getElementById(l.otherId) }, duration: 320 } as cytoscape.AnimationOptions);

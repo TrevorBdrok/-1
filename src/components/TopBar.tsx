@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ListChecks, Moon, Search, Sun } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { GraphMode } from '../types/graph';
@@ -20,6 +21,10 @@ export const MODE_ORDER: GraphMode[] = [
   'appeals',
 ];
 
+/** Main sections stay in the bar; the rest live under "Ещё". */
+export const PRIMARY_MODES: GraphMode[] = ['documents', 'roadmap'];
+export const MORE_MODES: GraphMode[] = MODE_ORDER.filter((m) => !PRIMARY_MODES.includes(m));
+
 export function TopBar({
   activeMode,
   onSelectMode,
@@ -28,6 +33,7 @@ export function TopBar({
   onOpenSearch,
   onOpenStart,
 }: TopBarProps) {
+  const [moreOpen, setMoreOpen] = useState(false);
   return (
     <header className="no-print h-14 shrink-0 flex items-center justify-between gap-4 xl:gap-8 px-4 xl:px-6 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] transition-colors">
       {/* Zone 1: Brand wordmark (single line, no extra badges) */}
@@ -44,7 +50,7 @@ export function TopBar({
         aria-label="Режимы карты"
         className="hidden lg:flex items-center gap-4 xl:gap-6 overflow-x-auto"
       >
-        {MODE_ORDER.map((modeKey) => {
+        {PRIMARY_MODES.map((modeKey) => {
           const mode = ru.modes[modeKey];
           const isActive = activeMode === modeKey;
           return (
@@ -70,6 +76,47 @@ export function TopBar({
             </button>
           );
         })}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() => setMoreOpen((v) => !v)}
+            aria-expanded={moreOpen}
+            className={`relative py-4 text-[13px] xl:text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
+              MORE_MODES.includes(activeMode)
+                ? 'text-stone-950 dark:text-white'
+                : 'text-stone-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white'
+            }`}
+          >
+            Ещё
+            {MORE_MODES.includes(activeMode) && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400"
+              />
+            )}
+          </button>
+          {moreOpen && (
+            <div className="absolute left-0 top-full z-50 mt-1 min-w-[220px] rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] shadow-lg p-1">
+              {MORE_MODES.map((modeKey) => (
+                <button
+                  key={modeKey}
+                  type="button"
+                  onClick={() => {
+                    onSelectMode(modeKey);
+                    setMoreOpen(false);
+                  }}
+                  className={`w-full text-left px-3 py-2 rounded-md text-sm cursor-pointer ${
+                    activeMode === modeKey
+                      ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                      : 'text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5'
+                  }`}
+                >
+                  {ru.modes[modeKey].label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
 
       {/* Zone 3: start screen, search button and theme toggle */}

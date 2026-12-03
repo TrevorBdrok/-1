@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DocumentInspector } from './components/DocumentInspector';
 import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
-import { MODE_ORDER, TopBar } from './components/TopBar';
+import { MODE_ORDER, MORE_MODES, PRIMARY_MODES, TopBar } from './components/TopBar';
 import { AudienceBar, Audience, readAudience } from './components/AudienceBar';
 import { SearchPalette } from './components/SearchPalette';
 import { StartScreen, readStartSeen } from './components/StartScreen';
@@ -114,6 +114,7 @@ export default function App() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [audience, setAudience] = useState<Audience>(() => readAudience());
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [showStart, setShowStart] = useState<boolean>(() => !readStartSeen());
   const [desktopFiltersHidden, setDesktopFiltersHidden] = useState(false);
 
@@ -259,9 +260,10 @@ export default function App() {
       {/* Mobile & Tablet Mode Switcher */}
       <nav
         aria-label="Переключение режимов на мобильном экране"
-        className="no-print lg:hidden shrink-0 flex items-center gap-1 px-3 py-1.5 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] overflow-x-auto custom-scrollbar"
+        className="no-print lg:hidden shrink-0 flex flex-col border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23]"
       >
-        {MODE_ORDER.map((modeKey) => {
+      <div className="flex items-center gap-1 px-3 py-1.5 overflow-x-auto custom-scrollbar">
+        {PRIMARY_MODES.map((modeKey) => {
           const isActive = activeMode === modeKey;
           return (
             <button
@@ -278,6 +280,43 @@ export default function App() {
             </button>
           );
         })}
+        <button
+          type="button"
+          onClick={() => setMobileMoreOpen((v) => !v)}
+          aria-expanded={mobileMoreOpen}
+          className={`px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer ${
+            MORE_MODES.includes(activeMode)
+              ? 'bg-blue-600 text-white'
+              : 'text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-white/5'
+          }`}
+        >
+          Ещё
+        </button>
+      </div>
+      {mobileMoreOpen && (
+        <div className="flex items-center gap-1 px-3 pb-2 overflow-x-auto custom-scrollbar">
+          {MORE_MODES.map((modeKey) => {
+            const isActive = activeMode === modeKey;
+            return (
+              <button
+                key={modeKey}
+                type="button"
+                onClick={() => {
+                  setActiveMode(modeKey);
+                  setMobileMoreOpen(false);
+                }}
+                className={`px-2.5 py-1 text-xs font-medium rounded whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-blue-600 text-white'
+                    : 'text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-white/5'
+                }`}
+              >
+                {ru.modes[modeKey].label}
+              </button>
+            );
+          })}
+        </div>
+      )}
       </nav>
 
       {showStart && (
