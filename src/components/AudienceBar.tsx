@@ -1,6 +1,7 @@
 import { Info } from 'lucide-react';
 import { useState } from 'react';
 import { documents } from '../services/knowledgeBase';
+import { tr, type Lang } from '../i18n/chrome';
 
 export type Audience = 'citizens' | 'lawyers' | 'state' | 'researchers';
 
@@ -41,10 +42,14 @@ function dataAsOf(): string {
 export function AudienceBar({
   audience,
   onChange,
+  lang = 'ru',
 }: {
   audience: Audience;
   onChange: (a: Audience) => void;
+  lang?: Lang;
 }) {
+  const t = tr(lang);
+  const labelOf: Record<Audience, string> = { citizens: t.citizens, lawyers: t.lawyers, state: t.state, researchers: t.researchers };
   const [hint, setHint] = useState<string>('');
 
   const pick = (a: Audience) => {
@@ -60,7 +65,7 @@ export function AudienceBar({
   return (
     <div className="shrink-0 border-b border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#10151C]">
       <div className="flex items-center gap-2 px-3 sm:px-6 py-2 overflow-x-auto custom-scrollbar">
-        <span className="text-[11px] text-stone-500 dark:text-slate-400 shrink-0">Вы:</span>
+        <span className="text-[11px] text-stone-500 dark:text-slate-400 shrink-0">{t.audience}</span>
         {AUDIENCES.map((a) => {
           const active = audience === a.id;
           return (
@@ -75,10 +80,10 @@ export function AudienceBar({
                   : 'border-stone-200 dark:border-white/12 text-stone-600 dark:text-slate-300 hover:bg-white dark:hover:bg-white/5'
               }`}
             >
-              <span>{a.label}</span>
+              <span>{labelOf[a.id]}</span>
               {a.status !== 'active' && (
                 <span className={`text-[10px] ${active ? 'text-blue-100' : 'text-stone-400 dark:text-slate-500'}`}>
-                  {a.status === 'soon' ? 'скоро' : 'позже'}
+                  {a.status === 'soon' ? t.soon : t.later}
                 </span>
               )}
             </button>

@@ -10,7 +10,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "audit": "node scripts/audit-kb.mjs",
-    "layout": "node scripts/make-layout.mjs"
+    "layout": "node scripts/make-layout.mjs",
+    "check:data": "node scripts/check-data.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
