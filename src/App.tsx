@@ -152,13 +152,30 @@ export default function App() {
     });
   }, []);
 
-  // The open document is reflected in the address (#n=<id>), so a link can be shared
+  // The open document is reflected in the address (#n=<id>), so a link can be shared.
+  // A route link (#r=<id>) is left alone.
   useEffect(() => {
+    if (window.location.hash.startsWith('#r=')) return;
     const next = selectedNodeId ? `#n=${selectedNodeId}` : '';
     if (window.location.hash !== next) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search + next);
     }
   }, [selectedNodeId]);
+
+  // Route links: #r=<goal id> opens the step-by-step route for that situation
+  useEffect(() => {
+    const openRoute = () => {
+      const r = window.location.hash.match(/^#r=([\w-]+)/);
+      if (r && documents.some((d) => d.id === r[1])) {
+        setShowStart(false);
+        handleOpenRoadmapForNode(r[1]);
+      }
+    };
+    openRoute();
+    window.addEventListener('hashchange', openRoute);
+    return () => window.removeEventListener('hashchange', openRoute);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // A link pasted into an already open tab
   useEffect(() => {
