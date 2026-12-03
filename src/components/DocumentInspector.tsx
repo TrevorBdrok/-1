@@ -9,7 +9,7 @@ import {
   Network,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2 as CopiedIcon, Link2 } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { FRESHNESS_LABEL, freshnessOf } from '../services/freshness';
@@ -44,6 +44,8 @@ export function DocumentInspector({
   onBack,
 }: DocumentInspectorProps) {
   const [linkCopied, setLinkCopied] = useState(false);
+  const [showFull, setShowFull] = useState(false);
+  useEffect(() => setShowFull(false), [selectedNodeId]);
   const copyLink = () => {
     navigator.clipboard
       ?.writeText(window.location.href)
@@ -481,6 +483,31 @@ export function DocumentInspector({
               </div>
             )}
 
+            {/* Short card: the essence and when it applies; the rest is one tap away */}
+            <section className="space-y-2">
+              <p className="text-sm leading-relaxed text-stone-800 dark:text-slate-200">{node.purpose || node.description}</p>
+              {node.situations.length > 0 && (
+                <div className="space-y-1">
+                  <h3 className="text-xs font-semibold text-stone-500 dark:text-slate-400">Когда нужен</h3>
+                  <ul className="list-disc pl-5 text-sm text-stone-700 dark:text-slate-300 space-y-0.5">
+                    {node.situations.slice(0, 2).map((x, i) => (
+                      <li key={i}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowFull((v) => !v)}
+                aria-expanded={showFull}
+                className="w-full min-h-12 sm:min-h-0 sm:w-auto px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+              >
+                {showFull ? 'Свернуть' : 'Показать подробности: описание, основания, требования'}
+              </button>
+            </section>
+
+            {showFull && (
+              <>
             <section className="space-y-1.5">
               <h3 className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                 Назначение и описание
@@ -549,6 +576,8 @@ export function DocumentInspector({
                   <ArrowRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 </button>
               </section>
+            )}
+              </>
             )}
           </div>
         )}

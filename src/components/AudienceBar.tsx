@@ -69,7 +69,7 @@ export function AudienceBar({
               type="button"
               aria-pressed={active}
               onClick={() => pick(a.id)}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
+              className={`shrink-0 min-h-11 sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full border transition-colors cursor-pointer ${
                 active
                   ? 'border-blue-500 bg-blue-600 text-white'
                   : 'border-stone-200 dark:border-white/12 text-stone-600 dark:text-slate-300 hover:bg-white dark:hover:bg-white/5'

@@ -2,6 +2,8 @@ import cytoscape, { Core, StylesheetStyle } from 'cytoscape';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   HelpCircle,
   Maximize2,
@@ -77,6 +79,8 @@ export function GraphCanvas({
   const [highlightId, setHighlightId] = useState<string | null>(null);
   // "Только связи": hide everything except the highlighted node and its direct neighbours
   const [localOnly, setLocalOnly] = useState(false);
+  // On phones the links panel is a bottom sheet; it can be folded to its header
+  const [peekCollapsed, setPeekCollapsed] = useState(false);
   // Cytoscape handlers are bound once; these refs always hold the latest values
   const peekRef = useRef<string | null>(null);
   peekRef.current = peekId;
@@ -708,21 +712,34 @@ export function GraphCanvas({
             };
           });
         return (
-          <div className="absolute bottom-4 left-4 z-30 w-80 max-w-[calc(100%-2rem)] bg-white/95 dark:bg-[#151B23]/95 backdrop-blur-sm border border-stone-200 dark:border-white/10 rounded-xl shadow-lg p-3.5 space-y-3">
+          <div className="absolute bottom-4 left-4 z-30 w-80 max-w-[calc(100%-2rem)] bg-white/95 dark:bg-[#151B23]/95 backdrop-blur-sm border border-stone-200 dark:border-white/10 rounded-xl shadow-lg p-3.5 space-y-3 max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:left-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:rounded-t-2xl max-sm:max-h-[55vh] max-sm:overflow-y-auto">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="text-[11px] text-stone-500 dark:text-slate-400">{ru.categories[node.category]}</div>
                 <div className="text-sm font-semibold text-stone-900 dark:text-white leading-snug">{node.name}</div>
               </div>
-              <button
-                type="button"
-                onClick={() => setPeekId(null)}
-                aria-label="Закрыть связи"
-                className="p-1 rounded text-stone-400 hover:text-stone-700 dark:hover:text-white cursor-pointer shrink-0"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex items-center gap-0.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setPeekCollapsed((v) => !v)}
+                  aria-label={peekCollapsed ? 'Развернуть связи' : 'Свернуть связи'}
+                  aria-expanded={!peekCollapsed}
+                  className="p-2 rounded text-stone-400 hover:text-stone-700 dark:hover:text-white cursor-pointer"
+                >
+                  {peekCollapsed ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPeekId(null)}
+                  aria-label="Закрыть связи"
+                  className="p-2 rounded text-stone-400 hover:text-stone-700 dark:hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
+            {!peekCollapsed && (
+              <>
             <div className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
               Связи: {links.length}
             </div>
@@ -748,7 +765,7 @@ export function GraphCanvas({
               type="button"
               onClick={() => setLocalOnly((v) => !v)}
               aria-pressed={localOnly}
-              className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+              className="w-full min-h-12 sm:min-h-0 px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
             >
               {localOnly ? 'Показать всю карту' : 'Показать только связи этого документа'}
             </button>
@@ -758,10 +775,12 @@ export function GraphCanvas({
                 onSelectNode(peekId);
                 setPeekId(null);
               }}
-              className="w-full px-3 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+              className="w-full min-h-12 sm:min-h-0 px-3 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
             >
               Открыть карточку документа
             </button>
+              </>
+            )}
           </div>
         );
       })()}
