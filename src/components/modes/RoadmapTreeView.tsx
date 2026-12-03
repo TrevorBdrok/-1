@@ -1215,7 +1215,7 @@ export function RoadmapTreeView({
                   : 'text-stone-500 dark:text-slate-400'
               }`}
             >
-              Мои ({bookmarks.length})
+              Мои документы ({bookmarks.length})
             </button>
           </div>
         </div>
