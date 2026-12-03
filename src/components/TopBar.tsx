@@ -1,4 +1,4 @@
-import { Moon, Search, Sun } from 'lucide-react';
+import { ListChecks, Moon, Search, Sun } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { GraphMode } from '../types/graph';
 
@@ -78,9 +78,11 @@ export function TopBar({
           type="button"
           onClick={onOpenStart}
           aria-label="Что вам нужно? Выбрать жизненную ситуацию"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+          title="Что вам нужно?"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
         >
-          <span>Что вам нужно?</span>
+          <ListChecks className="w-3.5 h-3.5 sm:hidden" />
+          <span className="hidden sm:inline">Что вам нужно?</span>
         </button>
         <button
           type="button"
