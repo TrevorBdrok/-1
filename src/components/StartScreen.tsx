@@ -1,5 +1,6 @@
 import { ArrowRight, Map as MapIcon, X } from 'lucide-react';
 import { LIFE_SITUATIONS } from '../services/searchSynonyms';
+import { tr, type Lang } from '../i18n/chrome';
 
 const SEEN_KEY = 'kg-atlas-start-seen';
 
@@ -22,10 +23,12 @@ function markSeen() {
 interface StartScreenProps {
   onPickSituation: (goalId: string, autoOpenAppeal?: boolean) => void;
   onOpenMap: () => void;
+  lang?: Lang;
 }
 
 /** First screen: "What do you need?" — each card opens the step-by-step route for that situation. */
-export function StartScreen({ onPickSituation, onOpenMap }: StartScreenProps) {
+export function StartScreen({ onPickSituation, onOpenMap, lang = 'ru' }: StartScreenProps) {
+  const t = tr(lang);
   const close = () => {
     markSeen();
     onOpenMap();
@@ -36,9 +39,9 @@ export function StartScreen({ onPickSituation, onOpenMap }: StartScreenProps) {
       <div className="w-full max-w-2xl space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
-            <h1 className="text-2xl font-semibold text-stone-950 dark:text-white">Что вам нужно?</h1>
+            <h1 className="text-2xl font-semibold text-stone-950 dark:text-white">{t.startTitle}</h1>
             <p className="text-sm leading-relaxed text-stone-600 dark:text-slate-300">
-              Выберите ситуацию — покажем, какие документы нужны, куда обратиться и что делать при отказе.
+              {t.startLead}
             </p>
           </div>
           <button
@@ -84,7 +87,7 @@ export function StartScreen({ onPickSituation, onOpenMap }: StartScreenProps) {
           className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 dark:border-white/15 text-sm font-medium text-stone-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/5 cursor-pointer"
         >
           <MapIcon className="w-4 h-4" />
-          <span>Открыть карту документов</span>
+          <span>{t.openMap}</span>
         </button>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { tr, type Lang } from '../i18n/chrome';
 import { ListChecks, Moon, Search, Sun } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { GraphMode } from '../types/graph';
@@ -10,6 +11,10 @@ interface TopBarProps {
   onToggleTheme: () => void;
   onOpenSearch: () => void;
   onOpenStart: () => void;
+  largeText: boolean;
+  onToggleLargeText: () => void;
+  lang: Lang;
+  onToggleLang: () => void;
 }
 
 export const MODE_ORDER: GraphMode[] = [
@@ -32,7 +37,12 @@ export function TopBar({
   onToggleTheme,
   onOpenSearch,
   onOpenStart,
+  largeText,
+  onToggleLargeText,
+  lang,
+  onToggleLang,
 }: TopBarProps) {
+  const t = tr(lang);
   const [moreOpen, setMoreOpen] = useState(false);
   return (
     <header className="no-print h-14 shrink-0 flex items-center justify-between gap-4 xl:gap-8 px-4 xl:px-6 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] transition-colors">
@@ -66,7 +76,7 @@ export function TopBar({
                   : 'text-stone-400 dark:text-slate-500 hover:text-stone-700 dark:hover:text-slate-300'
               }`}
             >
-              {mode.label}
+              {t.modes[modeKey]}
               {isActive && (
                 <span
                   aria-hidden="true"
@@ -87,7 +97,7 @@ export function TopBar({
                 : 'text-stone-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
-            Ещё
+            {t.more}
             {MORE_MODES.includes(activeMode) && (
               <span
                 aria-hidden="true"
@@ -111,7 +121,7 @@ export function TopBar({
                       : 'text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5'
                   }`}
                 >
-                  {ru.modes[modeKey].label}
+                  {t.modes[modeKey]}
                 </button>
               ))}
             </div>
@@ -123,22 +133,45 @@ export function TopBar({
       <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
+          onClick={onToggleLargeText}
+          aria-pressed={largeText}
+          aria-label="Крупный текст"
+          title="Крупный текст"
+          className={`inline-flex items-center px-2.5 py-1.5 text-xs font-semibold rounded-md border cursor-pointer ${
+            largeText
+              ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+              : 'border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5'
+          }`}
+        >
+          Aa
+        </button>
+        <button
+          type="button"
+          onClick={onToggleLang}
+          aria-label={lang === 'ky' ? 'Орусча өтүү' : 'Перейти на кыргызский'}
+          title={lang === 'ky' ? 'Орусча' : 'Кыргызча'}
+          className="inline-flex items-center px-2.5 py-1.5 text-xs font-semibold rounded-md border border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+        >
+          {lang === 'ky' ? 'RU' : 'KY'}
+        </button>
+        <button
+          type="button"
           onClick={onOpenStart}
-          aria-label="Что вам нужно? Выбрать жизненную ситуацию"
-          title="Что вам нужно?"
+          aria-label={`${t.startButton} ${lang === 'ky' ? 'Жашоо кырдаалын тандоо' : 'Выбрать жизненную ситуацию'}`}
+          title={t.startButton}
           className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
         >
           <ListChecks className="w-3.5 h-3.5 sm:hidden" />
-          <span className="hidden sm:inline">Что вам нужно?</span>
+          <span className="hidden sm:inline">{t.startButton}</span>
         </button>
         <button
           type="button"
           onClick={onOpenSearch}
-          aria-label="Поиск по атласу"
+          aria-label={lang === 'ky' ? 'Документтерди издөө' : 'Поиск по атласу'}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-stone-200 dark:border-white/12 bg-stone-50 dark:bg-[#0D1117] text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
         >
           <Search className="w-3.5 h-3.5" />
-          <span>Поиск</span>
+          <span>{t.search}</span>
         </button>
 
         <button

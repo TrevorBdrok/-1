@@ -1,0 +1,14 @@
+{
+  "name": "Атлас государственности КР",
+  "short_name": "Атлас КР",
+  "description": "Карта законов, документов и процедур Кыргызской Республики",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

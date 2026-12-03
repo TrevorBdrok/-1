@@ -80,3 +80,27 @@
     border-color: #d6d3d1 !important;
   }
 }
+
+/* Accessibility: keyboard focus is always visible */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Accessibility: respect "reduce motion" in the operating system */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility: "large text" option — everything is sized in rem, so the root size scales the interface */
+html.large-text {
+  font-size: 112.5%;
+}

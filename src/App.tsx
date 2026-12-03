@@ -5,6 +5,7 @@ import { FilterSidebar } from './components/FilterSidebar';
 import { GraphCanvas } from './components/GraphCanvas';
 import { MODE_ORDER, MORE_MODES, PRIMARY_MODES, TopBar } from './components/TopBar';
 import { AudienceBar, Audience, readAudience } from './components/AudienceBar';
+import { readLang, saveLang, type Lang } from './i18n/chrome';
 import { SearchPalette } from './components/SearchPalette';
 import { StartScreen, readStartSeen } from './components/StartScreen';
 import { AppealsView } from './components/modes/AppealsView';
@@ -115,6 +116,26 @@ export default function App() {
   const [audience, setAudience] = useState<Audience>(() => readAudience());
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>(() => readLang());
+  useEffect(() => {
+    document.documentElement.lang = lang === 'ky' ? 'ky' : 'ru';
+    saveLang(lang);
+  }, [lang]);
+  const [largeText, setLargeText] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('kg-atlas-large') === '1';
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle('large-text', largeText);
+    try {
+      localStorage.setItem('kg-atlas-large', largeText ? '1' : '0');
+    } catch {
+      /* storage unavailable */
+    }
+  }, [largeText]);
   const [showStart, setShowStart] = useState<boolean>(() => !readStartSeen());
   const [desktopFiltersHidden, setDesktopFiltersHidden] = useState(false);
 
@@ -246,6 +267,10 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenStart={() => setShowStart(true)}
+        largeText={largeText}
+        onToggleLargeText={() => setLargeText((v) => !v)}
+        lang={lang}
+        onToggleLang={() => setLang((l) => (l === 'ru' ? 'ky' : 'ru'))}
       />
 
       <SearchPalette
@@ -321,6 +346,7 @@ export default function App() {
 
       {showStart && (
         <StartScreen
+          lang={lang}
           onPickSituation={(goalId, autoOpenAppeal) => {
             setShowStart(false);
             handleOpenRoadmapForNode(goalId, autoOpenAppeal ?? false);
@@ -330,6 +356,7 @@ export default function App() {
       )}
 
       <AudienceBar
+        lang={lang}
         audience={audience}
         onChange={(a) => {
           setAudience(a);
