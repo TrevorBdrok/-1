@@ -1561,10 +1561,19 @@ export function RoadmapTreeView({
 
             <button
               type="button"
-              onClick={() => {
+              onClick={async () => {
                 if (!goalNode) return;
                 const url = `${window.location.origin}${window.location.pathname}#r=${goalNode.id}`;
-                navigator.clipboard?.writeText(url).catch(() => undefined);
+                const text = `Маршрут: ${goalNode.name}. Какие документы нужны и куда обратиться — в Атласе государственности КР.`;
+                if (navigator.share) {
+                  try {
+                    await navigator.share({ title: goalNode.name, text, url });
+                    return;
+                  } catch {
+                    /* cancelled or unsupported: fall back to copying */
+                  }
+                }
+                navigator.clipboard?.writeText(`${text}\n${url}`).catch(() => undefined);
                 setShareCopied(true);
                 window.setTimeout(() => setShareCopied(false), 1800);
               }}

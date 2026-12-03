@@ -1,3 +1,4 @@
+import { LIFE_SITUATIONS } from '../services/searchSynonyms';
 import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ru } from '../i18n/ru';
@@ -168,10 +169,39 @@ export function SearchPalette({ open, onClose, onPick }: SearchPaletteProps) {
           </div>
         )}
 
+        {query.trim() === '' && (
+          <div className="px-3.5 py-2.5 flex flex-wrap gap-1.5 border-b border-stone-200 dark:border-white/10">
+            {['прописка', 'ID-карта', 'пенсия', 'наследство'].map((hint) => (
+              <button
+                key={hint}
+                type="button"
+                onClick={() => setQuery(hint)}
+                className="px-2.5 py-1 text-[11px] rounded-full border border-stone-200 dark:border-white/12 text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+              >
+                {hint}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="max-h-80 overflow-y-auto custom-scrollbar divide-y divide-stone-100 dark:divide-white/5">
           {results.length === 0 ? (
-            <div className="px-4 py-8 text-center text-xs text-stone-500 dark:text-slate-400">
-              Ничего не найдено по запросу «{query}».
+            <div className="px-4 py-6 space-y-3 text-center">
+              <p className="text-xs text-stone-500 dark:text-slate-400">
+                Ничего не найдено по запросу «{query}». Попробуйте одну из ситуаций:
+              </p>
+              <div className="flex flex-col gap-1.5">
+                {LIFE_SITUATIONS.slice(0, 4).map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setQuery(s.keywords[0] ?? s.title)}
+                    className="px-3 py-2 text-left text-xs rounded-lg border border-stone-200 dark:border-white/12 text-stone-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 cursor-pointer"
+                  >
+                    {s.title}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : (
             results.map((node, index) => {

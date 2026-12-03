@@ -244,6 +244,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
+        onOpenStart={() => setShowStart(true)}
       />
 
       <SearchPalette

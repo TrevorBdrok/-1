@@ -8,6 +8,7 @@ interface TopBarProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenSearch: () => void;
+  onOpenStart: () => void;
 }
 
 export const MODE_ORDER: GraphMode[] = [
@@ -25,6 +26,7 @@ export function TopBar({
   theme,
   onToggleTheme,
   onOpenSearch,
+  onOpenStart,
 }: TopBarProps) {
   return (
     <header className="no-print h-14 shrink-0 flex items-center justify-between gap-4 xl:gap-8 px-4 xl:px-6 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-[#151B23] transition-colors">
@@ -70,8 +72,16 @@ export function TopBar({
         })}
       </nav>
 
-      {/* Zone 3: search button and theme toggle */}
+      {/* Zone 3: start screen, search button and theme toggle */}
       <div className="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={onOpenStart}
+          aria-label="Что вам нужно? Выбрать жизненную ситуацию"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <span>Что вам нужно?</span>
+        </button>
         <button
           type="button"
           onClick={onOpenSearch}
