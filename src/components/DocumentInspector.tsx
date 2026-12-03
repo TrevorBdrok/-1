@@ -12,6 +12,7 @@ import {
 import { useState } from 'react';
 import { CheckCircle2 as CopiedIcon, Link2 } from 'lucide-react';
 import { ru } from '../i18n/ru';
+import { FRESHNESS_LABEL, freshnessOf } from '../services/freshness';
 import {
   getAuthorityById,
   getDocumentById,
@@ -370,6 +371,17 @@ export function DocumentInspector({
           <span>
             {ru.ui.lastVerified}: {node.last_verified}
           </span>
+          {freshnessOf(node.last_verified) && (
+            <span
+              className={`ml-2 font-medium ${
+                freshnessOf(node.last_verified) === 'stale'
+                  ? 'text-amber-700 dark:text-amber-300'
+                  : 'text-emerald-700 dark:text-emerald-300'
+              }`}
+            >
+              · {FRESHNESS_LABEL[freshnessOf(node.last_verified)!]}
+            </span>
+          )}
         </div>
 
         {/* Explicit plain-language caution notice */}
@@ -442,6 +454,20 @@ export function DocumentInspector({
       <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
         {activeTab === 'overview' && (
           <div className="space-y-5">
+            {(() => {
+              const official = sources.find((src) => src.official_url);
+              if (!official) return null;
+              return (
+                <a
+                  href={official.official_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 hover:underline"
+                >
+                  Официальный текст: {official.document_number}
+                </a>
+              );
+            })()}
             {(node.age_min !== undefined || node.age_max !== undefined) && (
               <div className="inline-flex items-center gap-2 rounded-md border border-stone-200 dark:border-white/12 px-2.5 py-1.5 text-xs text-stone-700 dark:text-slate-200">
                 <span className="text-stone-500 dark:text-slate-400">Возраст:</span>
