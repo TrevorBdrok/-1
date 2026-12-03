@@ -1,4 +1,7 @@
 node_modules/
+.android-sdk/
+.android-user-home/
+.gradle-cache/
 build/
 dist/
 coverage/
