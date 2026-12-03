@@ -216,6 +216,7 @@ export function RoadmapTreeView({
 
   // Checklist print/copy modal
   const [checklistOpen, setChecklistOpen] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const [copiedNotice, setCopiedNotice] = useState(false);
 
   // Canvas drag-to-pan
@@ -1544,6 +1545,33 @@ export function RoadmapTreeView({
               <span className="hidden sm:inline">
                 {currentBookmark ? 'Обновить' : 'В закладки'}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                const q = encodeURIComponent('ЦОН Кыргызстан');
+                window.open(`https://www.google.com/maps/search/${q}`, '_blank', 'noopener,noreferrer');
+              }}
+              title="Ближайший ЦОН на карте (откроется Google Maps)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-stone-200 dark:border-white/12 bg-stone-50 dark:bg-[#0D1117] text-stone-800 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <span>Ближайший ЦОН</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (!goalNode) return;
+                const url = `${window.location.origin}${window.location.pathname}#r=${goalNode.id}`;
+                navigator.clipboard?.writeText(url).catch(() => undefined);
+                setShareCopied(true);
+                window.setTimeout(() => setShareCopied(false), 1800);
+              }}
+              title="Скопировать ссылку на этот маршрут"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-stone-200 dark:border-white/12 bg-stone-50 dark:bg-[#0D1117] text-stone-800 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/5 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <span>{shareCopied ? 'Ссылка скопирована' : 'Поделиться маршрутом'}</span>
             </button>
 
             <button
